@@ -24,6 +24,7 @@ export interface Place {
 export interface Category {
   slug: string
   label: string
+  emoji: string
   filter: string
 }
 

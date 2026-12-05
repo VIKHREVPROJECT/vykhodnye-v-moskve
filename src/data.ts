@@ -1,10 +1,10 @@
 import type { Category, District } from './types'
 
 export const CATEGORIES: Category[] = [
-  { slug: 'museum', label: 'Музеи', filter: '["tourism"="museum"]' },
-  { slug: 'gallery', label: 'Галереи и выставочные залы', filter: '["tourism"="gallery"]' },
-  { slug: 'theatre', label: 'Театры', filter: '["amenity"="theatre"]' },
-  { slug: 'cinema', label: 'Кинотеатры', filter: '["amenity"="cinema"]' },
+  { slug: 'museum', label: 'Музеи', emoji: '🏛️', filter: '["tourism"="museum"]' },
+  { slug: 'gallery', label: 'Галереи и выставочные залы', emoji: '🖼️', filter: '["tourism"="gallery"]' },
+  { slug: 'theatre', label: 'Театры', emoji: '🎭', filter: '["amenity"="theatre"]' },
+  { slug: 'cinema', label: 'Кинотеатры', emoji: '🎬', filter: '["amenity"="cinema"]' },
 ]
 
 // bbox = [юг, запад, север, восток] — приблизительные границы округов.
