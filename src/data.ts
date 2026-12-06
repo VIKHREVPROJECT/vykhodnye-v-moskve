@@ -30,6 +30,13 @@ export const CATEGORIES: Category[] = [
     fact: 'Фильм «Москва слезам не верит» получил «Оскар» в 1981 году — визитная карточка Москвы на экране.',
   },
   {
+    slug: 'park',
+    label: 'Парки',
+    filter: '["leisure"="park"]',
+    photo: '/cat-park.jpg',
+    fact: 'Парк Горького открылся в 1928 году — сегодня это один из главных парков Москвы.',
+  },
+  {
     slug: 'active',
     label: 'Активный отдых',
     filter: '["leisure"="sports_centre"]',
