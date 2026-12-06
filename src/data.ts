@@ -22,7 +22,7 @@ export const CATEGORIES: Category[] = [
     label: 'Театры',
     emoji: '🎭',
     filter: '["amenity"="theatre"]',
-    photo: '/cat-theatre.jpg',
+    photo: '/cat-cinema.jpg',
     fact: 'Большой театр ведёт историю с 1776 года — один из старейших театров России.',
   },
   {
@@ -30,7 +30,7 @@ export const CATEGORIES: Category[] = [
     label: 'Кинотеатры',
     emoji: '🎬',
     filter: '["amenity"="cinema"]',
-    photo: '/cat-cinema.jpg',
+    photo: '/cat-theatre.jpg',
     fact: 'Фильм «Москва слезам не верит» получил «Оскар» в 1981 году — визитная карточка Москвы на экране.',
   },
   {

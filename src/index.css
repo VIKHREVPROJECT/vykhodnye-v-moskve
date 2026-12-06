@@ -382,6 +382,69 @@ button:disabled {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
 }
 
+/* ===== Хеддер навигации ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+.nav-link:hover {
+  background: #eef1f5;
+  color: var(--text);
+}
+
+.nav-link.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.nav-link-gh {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cta-github {
+  background: #24292f;
+  color: #fff;
+  border: 1px solid #24292f;
+}
+
 .landing-footer {
   text-align: center;
   padding: 32px 16px;

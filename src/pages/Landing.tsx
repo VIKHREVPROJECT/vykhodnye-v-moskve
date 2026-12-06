@@ -123,10 +123,14 @@ export default function Landing() {
             zima.mos.ru
           </a>
         </p>
-        <p>Репозиторий: github.com/VIKHREVPROJECT/vykhodnye-v-moskve</p>
-        <Link className="cta cta-secondary" to="/app">
-          Перейти к подбору →
-        </Link>
+        <a
+          className="cta cta-github"
+          href="https://github.com/VIKHREVPROJECT/vykhodnye-v-moskve"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub репозиторий →
+        </a>
       </footer>
     </div>
   )
