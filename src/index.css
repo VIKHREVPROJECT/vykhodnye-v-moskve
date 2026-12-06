@@ -531,6 +531,57 @@ body {
   line-height: 1.5;
 }
 
+/* ===== Курируемые места (фото + описание) ===== */
+.place {
+  display: flex;
+  gap: 14px;
+}
+
+.place-photo {
+  width: 150px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.place-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.place-description {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.place-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.place-meta span {
+  background: #eef4fb;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+@media (max-width: 520px) {
+  .place {
+    flex-direction: column;
+  }
+
+  .place-photo {
+    width: 100%;
+    height: 160px;
+  }
+}
+
 .landing-footer {
   text-align: center;
   padding: 32px 16px;

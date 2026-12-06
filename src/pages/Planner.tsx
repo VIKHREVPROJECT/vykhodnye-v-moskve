@@ -3,6 +3,13 @@ import { Link } from 'react-router-dom'
 import { CATEGORIES, DISTRICTS } from '../data'
 import { fetchPlaces } from '../api'
 import type { Place } from '../types'
+import curatedData from '../../data/places.json'
+
+const curatedPlaces = curatedData as Place[]
+
+function categoryLabel(value: string) {
+  return CATEGORIES.find((c) => c.slug === value)?.label ?? value
+}
 
 function Planner() {
   const [category, setCategory] = useState(CATEGORIES[0].slug)
@@ -10,15 +17,31 @@ function Planner() {
   const [places, setPlaces] = useState<Place[] | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [fromCurated, setFromCurated] = useState(false)
 
   const categoryObj = CATEGORIES.find((c) => c.slug === category) ?? CATEGORIES[0]
   const districtObj = DISTRICTS.find((d) => d.slug === district) ?? DISTRICTS[0]
+
+  function curatedFor(cat: string, dist: string) {
+    if (dist !== 'cao' && dist !== 'all') return []
+    return curatedPlaces.filter((p) => p.category === cat)
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setLoading(true)
     setError(null)
     setPlaces(null)
+
+    const curated = curatedFor(category, district)
+    if (curated.length > 0) {
+      setFromCurated(true)
+      setPlaces(curated)
+      setLoading(false)
+      return
+    }
+
+    setFromCurated(false)
     try {
       const result = await fetchPlaces(categoryObj, districtObj)
       setPlaces(result)
@@ -69,7 +92,7 @@ function Planner() {
       </form>
 
       <p className="hint">
-        Границы округов приблизительные. Источник данных — OpenStreetMap (Overpass API).
+        Музеи ЦАО — из курируемой базы; остальное — live-данные OpenStreetMap (Overpass API).
       </p>
 
       {loading && <p className="message loading">Загружаем данные…</p>}
@@ -82,30 +105,52 @@ function Planner() {
 
       {places && places.length > 0 && (
         <>
-          <p className="count">Найдено: {places.length}</p>
+          <p className="count">
+            Найдено: {places.length}
+            {fromCurated ? ' · курируемая база (ЦАО)' : ''}
+          </p>
           <ul className="places">
             {places.map((p) => (
               <li key={p.id} className="place">
-                <div className="place-title">
-                  <span className="place-name">{p.name}</span>
-                  <span className="badge">{p.category}</span>
-                </div>
-                {p.address && <div className="place-address">{p.address}</div>}
-                <div className="place-links">
-                  {p.website && (
-                    <a href={p.website} target="_blank" rel="noreferrer">
-                      Сайт
-                    </a>
+                {p.photo && (
+                  <img className="place-photo" src={p.photo} alt={p.name} loading="lazy" />
+                )}
+                <div className="place-body">
+                  <div className="place-title">
+                    <span className="place-name">{p.name}</span>
+                    <span className="badge">{categoryLabel(p.category)}</span>
+                  </div>
+                  {p.description && <p className="place-description">{p.description}</p>}
+                  {p.address && <div className="place-address">{p.address}</div>}
+                  {(p.price !== undefined ||
+                    p.durationMin !== undefined ||
+                    p.minAge !== undefined) && (
+                    <div className="place-meta">
+                      {p.price !== undefined && (
+                        <span>{p.price === 0 ? 'Бесплатно' : `${p.price} ₽`}</span>
+                      )}
+                      {p.durationMin !== undefined && <span>~{p.durationMin} мин</span>}
+                      {p.minAge !== undefined && (
+                        <span>{p.minAge === 0 ? '0+' : `${p.minAge}+`}</span>
+                      )}
+                    </div>
                   )}
-                  {p.lat !== undefined && p.lon !== undefined && (
-                    <a
-                      href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=16/${p.lat}/${p.lon}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Открыть на карте
-                    </a>
-                  )}
+                  <div className="place-links">
+                    {p.website && (
+                      <a href={p.website} target="_blank" rel="noreferrer">
+                        Сайт
+                      </a>
+                    )}
+                    {p.lat !== undefined && p.lon !== undefined && (
+                      <a
+                        href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=16/${p.lat}/${p.lon}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Открыть на карте
+                      </a>
+                    )}
+                  </div>
                 </div>
               </li>
             ))}

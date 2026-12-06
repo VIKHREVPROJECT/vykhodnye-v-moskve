@@ -19,6 +19,13 @@ export interface Place {
   lat?: number
   lon?: number
   website?: string
+  photo?: string
+  description?: string
+  price?: number
+  durationMin?: number
+  minAge?: number
+  kidsFriendly?: boolean
+  indoor?: boolean
 }
 
 export interface Category {
