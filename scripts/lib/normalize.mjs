@@ -20,7 +20,7 @@ const DAY_NAMES = {
   Su: 'Вс',
 }
 
-function formatOpeningHours(raw) {
+export function formatOpeningHours(raw) {
   if (!raw) return ''
   let text = raw
   for (const [en, ru] of Object.entries(DAY_NAMES)) {

@@ -1,0 +1,12 @@
+{
+  "category": "cinema",
+  "city": "Москва",
+  "district": "ЦАО",
+  "places": [
+    { "id": "cinema-hudozhestvenny", "name": "Кинотеатр «Художественный»", "website": "https://hudozhestvenny.ru", "wikipedia": "Художественный (кинотеатр)", "address": "Арбатская площадь, 14", "district": "Арбат" },
+    { "id": "cinema-oktyabr", "name": "Кинотеатр «Октябрь»", "website": "https://october.ru", "wikipedia": "Октябрь (кинотеатр)", "address": "Новый Арбат, 24", "district": "Арбат" },
+    { "id": "cinema-formula-cvetnoy", "name": "Формула Кино «Цветной»", "website": "https://formulakino.ru", "wikipedia": "Цветной (кинотеатр)", "address": "Цветной бульвар, 15", "district": "Тверской" },
+    { "id": "cinema-35mm", "name": "Кинотеатр «35 мм»", "website": "https://kino35mm.ru", "wikipedia": "35 мм (кинотеатр)", "address": "Покровка, 47/24", "district": "Басманный" },
+    { "id": "cinema-illyuzion", "name": "Кинотеатр «Иллюзион»", "website": "https://illuzion-cinema.ru", "wikipedia": "Иллюзион (кинотеатр)", "address": "Котельническая набережная, 1/15", "district": "Таганский" }
+  ]
+}

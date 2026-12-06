@@ -1,0 +1,17 @@
+{
+  "category": "gallery",
+  "city": "Москва",
+  "district": "ЦАО",
+  "places": [
+    { "id": "gallery-new-tretyakovka", "name": "Новая Третьяковка", "website": "https://www.tretyakovgallery.ru", "wikipedia": "Новая Третьяковка", "address": "Крымский Вал, 10", "district": "Якиманка" },
+    { "id": "gallery-pushkin-19-20", "name": "Галерея искусства стран Европы и Америки XIX–XX веков", "website": "https://pushkinmuseum.art", "wikipedia": "Галерея искусства стран Европы и Америки", "address": "Волхонка, 14", "district": "Хамовники" },
+    { "id": "gallery-muar", "name": "Музей архитектуры им. А. В. Щусева", "website": "https://muar.ru", "wikipedia": "Музей архитектуры имени А. В. Щусева", "address": "Воздвиженка, 5", "district": "Тверской" },
+    { "id": "gallery-winzavod", "name": "Центр современного искусства «Винзавод»", "website": "https://winzavod.ru", "wikipedia": "Винзавод (центр современного искусства)", "address": "4-й Сыромятнический переулок, 1/8", "district": "Басманный" },
+    { "id": "gallery-ekaterina", "name": "Фонд культуры «Екатерина»", "website": "https://fond-ekaterina.ru", "wikipedia": "Фонд культуры «Екатерина»", "address": "Кузнецкий Мост, 21/5", "district": "Тверской" },
+    { "id": "gallery-manege", "name": "Выставочный зал «Манеж»", "website": "https://moscowmanege.ru", "wikipedia": "Манеж (Москва)", "address": "Манежная площадь, 1", "district": "Тверской" },
+    { "id": "gallery-new-manege", "name": "«Новый Манеж»", "website": "https://moscowmanege.ru", "wikipedia": "Новый Манеж", "address": "Георгиевский переулок, 3/3", "district": "Тверской" },
+    { "id": "gallery-cdh", "name": "Центральный дом художника", "website": "https://cdh.ru", "wikipedia": "Центральный дом художника", "address": "Крымский Вал, 10", "district": "Якиманка" },
+    { "id": "gallery-artplay", "name": "Дизайн-центр «Артплей»", "website": "https://artplay.ru", "wikipedia": "Артплей", "address": "Нижняя Сыромятническая улица, 10", "district": "Басманный" },
+    { "id": "gallery-krasny-oktyabr", "name": "Центр «Красный Октябрь»", "website": "https://krasnyoktyabr.com", "wikipedia": "Красный Октябрь (кондитерская фабрика)", "address": "Берсеневская набережная, 6", "district": "Якиманка" }
+  ]
+}

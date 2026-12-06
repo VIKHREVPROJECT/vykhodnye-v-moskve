@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "parse": "node scripts/parse.mjs",
     "parse:museum": "node scripts/parse.mjs --category museum --limit 10",
+    "parse:all": "node scripts/parse.mjs --all --limit 10",
     "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {

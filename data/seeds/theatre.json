@@ -1,0 +1,17 @@
+{
+  "category": "theatre",
+  "city": "Москва",
+  "district": "ЦАО",
+  "places": [
+    { "id": "theatre-bolshoy", "name": "Большой театр", "website": "https://bolshoi.ru", "wikipedia": "Большой театр", "address": "Театральная площадь, 1", "district": "Тверской" },
+    { "id": "theatre-maly", "name": "Малый театр", "website": "https://maly.ru", "wikipedia": "Малый театр", "address": "Театральная площадь, 1/6", "district": "Тверской" },
+    { "id": "theatre-mht", "name": "МХТ им. А. П. Чехова", "website": "https://mxat.ru", "wikipedia": "Московский художественный театр", "address": "Камергерский переулок, 3", "district": "Тверской" },
+    { "id": "theatre-sovremennik", "name": "Театр «Современник»", "website": "https://sovremennik.ru", "wikipedia": "Современник (театр)", "address": "Чистопрудный бульвар, 19а", "district": "Басманный" },
+    { "id": "theatre-vakhtangov", "name": "Театр им. Евгения Вахтангова", "website": "https://vakhtangov.ru", "wikipedia": "Театр имени Евгения Вахтангова", "address": "Арбат, 26", "district": "Арбат" },
+    { "id": "theatre-lenkom", "name": "Театр «Ленком Марка Захарова»", "website": "https://lenkom.ru", "wikipedia": "Ленком", "address": "Малая Дмитровка, 6", "district": "Тверской" },
+    { "id": "theatre-etcetera", "name": "Театр «Et Cetera»", "website": "https://etcetera.ru", "wikipedia": "Et Cetera (театр)", "address": "Петровский переулок, 3", "district": "Тверской" },
+    { "id": "theatre-tabakerka", "name": "Театр «Табакерка»", "website": "https://tabakerka.ru", "wikipedia": "Табакерка (театр)", "address": "Чаплыгина, 1а", "district": "Басманный" },
+    { "id": "theatre-operetta", "name": "Театр «Московская оперетта»", "website": "https://mosoperetta.ru", "wikipedia": "Московский театр оперетты", "address": "Большая Дмитровка, 6", "district": "Тверской" },
+    { "id": "theatre-novaya-opera", "name": "Театр «Новая опера»", "website": "https://novayaopera.ru", "wikipedia": "Новая опера", "address": "Каретный Ряд, 3", "district": "Тверской" }
+  ]
+}

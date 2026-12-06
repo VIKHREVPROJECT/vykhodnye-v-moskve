@@ -1,0 +1,17 @@
+{
+  "category": "park",
+  "city": "Москва",
+  "district": "ЦАО",
+  "places": [
+    { "id": "park-gorky", "name": "Парк Горького", "website": "https://gorky-park.ru", "wikipedia": "Парк Горького (Москва)", "address": "Крымский Вал, 9", "district": "Якиманка" },
+    { "id": "park-zaryadye", "name": "Парк «Зарядье»", "website": "https://zaryadyepark.ru", "wikipedia": "Зарядье (парк)", "address": "Варварка, 6", "district": "Тверской" },
+    { "id": "park-alexandrovsky", "name": "Александровский сад", "website": "https://kreml.ru", "wikipedia": "Александровский сад (Москва)", "address": "Манежная улица, 1", "district": "Тверской" },
+    { "id": "park-krasnaya-presnya", "name": "Парк «Красная Пресня»", "website": "https://presnya-park.ru", "wikipedia": "Красная Пресня (парк)", "address": "Мантулинская улица, 5", "district": "Пресненский" },
+    { "id": "park-patriarshiye", "name": "Патриаршие пруды", "website": "", "wikipedia": "Патриаршие пруды", "address": "Малая Бронная, 12", "district": "Пресненский" },
+    { "id": "park-chistye-prudy", "name": "Чистопрудный бульвар", "website": "", "wikipedia": "Чистопрудный бульвар", "address": "Чистопрудный бульвар", "district": "Басманный" },
+    { "id": "park-tagansky", "name": "Таганский парк", "website": "", "wikipedia": "Таганский парк", "address": "Таганская улица, 40/42", "district": "Таганский" },
+    { "id": "park-ekaterininsky", "name": "Екатерининский парк", "website": "", "wikipedia": "Екатерининский парк (Москва)", "address": "Большая Екатерининская, 27", "district": "Мещанский" },
+    { "id": "park-ermitazh", "name": "Сад «Эрмитаж»", "website": "https://ermitazh.org", "wikipedia": "Эрмитаж (сад)", "address": "Каретный Ряд, 3", "district": "Тверской" },
+    { "id": "park-muzeon", "name": "Парк искусств «Музеон»", "website": "https://muzeon.ru", "wikipedia": "Музеон (парк)", "address": "Крымская набережная, 2", "district": "Якиманка" }
+  ]
+}

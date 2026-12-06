@@ -12,7 +12,6 @@ const REQUIRED = [
   'minAge',
   'kidsFriendly',
   'indoor',
-  'website',
   'source',
   'estimatedFields',
 ]

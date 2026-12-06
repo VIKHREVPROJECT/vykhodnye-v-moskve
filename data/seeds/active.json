@@ -1,0 +1,17 @@
+{
+  "category": "active",
+  "city": "Москва",
+  "district": "ЦАО",
+  "places": [
+    { "id": "active-chaika", "name": "Бассейн «Чайка»", "website": "https://chaika.ru", "wikipedia": "Чайка (бассейн)", "address": "Турчанинов переулок, 3/1", "district": "Хамовники" },
+    { "id": "active-gorky-skate", "name": "Каток в Парке Горького", "website": "https://gorky-park.ru", "wikipedia": "Парк Горького (Москва)", "address": "Крымский Вал, 9", "district": "Якиманка" },
+    { "id": "active-patriarshiye-skate", "name": "Каток на Патриарших прудах", "website": "", "wikipedia": "Патриаршие пруды", "address": "Малая Бронная, 12", "district": "Пресненский" },
+    { "id": "active-chistye-skate", "name": "Каток на Чистопрудном бульваре", "website": "", "wikipedia": "Чистопрудный бульвар", "address": "Чистопрудный бульвар", "district": "Басманный" },
+    { "id": "active-gorky-boats", "name": "Лодочная станция Парка Горького", "website": "https://gorky-park.ru", "wikipedia": "Парк Горького (Москва)", "address": "Крымский Вал, 9", "district": "Якиманка" },
+    { "id": "active-muzeon-velo", "name": "Велопрокат «Музеон»", "website": "https://muzeon.ru", "wikipedia": "Музеон (парк)", "address": "Крымская набережная, 2", "district": "Якиманка" },
+    { "id": "active-gorky-skatepark", "name": "Скейт-парк Парка Горького", "website": "https://gorky-park.ru", "wikipedia": "Парк Горького (Москва)", "address": "Крымский Вал, 9", "district": "Якиманка" },
+    { "id": "active-presnya-skate", "name": "Каток на Красной Пресне", "website": "", "wikipedia": "Красная Пресня (парк)", "address": "Мантулинская улица, 5", "district": "Пресненский" },
+    { "id": "active-ermitazh-skate", "name": "Каток в саду «Эрмитаж»", "website": "https://ermitazh.org", "wikipedia": "Эрмитаж (сад)", "address": "Каретный Ряд, 3", "district": "Тверской" },
+    { "id": "active-olympiysky", "name": "Спортивный комплекс «Олимпийский»", "website": "https://olimpik.ru", "wikipedia": "Олимпийский (спортивный комплекс)", "address": "Олимпийский проспект, 16", "district": "Мещанский" }
+  ]
+}
