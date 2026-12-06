@@ -919,6 +919,22 @@ body {
   overflow: hidden;
 }
 
+.route-map-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.map-credit {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .yandex-route-link {
   display: inline-block;
   margin-top: 10px;

@@ -1,11 +1,47 @@
-import { useEffect, useRef } from 'react'
-import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import { useEffect, useRef, useState } from 'react'
+
+// Карты предоставлены сервисом Яндекс.Карты (API Яндекс.Карт).
+// Все права на картографические данные принадлежат Яндексу;
+// использование выполняется в рамках условий сервиса.
+const YANDEX_MAPS_API_KEY = '738b26c3-55c0-4a10-ada1-d2a8e0413b5f'
 
 export interface RoutePoint {
   lat: number
   lon: number
   label: string
+}
+
+declare global {
+  interface Window {
+    ymaps?: any
+  }
+}
+
+function loadYmaps(): Promise<any> {
+  if (window.ymaps) {
+    return new Promise((resolve) => window.ymaps.ready(() => resolve(window.ymaps)))
+  }
+
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[data-ymaps-api]')
+    if (!existing) {
+      const script = document.createElement('script')
+      script.src = `https://api-maps.yandex.ru/2.1/?apikey=${YANDEX_MAPS_API_KEY}&lang=ru_RU`
+      script.async = true
+      script.dataset.ymapsApi = 'true'
+      script.onerror = () => reject(new Error('Не удалось загрузить Яндекс.Карты'))
+      document.head.appendChild(script)
+    }
+
+    const wait = () => {
+      if (window.ymaps) {
+        window.ymaps.ready(() => resolve(window.ymaps))
+      } else {
+        setTimeout(wait, 150)
+      }
+    }
+    wait()
+  })
 }
 
 interface Props {
@@ -14,58 +50,71 @@ interface Props {
 }
 
 export default function RouteMap({ start, points }: Props) {
-  const ref = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    const container = ref.current
-    if (!container) return
+    let map: any = null
+    let destroyed = false
 
-    const map = L.map(container, { scrollWheelZoom: false }).setView(
-      [start.lat, start.lon],
-      12,
-    )
+    loadYmaps()
+      .then((ymaps) => {
+        if (destroyed || !containerRef.current) return
+        const all = [{ lat: start.lat, lon: start.lon, label: 'Старт' }, ...points]
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap',
-      maxZoom: 19,
-    }).addTo(map)
+        map = new ymaps.Map(
+          containerRef.current,
+          {
+            center: [start.lat, start.lon],
+            zoom: 12,
+            controls: ['zoomControl'],
+          },
+          { suppressMapOpenBlock: true },
+        )
 
-    const startIcon = L.divIcon({
-      className: 'route-marker route-marker-start',
-      html: '<span>С</span>',
-      iconSize: [26, 26],
-      iconAnchor: [13, 13],
-    })
-    L.marker([start.lat, start.lon], { icon: startIcon })
-      .addTo(map)
-      .bindPopup('Старт')
+        all.forEach((point, index) => {
+          map.geoObjects.add(
+            new ymaps.Placemark(
+              [point.lat, point.lon],
+              {
+                balloonContent: index === 0 ? 'Старт' : `${index}. ${point.label}`,
+              },
+              {
+                preset: index === 0 ? 'islands#greenIcon' : 'islands#redIcon',
+              },
+            ),
+          )
+        })
 
-    const coords: [number, number][] = [[start.lat, start.lon]]
-
-    points.forEach((point, index) => {
-      const icon = L.divIcon({
-        className: 'route-marker',
-        html: `<span>${index + 1}</span>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 13],
+        if (all.length > 1) {
+          map.geoObjects.add(
+            new ymaps.multiRouter.MultiRoute(
+              {
+                referencePoints: all.map((point) => [point.lat, point.lon]),
+                params: { routingMode: 'auto' },
+              },
+              { boundsAutoApply: true },
+            ),
+          )
+        }
       })
-      L.marker([point.lat, point.lon], { icon })
-        .addTo(map)
-        .bindPopup(`${index + 1}. ${point.label}`)
-      coords.push([point.lat, point.lon])
-    })
-
-    if (coords.length > 1) {
-      L.polyline(coords, { color: '#d32f2f', weight: 4, opacity: 0.7 }).addTo(map)
-      map.fitBounds(coords, { padding: [30, 30] })
-    }
+      .catch(() => setFailed(true))
 
     return () => {
-      map.remove()
+      destroyed = true
+      if (map) map.destroy()
     }
     // Компонент перемонтируется по key при смене точек.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  return <div ref={ref} className="route-map" />
+  if (failed) {
+    return (
+      <div className="route-map route-map-error">
+        Не удалось загрузить Яндекс.Карты. Проверьте API-ключ и доступ к api-maps.yandex.ru.
+      </div>
+    )
+  }
+
+  return <div ref={containerRef} className="route-map" />
 }

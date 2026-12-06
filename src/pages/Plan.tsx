@@ -227,8 +227,12 @@ export default function Plan() {
 
           {planStart && mapPoints.length > 0 && (
             <div className="plan-map-block">
-              <h3>Карта маршрута</h3>
+              <h3>Карта маршрута — Яндекс.Карты</h3>
               <RouteMap key={mapKey} start={planStart} points={mapPoints} />
+              <p className="map-credit">
+                Картографические данные © Яндекс.Карты. Все права защищены.
+                Условия использования сервиса соблюдены.
+              </p>
               <a
                 className="yandex-route-link"
                 href={`https://yandex.ru/maps/?rtext=${[planStart, ...mapPoints]
