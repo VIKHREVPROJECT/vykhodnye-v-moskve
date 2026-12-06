@@ -10,9 +10,29 @@ const ESTIMATES = {
 const fallbackDescription = (name) =>
   `${name} — место из курируемой базы «Выходные в Москве».`
 
+const DAY_NAMES = {
+  Mo: 'Пн',
+  Tu: 'Вт',
+  We: 'Ср',
+  Th: 'Чт',
+  Fr: 'Пт',
+  Sa: 'Сб',
+  Su: 'Вс',
+}
+
+function formatOpeningHours(raw) {
+  if (!raw) return ''
+  let text = raw
+  for (const [en, ru] of Object.entries(DAY_NAMES)) {
+    text = text.replace(new RegExp(`\\b${en}\\b`, 'g'), ru)
+  }
+  text = text.replace(/(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/g, '$1–$2')
+  return text
+}
+
 function cleanText(text) {
   return text
-    .replace(/\u0301/g, '') // убрать знаки ударения (комбинируемый акут)
+    .replace(/\u0301/g, '')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -35,8 +55,16 @@ function trimDescription(extract, name) {
   return result || fallbackDescription(name)
 }
 
-export function normalizePlace({ seed, coords, wiki, category }) {
+export function normalizePlace({ seed, coords, wiki, category, osm }) {
   const estimates = ESTIMATES[category] ?? {}
+  const estimatedFields = ['price', 'durationMin', 'minAge', 'kidsFriendly', 'indoor']
+
+  let price = estimates.price ?? 0
+  if (osm?.tags?.fee === 'no') {
+    price = 0
+    const index = estimatedFields.indexOf('price')
+    if (index !== -1) estimatedFields.splice(index, 1)
+  }
 
   return {
     id: seed.id,
@@ -47,14 +75,14 @@ export function normalizePlace({ seed, coords, wiki, category }) {
     lon: Number(coords.lon),
     photo: wiki?.thumbnail ?? null,
     description: trimDescription(wiki?.extract, seed.name),
-    price: estimates.price ?? 0,
+    price,
     durationMin: estimates.durationMin ?? 60,
     minAge: estimates.minAge ?? 0,
     kidsFriendly: estimates.kidsFriendly ?? true,
     indoor: estimates.indoor ?? true,
-    openingHours: '',
+    openingHours: formatOpeningHours(osm?.tags?.opening_hours),
     website: seed.website ?? '',
     source: 'curated',
-    estimatedFields: ['price', 'durationMin', 'minAge', 'kidsFriendly', 'indoor'],
+    estimatedFields,
   }
 }

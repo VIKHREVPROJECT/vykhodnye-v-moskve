@@ -26,6 +26,7 @@ export interface Place {
   minAge?: number
   kidsFriendly?: boolean
   indoor?: boolean
+  openingHours?: string
 }
 
 export interface Category {

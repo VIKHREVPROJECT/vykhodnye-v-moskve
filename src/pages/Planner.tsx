@@ -124,7 +124,8 @@ function Planner() {
                   {p.address && <div className="place-address">{p.address}</div>}
                   {(p.price !== undefined ||
                     p.durationMin !== undefined ||
-                    p.minAge !== undefined) && (
+                    p.minAge !== undefined ||
+                    p.openingHours) && (
                     <div className="place-meta">
                       {p.price !== undefined && (
                         <span>{p.price === 0 ? 'Бесплатно' : `${p.price} ₽`}</span>
@@ -133,6 +134,7 @@ function Planner() {
                       {p.minAge !== undefined && (
                         <span>{p.minAge === 0 ? '0+' : `${p.minAge}+`}</span>
                       )}
+                      {p.openingHours && <span>{p.openingHours}</span>}
                     </div>
                   )}
                   <div className="place-links">

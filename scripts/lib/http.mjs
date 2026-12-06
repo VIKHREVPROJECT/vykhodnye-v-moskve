@@ -16,15 +16,15 @@ export function createHttp(config) {
     lastRequestAt = Date.now()
   }
 
-  function cachePath(url) {
-    const hash = createHash('sha1').update(url).digest('hex')
+  function cachePath(key) {
+    const hash = createHash('sha1').update(key).digest('hex')
     return join(config.cacheDir, `${hash}.json`)
   }
 
-  async function readCache(url) {
+  async function readCache(key) {
     if (!cacheEnabled) return null
     try {
-      const path = cachePath(url)
+      const path = cachePath(key)
       const info = await stat(path)
       if (Date.now() - info.mtimeMs > CACHE_TTL_MS) return null
       return JSON.parse(await readFile(path, 'utf8'))
@@ -33,11 +33,11 @@ export function createHttp(config) {
     }
   }
 
-  async function writeCache(url, data) {
+  async function writeCache(key, data) {
     if (!cacheEnabled) return
     try {
       await mkdir(config.cacheDir, { recursive: true })
-      await writeFile(cachePath(url), JSON.stringify(data), 'utf8')
+      await writeFile(cachePath(key), JSON.stringify(data), 'utf8')
     } catch {
       // кэш не критичен
     }
@@ -71,12 +71,13 @@ export function createHttp(config) {
     throw lastError ?? new Error(`Не удалось загрузить ${url}`)
   }
 
-  async function fetchJson(url) {
-    const cached = await readCache(url)
+  async function fetchJson(url, options = {}) {
+    const key = `${url}\n${options.body ?? ''}`
+    const cached = await readCache(key)
     if (cached !== null) return cached
-    const response = await request(url)
+    const response = await request(url, options)
     const data = await response.json()
-    await writeCache(url, data)
+    await writeCache(key, data)
     return data
   }
 
