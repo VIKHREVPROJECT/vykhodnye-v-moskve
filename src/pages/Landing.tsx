@@ -42,9 +42,18 @@ export default function Landing() {
         <h2>Категории</h2>
         <div className="category-grid">
           {CATEGORIES.map((c) => (
-            <div key={c.slug} className="category-card">
-              <span className="category-emoji">{c.emoji}</span>
-              <span>{c.label}</span>
+            <div
+              key={c.slug}
+              className="category-card"
+              style={{ backgroundImage: `url('${c.photo}')` }}
+            >
+              <span className="category-overlay" />
+              <div className="category-body">
+                <span className="category-title">
+                  {c.emoji} {c.label}
+                </span>
+                <span className="category-fact">{c.fact}</span>
+              </div>
             </div>
           ))}
         </div>

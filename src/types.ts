@@ -26,6 +26,8 @@ export interface Category {
   label: string
   emoji: string
   filter: string
+  photo: string
+  fact: string
 }
 
 export interface District {
