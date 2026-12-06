@@ -1,18 +1,23 @@
 import { Link } from 'react-router-dom'
 import { CATEGORIES } from '../data'
+import Snow from '../components/Snow'
 
 export default function Landing() {
   return (
     <div className="landing">
       <header className="landing-hero">
-        <h1>Выходные в Москве</h1>
-        <p className="landing-tagline">
-          Сервис, который помогает спланировать выходные: выберите, как хотите
-          отдохнуть и в какой части города — а мы подберём культурные места.
-        </p>
-        <Link className="cta" to="/app">
-          Подобрать места →
-        </Link>
+        <Snow />
+        <div className="hero-content">
+          <span className="hero-badge">Зима в Москве · 2026–2027</span>
+          <h1>Выходные в Москве</h1>
+          <p className="landing-tagline">
+            Сервис, который помогает спланировать выходные: выберите, как хотите
+            отдохнуть и в какой части города — а мы подберём культурные места.
+          </p>
+          <Link className="cta" to="/app">
+            Подобрать места →
+          </Link>
+        </div>
       </header>
 
       <section className="landing-section">
@@ -45,6 +50,54 @@ export default function Landing() {
         </div>
       </section>
 
+      <section className="landing-section winter">
+        <h2>Зима в Москве</h2>
+        <p>
+          Афиша зимних мероприятий 2026/2027 — проект мэра Москвы: ледовые шоу,
+          катки, фестивали и новогодние маршруты в каждом районе столицы.
+        </p>
+        <ul className="winter-list">
+          <li>
+            <strong>Катки:</strong> Парк Горького, ВДНХ, сад «Эрмитаж»,
+            Царская набережная.
+          </li>
+          <li>
+            <strong>Фестивали:</strong> «Усадьбы Москвы», «Зарядье»,
+            «Путешествие в Рождество», «Снежная фабрика».
+          </li>
+          <li>
+            <strong>Бесплатно:</strong> часть событий — без билета; на портале
+            есть карта площадок.
+          </li>
+        </ul>
+        <div className="winter-links">
+          <a
+            className="cta cta-winter"
+            href="https://zima.mos.ru/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Смотреть афишу
+          </a>
+          <a
+            className="cta cta-outline"
+            href="https://bilet.mos.ru/katki/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Билеты на катки
+          </a>
+          <a
+            className="cta cta-outline"
+            href="https://foto.mos.ru/photo/zima-v-moskve"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Фото зимы
+          </a>
+        </div>
+      </section>
+
       <section className="landing-section">
         <h2>Кто делает</h2>
         <p>
@@ -55,6 +108,12 @@ export default function Landing() {
 
       <footer className="landing-footer">
         <p>Данные — OpenStreetMap (Overpass API), бесплатно и без ключа.</p>
+        <p>
+          Зимняя афиша —{' '}
+          <a href="https://zima.mos.ru/" target="_blank" rel="noreferrer">
+            zima.mos.ru
+          </a>
+        </p>
         <p>Репозиторий: github.com/VIKHREVPROJECT/vykhodnye-v-moskve</p>
         <Link className="cta cta-secondary" to="/app">
           Перейти к подбору →
