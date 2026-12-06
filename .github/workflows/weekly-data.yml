@@ -27,6 +27,9 @@ jobs:
       - name: Parse places (week includes opening hours)
         run: node scripts/parse.mjs --all --limit 10
 
+      - name: Enrich photo galleries
+        run: node scripts/enrich-photos.mjs
+
       - name: Validate data
         run: node scripts/validate-data.mjs
 
