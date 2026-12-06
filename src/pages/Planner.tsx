@@ -152,6 +152,15 @@ function Planner() {
                         Открыть на карте
                       </a>
                     )}
+                    {p.lat !== undefined && p.lon !== undefined && (
+                      <a
+                        href={`https://yandex.ru/maps/?ll=${p.lon},${p.lat}&z=16&text=${encodeURIComponent('кафе')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Еда рядом
+                      </a>
+                    )}
                   </div>
                 </div>
               </li>
