@@ -1,0 +1,407 @@
+{
+  "category": "park",
+  "city": "Москва",
+  "district": "Центр + ближайшие",
+  "places": [
+    {
+      "id": "park-aleksandrovskiy-sad",
+      "name": "Александровский сад",
+      "address": "Александровский сад",
+      "district": "Тверской",
+      "website": "",
+      "wikipedia": "Александровский сад (Москва)"
+    },
+    {
+      "id": "park-park-zaryade",
+      "name": "Парк «Зарядье»",
+      "address": "улица Варварка, 6 с1",
+      "district": "Тверской",
+      "website": "https://www.zaryadyepark.ru/",
+      "wikipedia": "Зарядье (парк)"
+    },
+    {
+      "id": "park-repinskiy-skver",
+      "name": "Репинский сквер",
+      "address": "Болотная площадь",
+      "district": "Якиманка",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-ilinskiy-skver",
+      "name": "Ильинский сквер",
+      "address": "площадь Ильинские Ворота",
+      "district": "Тверской",
+      "website": "",
+      "wikipedia": "Ильинский сквер"
+    },
+    {
+      "id": "park-park-gorka",
+      "name": "Парк «Горка»",
+      "address": "Большой Спасоглинищевский переулок",
+      "district": "Басманный",
+      "website": "",
+      "wikipedia": "Парк Горка"
+    },
+    {
+      "id": "park-morozovskiy-sad",
+      "name": "Морозовский сад",
+      "address": "Большой Трёхсвятительский переулок, 1",
+      "district": "Басманный",
+      "website": "",
+      "wikipedia": "Морозовский сад"
+    },
+    {
+      "id": "park-milyutinskiy-sad",
+      "name": "Милютинский сад",
+      "address": "Покровский бульвар, 10",
+      "district": "Басманный",
+      "website": "",
+      "wikipedia": "Милютинский сад"
+    },
+    {
+      "id": "park-patriarshie-prudy",
+      "name": "Патриаршие пруды",
+      "address": "Большой Патриарший переулок",
+      "district": "Пресненский",
+      "website": "",
+      "wikipedia": "Патриаршие пруды"
+    },
+    {
+      "id": "park-sad-ermitazh",
+      "name": "Сад «Эрмитаж»",
+      "address": "улица Каретный Ряд, 3",
+      "district": "Тверской",
+      "website": "https://www.mosgorsad.ru",
+      "wikipedia": "Сад «Эрмитаж»"
+    },
+    {
+      "id": "park-sad-akvarium",
+      "name": "Сад Аквариум",
+      "address": "Большая Садовая улица, 16",
+      "district": "Пресненский",
+      "website": "",
+      "wikipedia": "Аквариум (сад)"
+    },
+    {
+      "id": "park-park-usadby-usachyovykh-naydyonovykh",
+      "name": "Парк усадьбы Усачёвых-Найдёновых",
+      "address": "улица Земляной Вал, 53",
+      "district": "Таганский",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-paveletskiy-park",
+      "name": "Павелецкий парк",
+      "address": "Павелецкая площадь",
+      "district": "Замоскворечье",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-park-gorkogo",
+      "name": "Парк Горького",
+      "address": "улица Крымский Вал, 9",
+      "district": "Якиманка",
+      "website": "https://park-gorkogo.ru/",
+      "wikipedia": "Парк Горького (Москва)"
+    },
+    {
+      "id": "park-park-iskusstv-muzeon",
+      "name": "Парк искусств «Музеон»",
+      "address": "улица Крымский Вал, 2",
+      "district": "Якиманка",
+      "website": "https://park-gorkogo.ru/muzeon",
+      "wikipedia": "Музеон (парк)"
+    },
+    {
+      "id": "park-delegatskiy-park",
+      "name": "Делегатский парк",
+      "address": "Делегатская улица",
+      "district": "Тверской",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-presnenskiy-park",
+      "name": "Пресненский парк",
+      "address": "улица Дружинниковская, 9 с2",
+      "district": "Пресненский",
+      "website": "",
+      "wikipedia": "Пресненский (парк)"
+    },
+    {
+      "id": "park-sad-imeni-n-e-baumana",
+      "name": "Сад имени Н. Э. Баумана",
+      "address": "Старая Басманная улица, 15А с4",
+      "district": "Басманный",
+      "website": "http://www.sadbaumana.ru",
+      "wikipedia": "Сад имени Н. Э. Баумана"
+    },
+    {
+      "id": "park-botanicheskiy-sad-mgu-aptekarskiy-ogorod",
+      "name": "Ботанический сад МГУ «Аптекарский огород»",
+      "address": "проспект Мира, 26 с1",
+      "district": "Мещанский",
+      "website": "https://www.hortus.ru/",
+      "wikipedia": "Аптекарский огород"
+    },
+    {
+      "id": "park-park-kultury-i-otdykha-taganskiy",
+      "name": "Парк культуры и отдыха «Таганский»",
+      "address": "Таганская улица, 40–42",
+      "district": "Таганский",
+      "website": "http://parktaganskiy.ru/",
+      "wikipedia": "Таганский парк (Москва)"
+    },
+    {
+      "id": "park-ekaterininskiy-park",
+      "name": "Екатерининский парк",
+      "address": "улица Большая Екатерининская, 27",
+      "district": "Мещанский",
+      "website": "",
+      "wikipedia": "Екатерининский парк (Москва)"
+    },
+    {
+      "id": "park-usadba-trubetskikh-v-khamovnikakh",
+      "name": "Усадьба Трубецких в Хамовниках",
+      "address": "улица Усачёва, 1",
+      "district": "Хамовники",
+      "website": "https://www.okdit.mskobr.ru",
+      "wikipedia": "Усадьба Трубецких в Хамовниках"
+    },
+    {
+      "id": "park-park-dekabrskogo-vosstaniya",
+      "name": "Парк Декабрьского восстания",
+      "address": "улица Красная Пресня",
+      "district": "Пресненский",
+      "website": "",
+      "wikipedia": "Парк Декабрьского восстания"
+    },
+    {
+      "id": "park-park-krasnaya-presnya",
+      "name": "Парк «Красная Пресня»",
+      "address": "Мантулинская улица, 5",
+      "district": "Пресненский",
+      "website": "https://p-kp.ru/",
+      "wikipedia": "Красная Пресня (парк)"
+    },
+    {
+      "id": "park-neskuchnyy-sad",
+      "name": "Нескучный сад",
+      "address": "Ленинский проспект, 30",
+      "district": "Якиманка",
+      "website": "https://park-gorkogo.ru/",
+      "wikipedia": "Нескучный сад"
+    },
+    {
+      "id": "park-festivalnyy-park",
+      "name": "Фестивальный парк",
+      "address": "улица Сущёвский Вал, 56",
+      "district": "Мещанский",
+      "website": "",
+      "wikipedia": "Фестивальный парк"
+    },
+    {
+      "id": "park-novoslobodskiy-park",
+      "name": "Новослободский парк",
+      "address": "Новослободская улица, 58",
+      "district": "Тверской",
+      "website": "",
+      "wikipedia": "Новослободский парк"
+    },
+    {
+      "id": "park-lefortovskiy-park",
+      "name": "Лефортовский парк",
+      "address": "Красноказарменная улица, 3",
+      "district": "Лефортово",
+      "website": "",
+      "wikipedia": "Лефортовский парк"
+    },
+    {
+      "id": "park-park-novodevichi-prudy",
+      "name": "Парк «Новодевичьи пруды»",
+      "address": "Новодевичий проезд",
+      "district": "Хамовники",
+      "website": "",
+      "wikipedia": "Новодевичьи пруды"
+    },
+    {
+      "id": "park-sportivnyy-park-dinamo",
+      "name": "Спортивный парк «Динамо»",
+      "address": "Ленинградский проспект, 36",
+      "district": "Аэропорт",
+      "website": "https://arena-park.ru/park",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-prirodnyy-zakaznik-vorobyovy-gory",
+      "name": "Природный заказник «Воробьёвы горы»",
+      "address": "улица Косыгина",
+      "district": "Раменки",
+      "website": "",
+      "wikipedia": "Воробьёвы горы"
+    },
+    {
+      "id": "park-petrovskiy-park",
+      "name": "Петровский парк",
+      "address": "Ленинградский проспект",
+      "district": "Аэропорт",
+      "website": "http://liapark.ru/",
+      "wikipedia": "Петровский парк (Москва)"
+    },
+    {
+      "id": "park-park-tyufeleva-roshcha",
+      "name": "Парк «Тюфелева роща»",
+      "address": "улица Архитектора Леонидова",
+      "district": "Даниловский",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-semyonovskiy-park",
+      "name": "Семёновский парк",
+      "address": "Семёновский проезд",
+      "district": "Соколиная Гора",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-khodynskoe-pole",
+      "name": "Ходынское поле",
+      "address": "Ходынский бульвар, 1",
+      "district": "Хорошёвский",
+      "website": "https://parkhodynka.ru/",
+      "wikipedia": "Ходынское поле (парк)"
+    },
+    {
+      "id": "park-park-sokolniki",
+      "name": "Парк «Сокольники»",
+      "address": "Сокольнический Вал, 1 с1",
+      "district": "Сокольники",
+      "website": "https://parksokolniki.mos.ru",
+      "wikipedia": "Сокольники (парк)"
+    },
+    {
+      "id": "park-goncharovskiy-park",
+      "name": "Гончаровский парк",
+      "address": "улица Руставели, 5–7",
+      "district": "Бутырский",
+      "website": "http://liapark.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-park-pobedy-na-poklonnoy-gore",
+      "name": "Парк Победы на Поклонной горе",
+      "address": "улица Братьев Фонченко, 7",
+      "district": "Дорогомилово",
+      "website": "",
+      "wikipedia": "Парк Победы (Москва)"
+    },
+    {
+      "id": "park-park-beryozovaya-roshcha",
+      "name": "Парк «Берёзовая роща»",
+      "address": "улица Куусинена",
+      "district": "Хорошёвский",
+      "website": "",
+      "wikipedia": "Берёзовая Роща (парк, Москва)"
+    },
+    {
+      "id": "park-chapaevskiy-park",
+      "name": "Чапаевский парк",
+      "address": "Чапаевский переулок",
+      "district": "Хорошёвский",
+      "website": "",
+      "wikipedia": "Чапаевский парк"
+    },
+    {
+      "id": "park-park-dubki",
+      "name": "Парк Дубки",
+      "address": "улица Дубки",
+      "district": "Тимирязевский",
+      "website": "http://liapark.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-park-fili",
+      "name": "Парк «Фили»",
+      "address": "Большая Филёвская улица, 22",
+      "district": "Филёвский Парк",
+      "website": "https://parkfili.com/",
+      "wikipedia": "Филёвский парк"
+    },
+    {
+      "id": "park-memorialno-parkovyy-kompleks-geroev-pervoy-mirovoy-voyny",
+      "name": "Мемориально-парковый комплекс героев Первой мировой войны",
+      "address": "Новопесчаная улица",
+      "district": "Сокол",
+      "website": "",
+      "wikipedia": "Мемориально-парковый комплекс героев Первой мировой войны"
+    },
+    {
+      "id": "park-park-ostankino",
+      "name": "Парк Останкино",
+      "address": "1-я Останкинская улица, 5",
+      "district": "Останкинский",
+      "website": "https://ostankino.vdnh.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-timiryazevskiy-park",
+      "name": "Тимирязевский парк",
+      "address": "Тимирязевская улица",
+      "district": "Тимирязевский",
+      "website": "",
+      "wikipedia": "Тимирязевский парк"
+    },
+    {
+      "id": "park-park-akveduk",
+      "name": "Парк «Ростокинский акведук»",
+      "address": "улица Бажова",
+      "district": "Ростокино",
+      "website": "https://park-yauza.info/",
+      "wikipedia": ""
+    },
+    {
+      "id": "park-glavnyy-botanicheskiy-sad",
+      "name": "Главный ботанический сад",
+      "address": "Ботаническая улица, 4",
+      "district": "Останкинский",
+      "website": "http://gbsad.ru/",
+      "wikipedia": "Главный ботанический сад имени Н. В. Цицина РАН"
+    },
+    {
+      "id": "park-perovskiy-park",
+      "name": "Перовский парк",
+      "address": "улица Лазо, 7",
+      "district": "Перово",
+      "website": "",
+      "wikipedia": "Перовский парк"
+    },
+    {
+      "id": "park-sad-budushchego",
+      "name": "Сад будущего",
+      "address": "улица Вильгельма Пика",
+      "district": "Ростокино",
+      "website": "https://park-yauza.info/park/sad-budushchego/",
+      "wikipedia": "Сад будущего (парк)"
+    },
+    {
+      "id": "park-park-imeni-yu-m-luzhkova",
+      "name": "Парк имени Ю. М. Лужкова",
+      "address": "проспект Андропова, 58А",
+      "district": "Нагатино-Садовники",
+      "website": "http://www.sadovniki.park-kuzminki.ru",
+      "wikipedia": "Парк имени Ю. М. Лужкова"
+    },
+    {
+      "id": "park-izmaylovskiy-park",
+      "name": "Измайловский парк",
+      "address": "аллея Большого Круга, 7",
+      "district": "Измайлово",
+      "website": "https://www.izmailovsky-park.ru/",
+      "wikipedia": "Измайлово (природно-исторический парк)"
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "category": "theatre",
+  "city": "Москва",
+  "district": "Центр + ближайшие",
+  "places": [
+    {
+      "id": "theatre-bolshoy-teatr-kamernaya-stsena-im-b-a-pokrovskogo",
+      "name": "Большой театр. Камерная сцена им. Б. А. Покровского",
+      "address": "Никольская улица, 17",
+      "district": "Тверской",
+      "website": "https://bolshoi.ru/",
+      "wikipedia": "Камерный музыкальный театр имени Б. А. Покровского"
+    },
+    {
+      "id": "theatre-rossiyskiy-gosudarstvennyy-akademicheskiy-molodyozhnyy-teatr",
+      "name": "Российский государственный академический молодёжный театр",
+      "address": "Театральная площадь, 2",
+      "district": "Тверской",
+      "website": "https://ramt.ru/",
+      "wikipedia": "Российский академический молодёжный театр"
+    },
+    {
+      "id": "theatre-malyy-teatr",
+      "name": "Малый театр",
+      "address": "Театральный проезд, 1",
+      "district": "Тверской",
+      "website": "http://maly.ru/",
+      "wikipedia": "Малый театр"
+    },
+    {
+      "id": "theatre-bolshoy-teatr-istoricheskaya-stsena",
+      "name": "Большой театр, Историческая сцена",
+      "address": "Театральная площадь, 1",
+      "district": "Тверской",
+      "website": "https://www.bolshoi.ru/",
+      "wikipedia": "Большой театр"
+    },
+    {
+      "id": "theatre-moskovskiy-teatr-operetty",
+      "name": "Московский театр оперетты",
+      "address": "улица Большая Дмитровка, 6",
+      "district": "Тверской",
+      "website": "http://mosoperetta.ru/",
+      "wikipedia": "Московский театр оперетты"
+    },
+    {
+      "id": "theatre-teatr-estrady",
+      "name": "Театр Эстрады",
+      "address": "Берсеневская набережная, 20/2",
+      "district": "Якиманка",
+      "website": "",
+      "wikipedia": "Московский театр эстрады"
+    },
+    {
+      "id": "theatre-moskovskiy-khudozhestvennyy-teatr-im-a-p-chekhova",
+      "name": "Московский художественный театр им. А. П. Чехова",
+      "address": "Камергерский переулок, 3 с1",
+      "district": "Тверской",
+      "website": "http://www.mxat.ru/",
+      "wikipedia": "Московский Художественный театр имени А. П. Чехова"
+    },
+    {
+      "id": "theatre-teatr-okolo-doma-stanislavskogo",
+      "name": "Театр «Около дома Станиславского»",
+      "address": "Вознесенский переулок, 9 с3",
+      "district": "Пресненский",
+      "website": "http://okolo.ru/",
+      "wikipedia": "Около дома Станиславского"
+    },
+    {
+      "id": "theatre-teatr-im-vl-mayakovskogo",
+      "name": "Театр им. Вл. Маяковского",
+      "address": "Большая Никитская улица, 19/13",
+      "district": "Пресненский",
+      "website": "http://www.mayakovsky.ru/",
+      "wikipedia": "Московский академический театр имени Владимира Маяковского"
+    },
+    {
+      "id": "theatre-gelikon-opera",
+      "name": "Геликон-опера",
+      "address": "Большая Никитская улица, 19/16",
+      "district": "Пресненский",
+      "website": "http://www.helikon.ru/",
+      "wikipedia": "Геликон-опера"
+    },
+    {
+      "id": "theatre-teatr-ermitazh",
+      "name": "Театр «Эрмитаж»",
+      "address": "улица Новый Арбат, 11 с2",
+      "district": "Арбат",
+      "website": "http://ermistage.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "theatre-mkhat-im-gorkogo",
+      "name": "МХАТ им. Горького",
+      "address": "Тверской бульвар, 22",
+      "district": "Пресненский",
+      "website": "http://www.mxat-teatr.ru/",
+      "wikipedia": "Московский Художественный академический театр имени М. Горького"
+    },
+    {
+      "id": "theatre-muzykalnyy-teatr-im-stanislavskogo-i-nemirovicha-danchenko",
+      "name": "Музыкальный театр им. Станиславского и Немировича-Данченко",
+      "address": "улица Большая Дмитровка, 17",
+      "district": "Тверской",
+      "website": "https://stanmus.ru/",
+      "wikipedia": "Театр имени Станиславского и Немировича-Данченко"
+    },
+    {
+      "id": "theatre-gitis-teatr",
+      "name": "ГИТИС-Театр",
+      "address": "Большой Гнездниковский переулок, 10",
+      "district": "Тверской",
+      "website": "http://www.gitis-teatr.ru/",
+      "wikipedia": "ГИТИС (театр)"
+    },
+    {
+      "id": "theatre-teatr-na-bronnoy",
+      "name": "Театр на Бронной",
+      "address": "Малая Бронная улица, 4 с2",
+      "district": "Пресненский",
+      "website": "http://mbronnaya.ru/",
+      "wikipedia": "Театр на Бронной"
+    },
+    {
+      "id": "theatre-gosudarstvennyy-teatr-natsiy",
+      "name": "Государственный театр наций",
+      "address": "Петровский переулок, 3",
+      "district": "Тверской",
+      "website": "http://theatreofnations.ru/",
+      "wikipedia": "Театр наций"
+    },
+    {
+      "id": "theatre-teatralnyy-tsentr-na-strastnom",
+      "name": "Театральный центр «На Страстном»",
+      "address": "Страстной бульвар, 8А",
+      "district": "Тверской",
+      "website": "https://nastrastnom.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "theatre-pushkin",
+      "name": "Московский драматический театр имени А. С. Пушкина",
+      "address": "Тверской бульвар, 23",
+      "district": "Пресненский",
+      "website": "https://teatrpushkin.ru/",
+      "wikipedia": "Московский драматический театр имени А. С. Пушкина"
+    },
+    {
+      "id": "theatre-teatr-et-cetera",
+      "name": "Театр Et Cetera",
+      "address": "Фролов переулок, 2",
+      "district": "Красносельский",
+      "website": "http://et-cetera.ru/",
+      "wikipedia": "Et cetera (театр)"
+    },
+    {
+      "id": "theatre-moskovskiy-teatr-myuzikla",
+      "name": "Московский театр мюзикла",
+      "address": "Пушкинская площадь, 2",
+      "district": "Тверской",
+      "website": "https://teamuz.ru/",
+      "wikipedia": "Театр мюзикла"
+    },
+    {
+      "id": "theatre-teatr-im-evgeniya-vakhtangova",
+      "name": "Театр им. Евгения Вахтангова",
+      "address": "улица Арбат, 26",
+      "district": "Арбат",
+      "website": "https://vakhtangov.ru/",
+      "wikipedia": "Театр имени Е. Б. Вахтангова"
+    },
+    {
+      "id": "theatre-obraztsov",
+      "name": "Театр кукол имени С. В. Образцова",
+      "address": "Садовая-Самотёчная улица, 3",
+      "district": "Тверской",
+      "website": "https://puppet.ru/",
+      "wikipedia": "Театр кукол имени С. В. Образцова"
+    },
+    {
+      "id": "theatre-teatr-lenkom-marka-zakharova",
+      "name": "Театр «Ленком Марка Захарова»",
+      "address": "улица Малая Дмитровка, 6",
+      "district": "Тверской",
+      "website": "https://www.lenkom.ru/",
+      "wikipedia": "Ленком Марка Захарова"
+    },
+    {
+      "id": "theatre-teatr-sovremennik",
+      "name": "Театр «Современник»",
+      "address": "Чистопрудный бульвар, 19 с1",
+      "district": "Басманный",
+      "website": "http://www.sovremennik.ru/",
+      "wikipedia": "Современник (театр)"
+    },
+    {
+      "id": "theatre-teatr-ekspromt",
+      "name": "Театр «Экспромт»",
+      "address": "улица Макаренко, 2/21 с2",
+      "district": "Басманный",
+      "website": "https://teatr-expromt.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "theatre-detskiy-muzykalnyy-teatr-yunogo-aktera",
+      "name": "Детский музыкальный театр юного актера",
+      "address": "улица Малая Дмитровка, 8 с4",
+      "district": "Тверской",
+      "website": "https://dmtya.ru/",
+      "wikipedia": "Детский музыкальный театр юного актёра"
+    },
+    {
+      "id": "theatre-elektroteatr-stanislavskiy",
+      "name": "Электротеатр Станиславский",
+      "address": "Тверская улица, 23",
+      "district": "Тверской",
+      "website": "https://electrotheatre.ru/",
+      "wikipedia": "Электротеатр Станиславский"
+    },
+    {
+      "id": "theatre-moskovskiy-teatr-yunogo-zritelya",
+      "name": "Московский театр юного зрителя",
+      "address": "Мамоновский переулок, 10",
+      "district": "Тверской",
+      "website": "http://www.moscowtyz.ru",
+      "wikipedia": "Московский театр юного зрителя"
+    },
+    {
+      "id": "theatre-shkola-dramaticheskogo-iskusstva",
+      "name": "Школа драматического искусства",
+      "address": "улица Сретенка, 19/27",
+      "district": "Мещанский",
+      "website": "http://sdart.ru/",
+      "wikipedia": "Школа драматического искусства"
+    },
+    {
+      "id": "theatre-masterskaya-12",
+      "name": "Мастерская «12»",
+      "address": "Поварская улица, 33 с1",
+      "district": "Арбат",
+      "website": "https://mikhalkov12.ru/",
+      "wikipedia": "Мастерская «12» Никиты Михалкова"
+    },
+    {
+      "id": "theatre-teatr-praktika",
+      "name": "Театр «Практика»",
+      "address": "Малый Козихинский переулок, 11/13",
+      "district": "Пресненский",
+      "website": "http://www.praktikatheatre.ru",
+      "wikipedia": "Практика (театр)"
+    },
+    {
+      "id": "theatre-moskovskiy-teatr-russkoy-dramy-pod-rukovodstvom-mikhaila-shchepenko",
+      "name": "Московский театр русской драмы под руководством Михаила Щепенко",
+      "address": "улица Земляной Вал, 64/17",
+      "district": "Таганский",
+      "website": "http://www.rus-drama.ru/",
+      "wikipedia": "Московский театр русской драмы под руководством Михаила Щепенко"
+    },
+    {
+      "id": "theatre-teatr-novaya-opera",
+      "name": "Театр «Новая опера»",
+      "address": "улица Каретный Ряд, 3 с2",
+      "district": "Тверской",
+      "website": "https://www.novayaopera.ru/",
+      "wikipedia": "Новая опера"
+    },
+    {
+      "id": "theatre-teatr-imeni-mossoveta",
+      "name": "Театр имени Моссовета",
+      "address": "Большая Садовая улица, 16 с1",
+      "district": "Тверской",
+      "website": "https://mossoveta.ru/",
+      "wikipedia": "Театр имени Моссовета"
+    },
+    {
+      "id": "theatre-teatr-na-taganke",
+      "name": "Театр на Таганке",
+      "address": "улица Земляной Вал, 76/21 с1",
+      "district": "Таганский",
+      "website": "http://tagankateatr.ru/",
+      "wikipedia": "Театр на Таганке"
+    },
+    {
+      "id": "theatre-teatr-most",
+      "name": "Театр «МОСТ»",
+      "address": "Большая Садовая улица, 6",
+      "district": "Пресненский",
+      "website": "https://www.teatrmost.ru/",
+      "wikipedia": "МОСТ (театр)"
+    },
+    {
+      "id": "theatre-teatr-satiry",
+      "name": "Театр сатиры",
+      "address": "Триумфальная площадь, 2 с1",
+      "district": "Тверской",
+      "website": "http://satire.ru/",
+      "wikipedia": "Театр сатиры (Москва)"
+    },
+    {
+      "id": "theatre-teatr-na-pokrovke",
+      "name": "Театр на Покровке",
+      "address": "улица Покровка, 50/2 с1",
+      "district": "Басманный",
+      "website": "http://www.napokrovke.ru/",
+      "wikipedia": "Театр на Покровке"
+    },
+    {
+      "id": "theatre-moskovskiy-otkrytyy-teatr-kukol",
+      "name": "Московский открытый театр кукол",
+      "address": "Пестовский переулок, 2",
+      "district": "Таганский",
+      "website": "https://puppetmo.ru/",
+      "wikipedia": "Московский областной театр кукол"
+    },
+    {
+      "id": "theatre-studiya-teatralnogo-iskusstva",
+      "name": "Студия театрального искусства",
+      "address": "улица Станиславского, 21 с7",
+      "district": "Таганский",
+      "website": "http://sti.ru/",
+      "wikipedia": "Студия театрального искусства"
+    },
+    {
+      "id": "theatre-teatr-aparte",
+      "name": "Театр «АпАРТе»",
+      "address": "улица Александра Солженицына, 17 с5",
+      "district": "Таганский",
+      "website": "https://www.aparte.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "theatre-teatr-imeni-gogolya",
+      "name": "Театр имени Гоголя",
+      "address": "улица Казакова, 8",
+      "district": "Басманный",
+      "website": "https://teatrgogolya.ru/",
+      "wikipedia": "Московский драматический театр имени Н. В. Гоголя"
+    },
+    {
+      "id": "theatre-teatr-russkaya-pesnya",
+      "name": "Театр «Русская песня»",
+      "address": "Олимпийский проспект, 14",
+      "district": "Мещанский",
+      "website": "http://folkteatr.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "theatre-moskovskiy-detskiy-skazochnyy-teatr",
+      "name": "Московский детский Сказочный театр",
+      "address": "Большой Факельный переулок, 18 с2",
+      "district": "Таганский",
+      "website": "http://skazkateatr.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "theatre-ugolok-dedushki-durova",
+      "name": "Уголок дедушки Дурова",
+      "address": "улица Дурова, 4",
+      "district": "Мещанский",
+      "website": "https://www.ugolokdurova.ru/",
+      "wikipedia": "Театр зверей имени Дурова"
+    },
+    {
+      "id": "theatre-teatr-rossiyskoy-armii",
+      "name": "Театр Российской армии",
+      "address": "Суворовская площадь, 2",
+      "district": "Мещанский",
+      "website": "https://teatrarmii.ru/",
+      "wikipedia": "Театр Российской армии"
+    },
+    {
+      "id": "theatre-teatr-terezy-durovoy",
+      "name": "Театр Терезы Дуровой",
+      "address": "Павловская улица, 6",
+      "district": "Даниловский",
+      "website": "https://teatrium.ru/",
+      "wikipedia": "Театр Терезы Дуровой"
+    },
+    {
+      "id": "theatre-moskovskiy-teatr-kukol",
+      "name": "Московский театр кукол",
+      "address": "Спартаковская улица, 26/30",
+      "district": "Басманный",
+      "website": "https://www.mospuppets.ru/",
+      "wikipedia": "Московский театр кукол"
+    },
+    {
+      "id": "theatre-teatr-modern",
+      "name": "Театр «Модерн»",
+      "address": "Спартаковская площадь, 9/1А",
+      "district": "Басманный",
+      "website": "http://www.modern-theatre.ru/",
+      "wikipedia": "Модерн (театр)"
+    },
+    {
+      "id": "theatre-masterskaya-p-n-fomenko-novaya-stsena",
+      "name": "Мастерская П. Н. Фоменко, новая сцена",
+      "address": "набережная Тараса Шевченко, 29",
+      "district": "Дорогомилово",
+      "website": "https://www.fomenki.ru/",
+      "wikipedia": "Мастерская Петра Фоменко"
+    }
+  ]
+}

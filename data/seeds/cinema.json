@@ -3,10 +3,429 @@
   "city": "Москва",
   "district": "ЦАО",
   "places": [
-    { "id": "cinema-hudozhestvenny", "name": "Кинотеатр «Художественный»", "website": "https://hudozhestvenny.ru", "wikipedia": "Художественный (кинотеатр)", "address": "Арбатская площадь, 14", "district": "Арбат" },
-    { "id": "cinema-oktyabr", "name": "Кинотеатр «Октябрь»", "website": "https://october.ru", "wikipedia": "Октябрь (кинотеатр)", "address": "Новый Арбат, 24", "district": "Арбат" },
-    { "id": "cinema-formula-cvetnoy", "name": "Формула Кино «Цветной»", "website": "https://formulakino.ru", "wikipedia": "Цветной (кинотеатр)", "address": "Цветной бульвар, 15", "district": "Тверской" },
-    { "id": "cinema-35mm", "name": "Кинотеатр «35 мм»", "website": "https://kino35mm.ru", "wikipedia": "35 мм (кинотеатр)", "address": "Покровка, 47/24", "district": "Басманный" },
-    { "id": "cinema-illyuzion", "name": "Кинотеатр «Иллюзион»", "website": "https://illuzion-cinema.ru", "wikipedia": "Иллюзион (кинотеатр)", "address": "Котельническая набережная, 1/15", "district": "Таганский" }
+    {
+      "id": "cinema-hudozhestvenny",
+      "name": "Кинотеатр «Художественный»",
+      "website": "https://hudozhestvenny.ru",
+      "wikipedia": "Художественный (кинотеатр)",
+      "address": "Арбатская площадь, 14",
+      "district": "Арбат"
+    },
+    {
+      "id": "cinema-oktyabr",
+      "name": "Кинотеатр «Октябрь»",
+      "website": "https://october.ru",
+      "wikipedia": "Октябрь (кинотеатр)",
+      "address": "Новый Арбат, 24",
+      "district": "Арбат"
+    },
+    {
+      "id": "cinema-formula-cvetnoy",
+      "name": "Формула Кино «Цветной»",
+      "website": "https://formulakino.ru",
+      "wikipedia": "Цветной (кинотеатр)",
+      "address": "Цветной бульвар, 15",
+      "district": "Тверской"
+    },
+    {
+      "id": "cinema-35mm",
+      "name": "Кинотеатр «35 мм»",
+      "website": "https://kino35mm.ru",
+      "wikipedia": "35 мм (кинотеатр)",
+      "address": "Покровка, 47/24",
+      "district": "Басманный"
+    },
+    {
+      "id": "cinema-illyuzion",
+      "name": "Кинотеатр «Иллюзион»",
+      "website": "https://illuzion-cinema.ru",
+      "wikipedia": "Иллюзион (кинотеатр)",
+      "address": "Котельническая набережная, 1/15",
+      "district": "Таганский"
+    },
+    {
+      "id": "cinema-gum-kinozal",
+      "name": "ГУМ Кинозал",
+      "address": "Красная площадь, 3",
+      "district": "Тверской",
+      "website": "https://gum.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kinoteatr-moskva",
+      "name": "Кинотеатр «Москва»",
+      "address": "улица Охотный Ряд, 2",
+      "district": "Тверской",
+      "website": "https://cinema.moscow/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-romanov-sinema",
+      "name": "Романов Синема",
+      "address": "Романов переулок, 4 с2",
+      "district": "Арбат",
+      "website": "https://romanov-cinema.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-pyat-zvyozd-na-novokuznetskoy",
+      "name": "Пять звёзд на Новокузнецкой",
+      "address": "Большой Овчинниковский переулок, 16",
+      "district": "Замоскворечье",
+      "website": "http://www.5zvezd.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-karo-11-oktyabr",
+      "name": "КАРО 11 Октябрь",
+      "address": "улица Новый Арбат, 24",
+      "district": "Арбат",
+      "website": "https://karofilm.ru/theatres/view/id/10",
+      "wikipedia": "Октябрь (кинотеатр, Москва)"
+    },
+    {
+      "id": "cinema-moskino-zhukovskiy",
+      "name": "Москино Жуковский",
+      "address": "Лялин переулок, 24-26 с2",
+      "district": "Басманный",
+      "website": "https://mos-kino.ru/cinema/moskino-zhukovskiy-/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-pyat-zvyozd-na-paveletskoy",
+      "name": "Пять звёзд на Павелецкой",
+      "address": "улица Бахрушина, 25",
+      "district": "Замоскворечье",
+      "website": "http://www.5zvezd.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-zvezda",
+      "name": "Москино Звезда",
+      "address": "улица Земляной Вал, 18/22",
+      "district": "Басманный",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-karo-7-atrium",
+      "name": "КАРО 7 Атриум",
+      "address": "улица Земляной Вал, 33",
+      "district": "Басманный",
+      "website": "https://karofilm.ru/cinema/list",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kinoteatr-mir-iskusstva",
+      "name": "Кинотеатр «Мир искусства»",
+      "address": "Долгоруковская улица, 33 с3",
+      "district": "Тверской",
+      "website": "http://www.chronotop.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-formula-kino-evropa",
+      "name": "Формула Кино Европа",
+      "address": "площадь Киевского Вокзала, 2",
+      "district": "Дорогомилово",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kinoparking-depo-tri-vokzala",
+      "name": "Кинопаркинг «Депо Три вокзала»",
+      "address": "Новорязанская улица, 23 с1",
+      "district": "Красносельский",
+      "website": "https://kinoteatr.ru/depo-cinemapark/#",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-zotov-kino",
+      "name": "Зотов.Кино",
+      "address": "Ходынская улица, 2 с1",
+      "district": "Пресненский",
+      "website": "https://centrezotov.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kinoteatr-pioner",
+      "name": "Кинотеатр «Пионер»",
+      "address": "Кутузовский проспект, 21",
+      "district": "Дорогомилово",
+      "website": "https://www.pioner-cinema.ru/",
+      "wikipedia": "Пионер (кинотеатр, Москва)"
+    },
+    {
+      "id": "cinema-sinema-star-marina-roshcha",
+      "name": "Синема Стар Марьина Роща",
+      "address": "улица Шереметьевская, 6 к1",
+      "district": "Марьина Роща",
+      "website": "https://cinemastar.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-sinema-star-erevan-plaza",
+      "name": "Синема Стар Ереван Плаза",
+      "address": "Большая Тульская улица, 13",
+      "district": "Даниловский",
+      "website": "https://cinemastar.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-formula-kino-siti",
+      "name": "Формула Кино Сити",
+      "address": "Пресненская набережная, 5",
+      "district": "Пресненский",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kronverk-sinema-lefortovo",
+      "name": "Кронверк Синема Лефортово",
+      "address": "шоссе Энтузиастов, 12 к2",
+      "district": "Лефортово",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/lefortovo/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-sinema-park-rivera",
+      "name": "Синема Парк Ривьера",
+      "address": "Автозаводская улица, 18",
+      "district": "Даниловский",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-sputnik",
+      "name": "Москино Спутник",
+      "address": "Солдатская улица, 15",
+      "district": "Лефортово",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kinomaks-mozaika",
+      "name": "Киномакс-Мозаика",
+      "address": "7-я Кожуховская улица, 9",
+      "district": "Южнопортовый",
+      "website": "https://kinomax.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-fakel",
+      "name": "Москино Факел",
+      "address": "шоссе Энтузиастов, 15/16",
+      "district": "Лефортово",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-formula-kino-na-polezhaevskoy",
+      "name": "Формула Кино на Полежаевской",
+      "address": "Хорошёвское шоссе, 27",
+      "district": "Хорошёвский",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-karo-sky-17-aviapark",
+      "name": "КАРО Sky 17 Авиапарк",
+      "address": "Ходынский бульвар, 4",
+      "district": "Хорошёвский",
+      "website": "https://karofilm.ru/cinema/list",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-raduga-kino",
+      "name": "Радуга Кино",
+      "address": "проспект Андропова, 8",
+      "district": "Даниловский",
+      "website": "https://www.megapoliscenter.com/entertainments/kinoteatr/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-sinema-park-mosfilm",
+      "name": "Синема Парк Мосфильм",
+      "address": "Мосфильмовская улица, 1 с44",
+      "district": "Раменки",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-sinema-star-rio-na-akademicheskoy",
+      "name": "Синема Стар Рио на Академической",
+      "address": "Большая Черёмушкинская улица, 1",
+      "district": "Котловка",
+      "website": "https://cinemastar.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-sinema-park-filion",
+      "name": "Синема Парк Филион",
+      "address": "Багратионовский проезд, 5",
+      "district": "Филёвский Парк",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kronverk-sinema-semyonovskiy",
+      "name": "Кронверк Синема Семёновский",
+      "address": "Семёновская площадь, 1",
+      "district": "Соколиная Гора",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-iskra",
+      "name": "Москино Искра",
+      "address": "улица Костякова, 10",
+      "district": "Тимирязевский",
+      "website": "https://www.mos-kino.ru/cinema/moskino_iskra/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-salyut",
+      "name": "Москино Салют",
+      "address": "улица Кедрова, 14 к3",
+      "district": "Академический",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-molodyozhnyy",
+      "name": "Москино Молодёжный",
+      "address": "Люблинская улица, 11",
+      "district": "Текстильщики",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-yunost",
+      "name": "Москино Юность",
+      "address": "улица Маршала Рыбалко, 1",
+      "district": "Щукино",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-formula-kino-na-kutuzovskom",
+      "name": "Формула кино на Кутузовском",
+      "address": "Кутузовский проспект, 57",
+      "district": "Фили-Давыдково",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-tula",
+      "name": "Москино Тула",
+      "address": "улица Кухмистерова, 4",
+      "district": "Печатники",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kinoteatr-lord",
+      "name": "Кинотеатр «Лорд»",
+      "address": "Мичуринский проспект, 27",
+      "district": "Раменки",
+      "website": "https://lordcinema.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-mirazh-sinema-evropolis",
+      "name": "Мираж Синема Европолис",
+      "address": "проспект Мира, 211 к2",
+      "district": "Свиблово",
+      "website": "https://www.mirage.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-karo-4-vysota",
+      "name": "КАРО 4 Высота",
+      "address": "улица Юных Ленинцев, 52",
+      "district": "Кузьминки",
+      "website": "https://karofilm.ru/cinema/list",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kinokvartal-na-varshavskoy",
+      "name": "Киноквартал на Варшавской",
+      "address": "Варшавское шоссе, 87Б",
+      "district": "Нагорный",
+      "website": "https://vkinokvartal.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-sinema-park-metropolis",
+      "name": "Синема Парк Метрополис",
+      "address": "Ленинградское шоссе, 16А с4",
+      "district": "Войковский",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-saturn",
+      "name": "Москино Сатурн",
+      "address": "Снежная улица, 18",
+      "district": "Свиблово",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-almaz-sinema-altufevskiy",
+      "name": "Алмаз Синема Алтуфьевский",
+      "address": "Алтуфьевское шоссе, 8",
+      "district": "Отрадное",
+      "website": "https://almazcinema.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-karo-10-shchuka",
+      "name": "КАРО 10 Щука",
+      "address": "Щукинская улица, 42",
+      "district": "Щукино",
+      "website": "https://karofilm.ru/cinema/list",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-almaz-sinema-azovskiy",
+      "name": "Алмаз Синема Азовский",
+      "address": "Азовская улица, 24 к3",
+      "district": "Зюзино",
+      "website": "https://almazcinema.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-kinoklub-muzey-eldar",
+      "name": "Киноклуб-музей «Эльдар»",
+      "address": "Ленинский проспект, 105",
+      "district": "Обручевский",
+      "website": "https://kinoklub-eldar.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-sinema-park-na-kaluzhskoy",
+      "name": "Синема Парк на Калужской",
+      "address": "Профсоюзная улица, 61А",
+      "district": "Черёмушки",
+      "website": "https://kinoteatr.ru/raspisanie-kinoteatrov/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-kosmos",
+      "name": "Москино Космос",
+      "address": "проспект Мира, 109",
+      "district": "Останкинский",
+      "website": "https://www.mos-kino.ru/cinema/",
+      "wikipedia": ""
+    },
+    {
+      "id": "cinema-moskino-angara",
+      "name": "Москино Ангара",
+      "address": "Чонгарский бульвар, 7",
+      "district": "Нагорный",
+      "website": "https://mos-kino.ru/cinema/moskino_angara/",
+      "wikipedia": ""
+    }
   ]
 }

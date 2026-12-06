@@ -3,15 +3,469 @@
   "city": "Москва",
   "district": "ЦАО",
   "places": [
-    { "id": "gallery-new-tretyakovka", "name": "Новая Третьяковка", "website": "https://www.tretyakovgallery.ru", "wikipedia": "Новая Третьяковка", "address": "Крымский Вал, 10", "district": "Якиманка" },
-    { "id": "gallery-pushkin-19-20", "name": "Галерея искусства стран Европы и Америки XIX–XX веков", "website": "https://pushkinmuseum.art", "wikipedia": "Галерея искусства стран Европы и Америки", "address": "Волхонка, 14", "district": "Хамовники" },
-    { "id": "gallery-muar", "name": "Музей архитектуры им. А. В. Щусева", "website": "https://muar.ru", "wikipedia": "Музей архитектуры имени А. В. Щусева", "address": "Воздвиженка, 5", "district": "Тверской" },
-    { "id": "gallery-winzavod", "name": "Центр современного искусства «Винзавод»", "website": "https://winzavod.ru", "wikipedia": "Винзавод (центр современного искусства)", "address": "4-й Сыромятнический переулок, 1/8", "district": "Басманный" },
-    { "id": "gallery-ekaterina", "name": "Фонд культуры «Екатерина»", "website": "https://fond-ekaterina.ru", "wikipedia": "Фонд культуры «Екатерина»", "address": "Кузнецкий Мост, 21/5", "district": "Тверской" },
-    { "id": "gallery-manege", "name": "Выставочный зал «Манеж»", "website": "https://moscowmanege.ru", "wikipedia": "Манеж (Москва)", "address": "Манежная площадь, 1", "district": "Тверской" },
-    { "id": "gallery-new-manege", "name": "«Новый Манеж»", "website": "https://moscowmanege.ru", "wikipedia": "Новый Манеж", "address": "Георгиевский переулок, 3/3", "district": "Тверской" },
-    { "id": "gallery-cdh", "name": "Центральный дом художника", "website": "https://cdh.ru", "wikipedia": "Центральный дом художника", "address": "Крымский Вал, 10", "district": "Якиманка" },
-    { "id": "gallery-artplay", "name": "Дизайн-центр «Артплей»", "website": "https://artplay.ru", "wikipedia": "Артплей", "address": "Нижняя Сыромятническая улица, 10", "district": "Басманный" },
-    { "id": "gallery-krasny-oktyabr", "name": "Центр «Красный Октябрь»", "website": "https://krasnyoktyabr.com", "wikipedia": "Красный Октябрь (кондитерская фабрика)", "address": "Берсеневская набережная, 6", "district": "Якиманка" }
+    {
+      "id": "gallery-new-tretyakovka",
+      "name": "Новая Третьяковка",
+      "website": "https://www.tretyakovgallery.ru",
+      "wikipedia": "Новая Третьяковка",
+      "address": "Крымский Вал, 10",
+      "district": "Якиманка"
+    },
+    {
+      "id": "gallery-pushkin-19-20",
+      "name": "Галерея искусства стран Европы и Америки XIX–XX веков",
+      "website": "https://pushkinmuseum.art",
+      "wikipedia": "Галерея искусства стран Европы и Америки",
+      "address": "Волхонка, 14",
+      "district": "Хамовники"
+    },
+    {
+      "id": "gallery-muar",
+      "name": "Музей архитектуры им. А. В. Щусева",
+      "website": "https://muar.ru",
+      "wikipedia": "Музей архитектуры имени А. В. Щусева",
+      "address": "Воздвиженка, 5",
+      "district": "Тверской"
+    },
+    {
+      "id": "gallery-winzavod",
+      "name": "Центр современного искусства «Винзавод»",
+      "website": "https://winzavod.ru",
+      "wikipedia": "Винзавод (центр современного искусства)",
+      "address": "4-й Сыромятнический переулок, 1/8",
+      "district": "Басманный"
+    },
+    {
+      "id": "gallery-ekaterina",
+      "name": "Фонд культуры «Екатерина»",
+      "website": "https://fond-ekaterina.ru",
+      "wikipedia": "Фонд культуры «Екатерина»",
+      "address": "Кузнецкий Мост, 21/5",
+      "district": "Тверской"
+    },
+    {
+      "id": "gallery-manege",
+      "name": "Выставочный зал «Манеж»",
+      "website": "https://moscowmanege.ru",
+      "wikipedia": "Манеж (Москва)",
+      "address": "Манежная площадь, 1",
+      "district": "Тверской"
+    },
+    {
+      "id": "gallery-new-manege",
+      "name": "«Новый Манеж»",
+      "website": "https://moscowmanege.ru",
+      "wikipedia": "Новый Манеж",
+      "address": "Георгиевский переулок, 3/3",
+      "district": "Тверской"
+    },
+    {
+      "id": "gallery-cdh",
+      "name": "Центральный дом художника",
+      "website": "https://cdh.ru",
+      "wikipedia": "Центральный дом художника",
+      "address": "Крымский Вал, 10",
+      "district": "Якиманка"
+    },
+    {
+      "id": "gallery-artplay",
+      "name": "Дизайн-центр «Артплей»",
+      "website": "https://artplay.ru",
+      "wikipedia": "Артплей",
+      "address": "Нижняя Сыромятническая улица, 10",
+      "district": "Басманный"
+    },
+    {
+      "id": "gallery-krasny-oktyabr",
+      "name": "Центр «Красный Октябрь»",
+      "website": "https://krasnyoktyabr.com",
+      "wikipedia": "Красный Октябрь (кондитерская фабрика)",
+      "address": "Берсеневская набережная, 6",
+      "district": "Якиманка"
+    },
+    {
+      "id": "gallery-galereya-triumf",
+      "name": "Галерея «Триумф»",
+      "address": "улица Ильинка, 3/8 с5",
+      "district": "Тверской",
+      "website": "http://www.triumph-gallery.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-mamontovykh",
+      "name": "Галерея Мамонтовых",
+      "address": "Лаврушинский переулок, 11 к1",
+      "district": "Якиманка",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-tsentr-sovremennogo-iskusstva-az-art",
+      "name": "Центр современного искусства AZ/ART",
+      "address": "улица Маросейка, 11/4 с1",
+      "district": "Басманный",
+      "website": "https://azart.moscow/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-graund-solyanka",
+      "name": "ГРАУНД Солянка",
+      "address": "улица Солянка, 1/2 с2",
+      "district": "Басманный",
+      "website": "https://solyanka.org/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-vystavochnyy-zal-doma-gogolya",
+      "name": "Выставочный зал Дома Гоголя",
+      "address": "Никитский бульвар, 7А",
+      "district": "Арбат",
+      "website": "http://www.domgogolya.ru/events/exhibitions",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-art-brut",
+      "name": "Art & Brut",
+      "address": "Армянский переулок, 1/8 с1",
+      "district": "Басманный",
+      "website": "https://artbrutmoscow.com",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-vystavochnyy-zal-mskh-na-kuznetskom-mostu",
+      "name": "Выставочный зал МСХ на Кузнецком Мосту",
+      "address": "улица Кузнецкий Мост, 20",
+      "district": "Мещанский",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-omelchenko-gallery",
+      "name": "Omelchenko Gallery",
+      "address": "Староконюшенный переулок, 32",
+      "district": "Арбат",
+      "website": "https://www.omelchenkogallery.com/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-a3",
+      "name": "Галерея А3",
+      "address": "Староконюшенный переулок, 39",
+      "district": "Арбат",
+      "website": "https://a3.vzmoscow.ru/",
+      "wikipedia": "А3 (галерея)"
+    },
+    {
+      "id": "gallery-fond-in-artibus",
+      "name": "Фонд In Artibus",
+      "address": "Пречистенская набережная, 17",
+      "district": "Хамовники",
+      "website": "https://inartibus.org/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-sistema-gallery",
+      "name": "Sistema Gallery",
+      "address": "Бобров переулок, 4 с4",
+      "district": "Красносельский",
+      "website": "https://sistema.gallery/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-mmoma-na-petrovke",
+      "name": "ММОМА на Петровке",
+      "address": "улица Петровка, 25 с1",
+      "district": "Тверской",
+      "website": "https://mmoma.ru/",
+      "wikipedia": "Московский музей современного искусства"
+    },
+    {
+      "id": "gallery-galereya-kino",
+      "name": "Галерея «Кино»",
+      "address": "улица Малая Молчановка, 8 с1",
+      "district": "Арбат",
+      "website": "https://www.gallerykino.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-multimedia-art-muzey",
+      "name": "Мультимедиа Арт Музей",
+      "address": "улица Остоженка, 16",
+      "district": "Хамовники",
+      "website": "https://mamm.art/",
+      "wikipedia": "Мультимедиа-арт-музей"
+    },
+    {
+      "id": "gallery-galereya-na-trubnoy",
+      "name": "Галерея «На Трубной»",
+      "address": "1-й Колобовский переулок, 16 с1",
+      "district": "Тверской",
+      "website": "https://trubnaya.vzmoscow.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-vincent",
+      "name": "Галерея Vincent",
+      "address": "Садовническая улица, 57 с1",
+      "district": "Замоскворечье",
+      "website": "https://artvincent.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-natali-ushakovoy",
+      "name": "Галерея Натальи Ушаковой",
+      "address": "Рыбников переулок, 2",
+      "district": "Красносельский",
+      "website": "https://www.nataliaushakova.com/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-nashi-khudozhniki",
+      "name": "Галерея «Наши художники»",
+      "address": "Сеченовский переулок, 2",
+      "district": "Хамовники",
+      "website": "http://www.kournikovagallery.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-vzglyad-rebyonka",
+      "name": "Галерея «Взгляд ребёнка»",
+      "address": "Пушкарёв переулок, 16",
+      "district": "Мещанский",
+      "website": "https://www.vzglyad.org/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galerie-iragui",
+      "name": "Galerie Iragui",
+      "address": "улица Малая Полянка, 7 с5",
+      "district": "Якиманка",
+      "website": "http://www.iragui.com/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-stella-art-foundation",
+      "name": "Stella Art Foundation",
+      "address": "Скарятинский переулок, 7",
+      "district": "Пресненский",
+      "website": "http://safmuseum.org/index.php",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-fond-ruarts",
+      "name": "Фонд Ruarts",
+      "address": "Трубниковский переулок, 6",
+      "district": "Арбат",
+      "website": "https://ruarts.foundation",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-g1-gallery",
+      "name": "G1 Gallery",
+      "address": "Плотников переулок, 10",
+      "district": "Хамовники",
+      "website": "https://www.g1.gallery/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galeev-galereya",
+      "name": "Галеев-галерея",
+      "address": "Большой Козихинский переулок, 19/6 с1",
+      "district": "Пресненский",
+      "website": "https://ggallery.ru/",
+      "wikipedia": "Галеев-Галерея"
+    },
+    {
+      "id": "gallery-tsereteli",
+      "name": "Галерея искусств Зураба Церетели",
+      "address": "улица Пречистенка, 19",
+      "district": "Хамовники",
+      "website": "https://rah.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-artstory",
+      "name": "Галерея ARTSTORY",
+      "address": "Старопименовский переулок, 14",
+      "district": "Тверской",
+      "website": "https://www.art-story.com/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-mmoma-v-ermolaevskom-pereulke",
+      "name": "ММОМА в Ермолаевском переулке",
+      "address": "Ермолаевский переулок, 17 с1",
+      "district": "Пресненский",
+      "website": "https://mmoma.ru/exhibitions/ermolaevsky17/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-lyumer",
+      "name": "Галерея Люмьер",
+      "address": "улица Большая Полянка, 61 с1",
+      "district": "Якиманка",
+      "website": "https://lumiere.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-vasiliya-nesterenko",
+      "name": "Галерея Василия Нестеренко",
+      "address": "улица Малая Дмитровка, 29 с4",
+      "district": "Тверской",
+      "website": "https://nesterenko.arts.mos.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-zdes-na-taganke",
+      "name": "Галерея «Здесь на Таганке»",
+      "address": "Таганская улица, 31/22",
+      "district": "Таганский",
+      "website": "https://vzmoscow.ru/galleries/exhib_hall_here_taganka/index.php",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-na-shabolovke",
+      "name": "Галерея «На Шаболовке»",
+      "address": "улица Серпуховский Вал, 24 к2",
+      "district": "Даниловский",
+      "website": "https://shabolovka.vzmoscow.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-peresvetov-pereulok",
+      "name": "Галерея «Пересветов переулок»",
+      "address": "Пересветов переулок, 4 к1",
+      "district": "Даниловский",
+      "website": "https://vzmoscow.ru/galleries/gallery_peresvetov/index.php",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-na-peschanoy",
+      "name": "Галерея «На Песчаной»",
+      "address": "Новопесчаная улица, 23 к7",
+      "district": "Сокол",
+      "website": "https://psch.vzmoscow.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-nagornaya",
+      "name": "Галерея «Нагорная»",
+      "address": "улица Ремизова, 10",
+      "district": "Котловка",
+      "website": "https://vzmoscow.ru/galleries/gallery_nagornaya/index.php",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-khodynka",
+      "name": "Галерея «Ходынка»",
+      "address": "улица Ирины Левченко, 2",
+      "district": "Щукино",
+      "website": "https://vzmoscow.ru/galleries/khodinka/index.php",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-na-kashirke",
+      "name": "Галерея «На Каширке»",
+      "address": "улица Академика Миллионщикова, 35 к5",
+      "district": "Нагатино-Садовники",
+      "website": "https://www.nakashirke.com/",
+      "wikipedia": "На Каширке"
+    },
+    {
+      "id": "gallery-galereya-izmaylovo",
+      "name": "Галерея «Измайлово»",
+      "address": "Измайловский проезд, 4",
+      "district": "Измайлово",
+      "website": "https://vzmoscow.ru/galleries/gallery_izmailovo/index.php",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-xxi-veka",
+      "name": "Галерея XXI века",
+      "address": "Кременчугская улица, 22",
+      "district": "Фили-Давыдково",
+      "website": "https://vzmoscow.ru/galleries/gallery_21c/index.php",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-galereya-iskusstva-stran-evropy-i-ameriki-xix-xx-vekov",
+      "name": "Галерея искусства стран Европы и Америки XIX—XX веков",
+      "address": "улица Волхонка, 14 с6",
+      "district": "Хамовники",
+      "website": "https://pushkinmuseum.art/museum/buildings/gallery",
+      "wikipedia": "Галерея нового искусства"
+    },
+    {
+      "id": "gallery-galereya-ili-glazunova",
+      "name": "Галерея Ильи Глазунова",
+      "address": "улица Волхонка, 13",
+      "district": "Хамовники",
+      "website": "https://glazunov-gallery.ru/",
+      "wikipedia": "Картинная галерея Ильи Глазунова"
+    },
+    {
+      "id": "gallery-ivanovskiy-zal-rgb",
+      "name": "Ивановский зал РГБ",
+      "address": "улица Воздвиженка, 3/5 с7",
+      "district": "Арбат",
+      "website": "https://www.rsl.ru/ru/events/halls/ivanovsky-hall",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-tretyakovskaya-galereya",
+      "name": "Третьяковская галерея",
+      "address": "Лаврушинский переулок, 10",
+      "district": "Якиманка",
+      "website": "https://www.tretyakovgallery.ru/for-visitors/museums/tretyakovskaya-galereya/",
+      "wikipedia": "Третьяковская галерея"
+    },
+    {
+      "id": "gallery-ges-2",
+      "name": "Дом культуры «ГЭС-2»",
+      "address": "Болотная набережная, 15",
+      "district": "Якиманка",
+      "website": "https://ges-2.org/",
+      "wikipedia": "ГЭС-2 (Москва)"
+    },
+    {
+      "id": "gallery-manege-x",
+      "name": "Центральный выставочный зал «Манеж»",
+      "address": "Манежная площадь, 1",
+      "district": "Тверской",
+      "website": "https://moscowmanege.ru/",
+      "wikipedia": "Манеж (Москва)"
+    },
+    {
+      "id": "gallery-artplay-x",
+      "name": "Центр дизайна Artplay",
+      "address": "Нижняя Сыромятническая улица, 10",
+      "district": "Басманный",
+      "website": "https://artplay.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-zotov",
+      "name": "Центр «Зотов»",
+      "address": "Ходынская улица, 2 с1",
+      "district": "Пресненский",
+      "website": "https://centrezotov.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "gallery-garage",
+      "name": "Музей современного искусства «Гараж»",
+      "address": "улица Крымский Вал, 9 с32",
+      "district": "Якиманка",
+      "website": "https://garagemca.org/",
+      "wikipedia": "Гараж (музей)"
+    },
+    {
+      "id": "gallery-new-manege-x",
+      "name": "Выставочный зал «Новый Манеж»",
+      "address": "Георгиевский переулок, 3 с3",
+      "district": "Тверской",
+      "website": "https://moscowmanege.ru/",
+      "wikipedia": "Новый Манеж"
+    }
   ]
 }

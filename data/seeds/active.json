@@ -3,15 +3,485 @@
   "city": "Москва",
   "district": "ЦАО",
   "places": [
-    { "id": "active-chaika", "name": "Бассейн «Чайка»", "website": "https://chaika.ru", "wikipedia": "Чайка (бассейн)", "address": "Турчанинов переулок, 3/1", "district": "Хамовники" },
-    { "id": "active-gorky-skate", "name": "Каток в Парке Горького", "website": "https://gorky-park.ru", "wikipedia": "Парк Горького (Москва)", "address": "Крымский Вал, 9", "district": "Якиманка" },
-    { "id": "active-patriarshiye-skate", "name": "Каток на Патриарших прудах", "website": "", "wikipedia": "Патриаршие пруды", "address": "Малая Бронная, 12", "district": "Пресненский" },
-    { "id": "active-chistye-skate", "name": "Каток на Чистопрудном бульваре", "website": "", "wikipedia": "Чистопрудный бульвар", "address": "Чистопрудный бульвар", "district": "Басманный" },
-    { "id": "active-gorky-boats", "name": "Лодочная станция Парка Горького", "website": "https://gorky-park.ru", "wikipedia": "Парк Горького (Москва)", "address": "Крымский Вал, 9", "district": "Якиманка" },
-    { "id": "active-muzeon-velo", "name": "Велопрокат «Музеон»", "website": "https://muzeon.ru", "wikipedia": "Музеон (парк)", "address": "Крымская набережная, 2", "district": "Якиманка" },
-    { "id": "active-gorky-skatepark", "name": "Скейт-парк Парка Горького", "website": "https://gorky-park.ru", "wikipedia": "Парк Горького (Москва)", "address": "Крымский Вал, 9", "district": "Якиманка" },
-    { "id": "active-presnya-skate", "name": "Каток на Красной Пресне", "website": "", "wikipedia": "Красная Пресня (парк)", "address": "Мантулинская улица, 5", "district": "Пресненский" },
-    { "id": "active-ermitazh-skate", "name": "Каток в саду «Эрмитаж»", "website": "https://ermitazh.org", "wikipedia": "Эрмитаж (сад)", "address": "Каретный Ряд, 3", "district": "Тверской" },
-    { "id": "active-olympiysky", "name": "Спортивный комплекс «Олимпийский»", "website": "https://olimpik.ru", "wikipedia": "Олимпийский (спортивный комплекс)", "address": "Олимпийский проспект, 16", "district": "Мещанский" }
+    {
+      "id": "active-chaika",
+      "name": "Бассейн «Чайка»",
+      "website": "https://chaika.ru",
+      "wikipedia": "Чайка (бассейн)",
+      "address": "Турчанинов переулок, 3/1",
+      "district": "Хамовники"
+    },
+    {
+      "id": "active-gorky-skate",
+      "name": "Каток в Парке Горького",
+      "website": "https://gorky-park.ru",
+      "wikipedia": "Парк Горького (Москва)",
+      "address": "Крымский Вал, 9",
+      "district": "Якиманка"
+    },
+    {
+      "id": "active-patriarshiye-skate",
+      "name": "Каток на Патриарших прудах",
+      "website": "",
+      "wikipedia": "Патриаршие пруды",
+      "address": "Малая Бронная, 12",
+      "district": "Пресненский"
+    },
+    {
+      "id": "active-chistye-skate",
+      "name": "Каток на Чистопрудном бульваре",
+      "website": "",
+      "wikipedia": "Чистопрудный бульвар",
+      "address": "Чистопрудный бульвар",
+      "district": "Басманный"
+    },
+    {
+      "id": "active-gorky-boats",
+      "name": "Лодочная станция Парка Горького",
+      "website": "https://gorky-park.ru",
+      "wikipedia": "Парк Горького (Москва)",
+      "address": "Крымский Вал, 9",
+      "district": "Якиманка"
+    },
+    {
+      "id": "active-muzeon-velo",
+      "name": "Велопрокат «Музеон»",
+      "website": "https://muzeon.ru",
+      "wikipedia": "Музеон (парк)",
+      "address": "Крымская набережная, 2",
+      "district": "Якиманка"
+    },
+    {
+      "id": "active-gorky-skatepark",
+      "name": "Скейт-парк Парка Горького",
+      "website": "https://gorky-park.ru",
+      "wikipedia": "Парк Горького (Москва)",
+      "address": "Крымский Вал, 9",
+      "district": "Якиманка"
+    },
+    {
+      "id": "active-presnya-skate",
+      "name": "Каток на Красной Пресне",
+      "website": "",
+      "wikipedia": "Красная Пресня (парк)",
+      "address": "Мантулинская улица, 5",
+      "district": "Пресненский"
+    },
+    {
+      "id": "active-ermitazh-skate",
+      "name": "Каток в саду «Эрмитаж»",
+      "website": "https://ermitazh.org",
+      "wikipedia": "Эрмитаж (сад)",
+      "address": "Каретный Ряд, 3",
+      "district": "Тверской"
+    },
+    {
+      "id": "active-olympiysky",
+      "name": "Спортивный комплекс «Олимпийский»",
+      "website": "https://olimpik.ru",
+      "wikipedia": "Олимпийский (спортивный комплекс)",
+      "address": "Олимпийский проспект, 16",
+      "district": "Мещанский"
+    },
+    {
+      "id": "active-joy-yoga",
+      "name": "Joy yoga",
+      "address": "улица Воздвиженка, 7/6 с1",
+      "district": "Арбат",
+      "website": "https://joy-yoga.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-top-pilates",
+      "name": "Top Pilates",
+      "address": "Брюсов переулок, 2/14 к4",
+      "district": "Пресненский",
+      "website": "http://www.top-pilates.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-kometa-black-na-trubnoy",
+      "name": "Kometa Black на Трубной",
+      "address": "Трубная площадь, 2",
+      "district": "Мещанский",
+      "website": "https://kometa.fit/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-klub-sportivnogo-fekhtovaniya-lider",
+      "name": "Клуб спортивного фехтования «Лидер»",
+      "address": "улица Остоженка, 7 с1",
+      "district": "Хамовники",
+      "website": "https://fencingmoscowepee.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-ddx-fitness-strastnoy",
+      "name": "DDX Fitness Страстной",
+      "address": "Страстной бульвар, 10 к1",
+      "district": "Тверской",
+      "website": "https://www.ddxfitness.ru/clubs/ddx-strastnoy/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-fizkulturno-ozdorovitelnyy-kompleks-potapovskiy",
+      "name": "Физкультурно-оздоровительный комплекс «Потаповский»",
+      "address": "Чистопрудный бульвар, 14 с4",
+      "district": "Басманный",
+      "website": "http://цаоспорт.рф/%D0%A4%D0%9E%D0%9A-%D0%9F%D0%BE%D1%82%D0%B0%D0%BF%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-fitnes-klub-onegin",
+      "name": "Фитнес-клуб Onegin",
+      "address": "улица Малая Полянка, 2",
+      "district": "Якиманка",
+      "website": "http://oneginclub.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-holi-yoga",
+      "name": "Holi Yoga",
+      "address": "улица Малая Ордынка, 19",
+      "district": "Замоскворечье",
+      "website": "https://www.holiyoga.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-go-boxing-na-arbate",
+      "name": "Go Boxing на Арбате",
+      "address": "улица Большая Молчановка, 34 с2",
+      "district": "Арбат",
+      "website": "https://goboxing.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-x-fit-chistye-prudy",
+      "name": "X-Fit Чистые пруды",
+      "address": "улица Жуковского, 14 с1",
+      "district": "Басманный",
+      "website": "https://chistyeprudy.xfit.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-fitnes-studiya-personalnogo-treninga-oksany-shchezhinoy",
+      "name": "Фитнес-студия персонального тренинга Оксаны Щежиной",
+      "address": "Старопименовский переулок, 4 с2",
+      "district": "Тверской",
+      "website": "https://oxanafit.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-world-class-zhitnaya",
+      "name": "World Class Житная",
+      "address": "Житная улица, 14 с2",
+      "district": "Якиманка",
+      "website": "https://special.worldclass.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-basseyn-universitetskiy",
+      "name": "Бассейн Университетский",
+      "address": "улица Земляной Вал, 71 с2",
+      "district": "Таганский",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-world-class-zemlyanoy-val",
+      "name": "World Class Земляной Вал",
+      "address": "улица Земляной Вал, 9",
+      "district": "Басманный",
+      "website": "https://www.worldclass.ru/clubs/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-ufc-gym-atrium",
+      "name": "UFC GYM Атриум",
+      "address": "улица Земляной Вал, 33",
+      "district": "Басманный",
+      "website": "https://ufcgymrussia.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-sportivnyy-basketbolnyy-klub-gloriya-olimpiyskogo-rezerva",
+      "name": "Спортивный баскетбольный клуб «Глория» олимпийского резерва",
+      "address": "Зоологическая улица, 26А",
+      "district": "Пресненский",
+      "website": "https://mba.mossport.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-basseyn-sechenovskogo-universiteta",
+      "name": "Бассейн Сеченовского университета",
+      "address": "улица Плющиха, 57 с1",
+      "district": "Хамовники",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-arena4sporta",
+      "name": "Арена4спорта",
+      "address": "Партийный переулок, 1 к58 с1",
+      "district": "Даниловский",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-skalodrom-limestone",
+      "name": "Скалодром «Limestone»",
+      "address": "Доброслободская улица, 21",
+      "district": "Басманный",
+      "website": "https://lmstn.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-fok-na-taganke",
+      "name": "ФОК на Таганке",
+      "address": "Рабочая улица, 30 с3",
+      "district": "Таганский",
+      "website": "https://sportcentrmsk.ru/sportsoorujenia/fok_na_taganke/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-basseyn-atlant",
+      "name": "Бассейн «Атлант»",
+      "address": "улица Талалихина, 28 с2",
+      "district": "Таганский",
+      "website": "https://www.mybasseyn.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-sportivnaya-shkola-olimpiyskogo-rezerva-o-25",
+      "name": "Спортивная школа олимпийского резерва № 25",
+      "address": "улица Сущёвский Вал, 56",
+      "district": "Мещанский",
+      "website": "http://sportschool-25.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-dvorets-gimnastiki-iriny-viner-usmanovoy",
+      "name": "Дворец гимнастики Ирины Винер-Усмановой",
+      "address": "улица Лужники, 24 с24",
+      "district": "Хамовники",
+      "website": "https://luzhniki.ru/",
+      "wikipedia": "Дворец гимнастики Ирины Винер"
+    },
+    {
+      "id": "active-basseyn-sportkompleksa-niu-mei",
+      "name": "Бассейн спорткомплекса НИУ МЭИ",
+      "address": "Энергетический проезд, 3 с3",
+      "district": "Лефортово",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-sportivnyy-zal-druzhba",
+      "name": "Спортивный зал «Дружба»",
+      "address": "улица Лужники, 24 с5",
+      "district": "Хамовники",
+      "website": "https://luzhniki.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-multisport",
+      "name": "Мультиспорт",
+      "address": "улица Лужники, 24 с10",
+      "district": "Хамовники",
+      "website": "https://multisport.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-dvorets-tennisa-luzhniki",
+      "name": "Дворец тенниса «Лужники»",
+      "address": "улица Лужники, 24 с21",
+      "district": "Хамовники",
+      "website": "https://tennis.luzhniki.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-paris-saint-germain-academy-russia",
+      "name": "Paris Saint-Germain Academy Russia",
+      "address": "улица Лужники, 24 с46",
+      "district": "Хамовники",
+      "website": "https://psgacademy.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-dvorets-vodnykh-vidov-sporta-luzhniki",
+      "name": "Дворец водных видов спорта «Лужники»",
+      "address": "улица Лужники, 24 с4",
+      "district": "Хамовники",
+      "website": "https://aqua.luzhniki.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-tsska-arena",
+      "name": "ЦСКА Арена",
+      "address": "Автозаводская улица, 23А",
+      "district": "Даниловский",
+      "website": "https://icearenamsk.ru",
+      "wikipedia": "ЦСКА Арена"
+    },
+    {
+      "id": "active-olimpiyskiy-tsentr-sinkhronnogo-plavaniya-anastasii-davydovoy",
+      "name": "Олимпийский центр синхронного плавания Анастасии Давыдовой",
+      "address": "Автозаводская улица, 23А к4",
+      "district": "Даниловский",
+      "website": "http://davidovacenter.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-ledovyy-dvorets-kristall",
+      "name": "Ледовый дворец «Кристалл»",
+      "address": "улица Лужники, 24 с14",
+      "district": "Хамовники",
+      "website": "https://ld-crystal.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-skalodrom-tokio",
+      "name": "Скалодром «Токио»",
+      "address": "Новодмитровская улица, 5А с3",
+      "district": "Бутырский",
+      "website": "https://www.climbin.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-tennisnyy-tsentr-akademiya-spartak",
+      "name": "Теннисный центр «Академия „Спартак“»",
+      "address": "Майский просек, 7 с3",
+      "district": "Сокольники",
+      "website": "https://tenniscentre-spartak.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-plavatelnyy-basseyn-pioner",
+      "name": "Плавательный бассейн Пионер",
+      "address": "улица Фотиевой, 16 к2",
+      "district": "Гагаринский",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-apia-arena",
+      "name": "Апиа Арена",
+      "address": "улица Яблочкова, 7",
+      "district": "Бутырский",
+      "website": "https://apiaarena.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-skalodrom-atmosfera",
+      "name": "Скалодром «Атмосфера»",
+      "address": "Электролитный проезд, 7/2",
+      "district": "Нагорный",
+      "website": "https://www.atmosfera.rocks/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-basseyn-rgsu",
+      "name": "Бассейн РГСУ",
+      "address": "улица Вильгельма Пика, 4 с12",
+      "district": "Ростокино",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-basseyn-ksk-luch",
+      "name": "бассейн КСК Луч",
+      "address": "1-я Владимирская улица, 10б, стр.2",
+      "district": "Перово",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-sok-plavatelnyy-basseyn",
+      "name": "Плавательный бассейн Тимирязевской академии",
+      "address": "Лиственничная аллея, 12Б",
+      "district": "Тимирязевский",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-navka-arena",
+      "name": "Навка Арена",
+      "address": "улица Нижние Мнёвники, 10А",
+      "district": "Хорошёво-Мнёвники",
+      "website": "https://navkaarena.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-klub-detskogo-plavaniya-1-y-basseyn",
+      "name": "Клуб детского плавания «1-й бассейн»",
+      "address": "2-я Институтская улица, 7 с2",
+      "district": "Рязанский",
+      "website": "",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-basseyn-akademicheskiy",
+      "name": "Бассейн «Академический»",
+      "address": "Большая Академическая улица, 77А с3",
+      "district": "Коптево",
+      "website": "http://basseinsao.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-olimpiyskiy-uchebno-sportivnyy-tsentr-krylatskoe",
+      "name": "Олимпийский учебно-спортивный центр «Крылатское»",
+      "address": "Крылатская улица, 2 с3",
+      "district": "Крылатское",
+      "website": "https://grebnoy-kanal.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-olimpik-star",
+      "name": "Олимпик Стар",
+      "address": "Рублёвское шоссе, 10",
+      "district": "Филёвский Парк",
+      "website": "https://www.olympicstar.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-skalodrom-marina",
+      "name": "Скалодром Marina",
+      "address": "Ленинградское шоссе, 25А с4",
+      "district": "Войковский",
+      "website": "https://www.marina-club.ru/programms/rockclimbing/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-olimpiyskaya-derevnya-80",
+      "name": "Олимпийская деревня-80",
+      "address": "Мичуринский проспект, Олимпийская деревня, 2",
+      "district": "Тропарёво-Никулино",
+      "website": "http://www.sport-olimp80.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "active-luzhniki-grand-arena",
+      "name": "Большая спортивная арена «Лужники»",
+      "address": "улица Лужники, 24 с1",
+      "district": "Хамовники",
+      "website": "https://luzhniki.ru/",
+      "wikipedia": "Лужники (стадион)"
+    },
+    {
+      "id": "active-vtb-arena",
+      "name": "ВТБ Арена",
+      "address": "Ленинградский проспект, 36",
+      "district": "Аэропорт",
+      "website": "https://vtb-arena.com/",
+      "wikipedia": "ВТБ Арена"
+    },
+    {
+      "id": "active-skate-park-gorkogo",
+      "name": "Каток Парка Горького",
+      "address": "улица Крымский Вал, 9",
+      "district": "Якиманка",
+      "website": "https://park-gorkogo.ru/",
+      "wikipedia": ""
+    }
   ]
 }

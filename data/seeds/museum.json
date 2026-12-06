@@ -82,6 +82,374 @@
       "wikipedia": "Московский музей современного искусства",
       "address": "ул. Петровка, 25",
       "district": "Тверской"
+    },
+    {
+      "id": "museum-muzey-otechestvennoy-voyny-1812-goda",
+      "name": "Музей Отечественной войны 1812 года",
+      "address": "площадь Революции, 2/3",
+      "district": "Тверской",
+      "website": "https://shm.ru/museum/mov",
+      "wikipedia": "Музей Отечественной войны 1812 года"
+    },
+    {
+      "id": "museum-palaty-boyar-romanovykh",
+      "name": "Палаты бояр Романовых",
+      "address": "улица Варварка, 10",
+      "district": "Тверской",
+      "website": "https://www.shm.ru/museum/pbr/",
+      "wikipedia": "Палаты бояр Романовых"
+    },
+    {
+      "id": "museum-gosudarstvennyy-geologicheskiy-muzey-im-v-i-vernadskogo",
+      "name": "Государственный геологический музей им. В. И. Вернадского",
+      "address": "Моховая улица, 11 с11",
+      "district": "Тверской",
+      "website": "https://www.sgm.ru/",
+      "wikipedia": "Государственный геологический музей имени В. И. Вернадского РАН"
+    },
+    {
+      "id": "museum-zoologicheskiy-muzey-mgu",
+      "name": "Зоологический музей МГУ",
+      "address": "Большая Никитская улица, 6",
+      "district": "Тверской",
+      "website": "http://zmmu.msu.ru",
+      "wikipedia": "Зоологический музей Московского государственного университета"
+    },
+    {
+      "id": "museum-gosudarstvennyy-muzey-arkhitektury-im-a-v-shchuseva",
+      "name": "Государственный музей архитектуры им. А. В. Щусева",
+      "address": "улица Воздвиженка, 5/25",
+      "district": "Арбат",
+      "website": "https://muar.ru/",
+      "wikipedia": "Музей архитектуры имени А. В. Щусева"
+    },
+    {
+      "id": "museum-muzey-dom-na-naberezhnoy",
+      "name": "Музей «Дом на набережной»",
+      "address": "улица Серафимовича, 2/20",
+      "district": "Якиманка",
+      "website": "https://mosmuseum.ru/",
+      "wikipedia": "Дом на набережной (музей)"
+    },
+    {
+      "id": "museum-gosudarstvennyy-muzey-izobrazitelnykh-iskusstv-imeni-a-s-pushkina",
+      "name": "Государственный музей изобразительных искусств имени А. С. Пушкина",
+      "address": "улица Волхонка, 12 с1",
+      "district": "Хамовники",
+      "website": "https://pushkinmuseum.art/",
+      "wikipedia": "Государственный музей изобразительных искусств имени А. С. Пушкина"
+    },
+    {
+      "id": "museum-muzey-kvartira-v-e-meyerkholda",
+      "name": "Музей-квартира В. Э. Мейерхольда",
+      "address": "Брюсов переулок, 12",
+      "district": "Тверской",
+      "website": "https://www.gctm.ru/branch/mkm",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-muzey-kvartira-n-s-golovanova",
+      "name": "Музей-квартира Н.С. Голованова",
+      "address": "Брюсов переулок, 7",
+      "district": "Пресненский",
+      "website": "https://music-museum.ru",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-muzey-moskovskikh-streltsov",
+      "name": "Музей московских стрельцов",
+      "address": "Лаврушинский переулок, 17 с1",
+      "district": "Якиманка",
+      "website": "http://www.museumrvio.ru/streltsy-chamber/",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-muzey-art4",
+      "name": "Музей ART4",
+      "address": "Хлыновский тупик, 4",
+      "district": "Пресненский",
+      "website": "http://www.art4.ru/",
+      "wikipedia": "ART4.RU"
+    },
+    {
+      "id": "museum-dom-muzey-k-s-stanislavskogo",
+      "name": "Дом-музей К. С. Станиславского",
+      "address": "Леонтьевский переулок, 6",
+      "district": "Пресненский",
+      "website": "https://mxat.ru/",
+      "wikipedia": "Дом-музей Константина Станиславского"
+    },
+    {
+      "id": "museum-muzey-sobranie",
+      "name": "Музей «Собрание»",
+      "address": "улица Солянка, 16",
+      "district": "Таганский",
+      "website": "https://mus-col.com/",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-muzey-ogni-moskvy",
+      "name": "Музей «Огни Москвы»",
+      "address": "Армянский переулок, 3",
+      "district": "Басманный",
+      "website": "http://ognimos.ru",
+      "wikipedia": "Огни Москвы"
+    },
+    {
+      "id": "museum-muzey-mezhdunarodnogo-numizmaticheskogo-kluba",
+      "name": "Музей международного нумизматического клуба",
+      "address": "Большой Афанасьевский переулок, 24",
+      "district": "Арбат",
+      "website": "https://coinmuseum.ru/",
+      "wikipedia": "Музей Международного нумизматического клуба"
+    },
+    {
+      "id": "museum-kosmonavtiki",
+      "name": "Музей космонавтики",
+      "address": "проспект Мира, 111",
+      "district": "Останкинский",
+      "website": "https://kosmo-museum.ru/",
+      "wikipedia": "Музей космонавтики (Москва)"
+    },
+    {
+      "id": "museum-muzey-kvartira-a-b-goldenveyzera",
+      "name": "Музей-квартира А. Б. Гольденвейзера",
+      "address": "Тверская улица, 17",
+      "district": "Тверской",
+      "website": "https://music-museum.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-dom-muzey-a-n-ostrovskogo",
+      "name": "Дом-музей А.Н. Островского",
+      "address": "улица Малая Ордынка, 9/12 с6",
+      "district": "Замоскворечье",
+      "website": "http://www.gctm.ru/branches/dmo",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-dom-burganova",
+      "name": "Дом Бурганова",
+      "address": "Большой Афанасьевский переулок, 15 с9",
+      "district": "Хамовники",
+      "website": "http://burganov.ru/",
+      "wikipedia": "Дом Бурганова"
+    },
+    {
+      "id": "museum-dom-muzey-m-n-ermolovoy",
+      "name": "Дом-музей М. Н. Ермоловой",
+      "address": "Тверской бульвар, 11",
+      "district": "Пресненский",
+      "website": "http://www.gctm.ru/branches/dme",
+      "wikipedia": "Дом-музей М. Н. Ермоловой"
+    },
+    {
+      "id": "museum-dom-muzey-m-yu-lermontova",
+      "name": "Дом-музей М. Ю. Лермонтова",
+      "address": "улица Малая Молчановка, 2",
+      "district": "Арбат",
+      "website": "https://goslitmuz.ru/",
+      "wikipedia": "Дом-музей М. Ю. Лермонтова (Москва)"
+    },
+    {
+      "id": "museum-memorialnyy-muzey-kvartira-a-m-gorkogo",
+      "name": "Мемориальный музей-квартира А. М. Горького",
+      "address": "Малая Никитская улица, 6/2 с5",
+      "district": "Пресненский",
+      "website": "https://museum.imli.ru/",
+      "wikipedia": "Музей-квартира А. М. Горького (Москва)"
+    },
+    {
+      "id": "museum-muzey-pavla-i-sergeya-tretyakovykh",
+      "name": "Музей Павла и Сергея Третьяковых",
+      "address": "1-й Голутвинский переулок, 16 с1",
+      "district": "Якиманка",
+      "website": "https://www.tretyakovgallery.ru/exhibitions/o/muzey-pavla-i-sergeya-tretyakovykh",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-muzey-russkoy-ikony",
+      "name": "Музей русской иконы",
+      "address": "Гончарная улица, 3 с3",
+      "district": "Таганский",
+      "website": "http://www.russikona.ru",
+      "wikipedia": "Музей русской иконы"
+    },
+    {
+      "id": "museum-gosudarstvennyy-muzey-l-n-tolstogo",
+      "name": "Государственный музей Л. Н. Толстого",
+      "address": "улица Пречистенка, 11/8 с1",
+      "district": "Хамовники",
+      "website": "http://tolstoymuseum.ru/museums/museum_branchs/prechistenka",
+      "wikipedia": "Государственный музей Л. Н. Толстого"
+    },
+    {
+      "id": "museum-dom-muzey-a-i-gertsena",
+      "name": "Дом-музей А. И. Герцена",
+      "address": "переулок Сивцев Вражек, 27",
+      "district": "Хамовники",
+      "website": "http://goslitmuz.ru/museums/dom-muzey-a-i-gertsena/",
+      "wikipedia": "Дом-музей А. И. Герцена"
+    },
+    {
+      "id": "museum-memorialnyy-muzey-a-n-skryabina",
+      "name": "Мемориальный музей А. Н. Скрябина",
+      "address": "Большой Николопесковский переулок, 11 с1",
+      "district": "Арбат",
+      "website": "https://scriabinmuseum.ru/",
+      "wikipedia": "Государственный мемориальный музей А. Н. Скрябина"
+    },
+    {
+      "id": "museum-dom-muzey-mariny-tsvetaevoy",
+      "name": "Дом-музей Марины Цветаевой",
+      "address": "Борисоглебский переулок, 6 с1",
+      "district": "Арбат",
+      "website": "http://www.dommuseum.ru",
+      "wikipedia": "Дом-музей Марины Цветаевой"
+    },
+    {
+      "id": "museum-muzey-voennoy-formy",
+      "name": "Музей военной формы",
+      "address": "Большая Никитская улица, 46/17 с1",
+      "district": "Пресненский",
+      "website": "https://www.museum-vf.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-gosudarstvennyy-tsentralnyy-muzey-sovremennoy-istorii-rossii",
+      "name": "Государственный центральный музей современной истории России",
+      "address": "Тверская улица, 21",
+      "district": "Тверской",
+      "website": "http://sovrhistory.ru",
+      "wikipedia": "Музей современной истории России"
+    },
+    {
+      "id": "museum-muzey-v-a-tropinina-i-moskovskikh-khudozhnikov-ego-vremeni",
+      "name": "Музей В.А. Тропинина и московских художников его времени",
+      "address": "Щетининский переулок, 10 с1",
+      "district": "Якиманка",
+      "website": "https://www.museum-tropinina.ru/",
+      "wikipedia": "Музей В. А. Тропинина и московских художников его времени"
+    },
+    {
+      "id": "museum-bunker-703",
+      "name": "Бункер-703",
+      "address": "2-й Новокузнецкий переулок, 14 с1",
+      "district": "Замоскворечье",
+      "website": "https://bunker703.ru/",
+      "wikipedia": "Бункер-703"
+    },
+    {
+      "id": "museum-dom-muzey-i-s-turgeneva",
+      "name": "Дом-музей И. С. Тургенева",
+      "address": "улица Остоженка, 37",
+      "district": "Хамовники",
+      "website": "https://www.pushkinmuseum.ru/?q=content/muzey-turgeneva",
+      "wikipedia": "Музей И. С. Тургенева (Москва)"
+    },
+    {
+      "id": "museum-muzey-kholodnoy-voyny-ekspozitsionnyy-kompleks-bunker-42",
+      "name": "Музей холодной войны (экспозиционный комплекс Бункер-42)",
+      "address": "5-й Котельнический переулок, 11",
+      "district": "Таганский",
+      "website": "http://www.bunker42.com",
+      "wikipedia": "Музей холодной войны (Москва)"
+    },
+    {
+      "id": "museum-muzey-kvartira-a-s-pushkina",
+      "name": "Музей-квартира А. С. Пушкина",
+      "address": "улица Арбат, 53",
+      "district": "Арбат",
+      "website": "https://www.pushkinmuseum.ru/",
+      "wikipedia": "Мемориальная квартира Пушкина на Арбате"
+    },
+    {
+      "id": "museum-muzey-russkogo-zarubezhya",
+      "name": "Музей русского зарубежья",
+      "address": "Нижняя Радищевская улица, 2 с3",
+      "district": "Таганский",
+      "website": "https://www.domrz.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-dom-muzey-v-m-vasnetsova",
+      "name": "Дом-музей В.М. Васнецова",
+      "address": "переулок Васнецова, 13",
+      "district": "Мещанский",
+      "website": "https://www.tretyakovgallery.ru/",
+      "wikipedia": "Дом-музей В. М. Васнецова"
+    },
+    {
+      "id": "museum-rossiyskiy-natsionalnyy-muzey-muzyki",
+      "name": "Российский национальный музей музыки",
+      "address": "улица Фадеева, 4",
+      "district": "Тверской",
+      "website": "https://music-museum.ru/",
+      "wikipedia": "Российский национальный музей музыки"
+    },
+    {
+      "id": "museum-muzey-usadba-l-n-tolstogo-v-khamovnikakh",
+      "name": "Музей-усадьба Л. Н. Толстого в Хамовниках",
+      "address": "улица Льва Толстого, 21 с1",
+      "district": "Хамовники",
+      "website": "https://tolstoymuseum.ru/",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-muzey-serebryanogo-veka",
+      "name": "Музей Серебряного века",
+      "address": "проспект Мира, 30 с1",
+      "district": "Мещанский",
+      "website": "http://goslitmuz.ru/museums/muzey-serebryanogo-veka/",
+      "wikipedia": ""
+    },
+    {
+      "id": "museum-tsentralnyy-muzey-drevnerusskoy-kultury-i-iskusstva-im-andreya-rubleva",
+      "name": "Центральный музей древнерусской культуры и искусства им. Андрея Рублева",
+      "address": "Андроньевская площадь, 10 с8",
+      "district": "Таганский",
+      "website": "http://www.rublev-museum.ru",
+      "wikipedia": "Музей древнерусской культуры и искусства имени Андрея Рублёва"
+    },
+    {
+      "id": "museum-gosudarstvennyy-biologicheskiy-muzey-im-k-a-timiryazeva",
+      "name": "Государственный Биологический музей им. К.А. Тимирязева",
+      "address": "Малая Грузинская улица, 15 с2",
+      "district": "Пресненский",
+      "website": "http://www.gbmt.ru/",
+      "wikipedia": "Биологический музей имени К. А. Тимирязева"
+    },
+    {
+      "id": "museum-evreyskiy-muzey-i-tsentr-tolerantnosti",
+      "name": "Еврейский музей и центр толерантности",
+      "address": "улица Образцова, 11 с1А",
+      "district": "Марьина Роща",
+      "website": "https://www.jewish-museum.ru",
+      "wikipedia": "Еврейский музей и центр толерантности"
+    },
+    {
+      "id": "museum-muzey-russkogo-impressionizma",
+      "name": "Музей русского импрессионизма",
+      "address": "Ленинградский проспект, 15 с11",
+      "district": "Беговой",
+      "website": "http://www.rusimp.su",
+      "wikipedia": "Музей русского импрессионизма"
+    },
+    {
+      "id": "museum-muzey-panorama-borodinskaya-bitva",
+      "name": "Музей-панорама «Бородинская битва»",
+      "address": "Кутузовский проспект, 38 с1",
+      "district": "Дорогомилово",
+      "website": "http://www.1812panorama.ru/",
+      "wikipedia": "Бородинская панорама"
+    },
+    {
+      "id": "museum-muzey-zilart",
+      "name": "Музей «ЗИЛАРТ»",
+      "address": "бульвар Братьев Весниных, 3",
+      "district": "Даниловский",
+      "website": "https://zilartmuseum.ru/",
+      "wikipedia": ""
     }
   ]
 }
