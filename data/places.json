@@ -22,6 +22,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-tretyakovka.jpg",
+      "/places/museum-tretyakovka-1.jpg",
+      "/places/museum-tretyakovka-2.jpg"
     ]
   },
   {
@@ -47,6 +52,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-pushkin.jpg",
+      "/places/museum-pushkin-1.jpg",
+      "/places/museum-pushkin-2.jpg"
     ]
   },
   {
@@ -72,6 +82,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-history.jpg",
+      "/places/museum-history-1.jpg",
+      "/places/museum-history-2.jpg"
     ]
   },
   {
@@ -97,6 +112,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-armoury.jpg",
+      "/places/museum-armoury-1.jpg",
+      "/places/museum-armoury-2.jpg"
     ]
   },
   {
@@ -122,6 +142,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-moskovsky.jpg",
+      "/places/museum-moskovsky-1.jpg",
+      "/places/museum-moskovsky-2.jpg"
     ]
   },
   {
@@ -147,6 +172,10 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-mamm.jpg",
+      "/places/museum-mamm-1.jpg"
     ]
   },
   {
@@ -171,6 +200,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-garage.jpg",
+      "/places/museum-garage-1.jpg",
+      "/places/museum-garage-2.jpg"
     ]
   },
   {
@@ -196,6 +230,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-vostok.jpg",
+      "/places/museum-vostok-1.jpg",
+      "/places/museum-vostok-2.jpg"
     ]
   },
   {
@@ -221,6 +260,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-pushkin-state.jpg",
+      "/places/museum-pushkin-state-1.jpg",
+      "/places/museum-pushkin-state-2.jpg"
     ]
   },
   {
@@ -246,6 +290,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/museum-mmoma.jpg",
+      "/places/museum-mmoma-1.jpg",
+      "/places/museum-mmoma-2.jpg"
     ]
   },
   {
@@ -271,6 +320,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/gallery-new-tretyakovka.jpg",
+      "/places/gallery-new-tretyakovka-1.jpg",
+      "/places/gallery-new-tretyakovka-2.jpg"
     ]
   },
   {
@@ -321,6 +375,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/gallery-muar.jpg",
+      "/places/gallery-muar-1.jpg",
+      "/places/gallery-muar-2.jpg"
     ]
   },
   {
@@ -396,6 +455,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/gallery-manege.jpg",
+      "/places/gallery-manege-1.jpg",
+      "/places/gallery-manege-2.jpg"
     ]
   },
   {
@@ -421,6 +485,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/gallery-new-manege.jpg",
+      "/places/gallery-new-manege-1.jpg",
+      "/places/gallery-new-manege-2.jpg"
     ]
   },
   {
@@ -446,6 +515,10 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/gallery-cdh.jpg",
+      "/places/gallery-cdh-1.jpg"
     ]
   },
   {
@@ -496,6 +569,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/gallery-krasny-oktyabr.jpg",
+      "/places/gallery-krasny-oktyabr-1.jpg",
+      "/places/gallery-krasny-oktyabr-2.jpg"
     ]
   },
   {
@@ -521,6 +599,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/theatre-bolshoy.jpg",
+      "/places/theatre-bolshoy-1.jpg",
+      "/places/theatre-bolshoy-2.jpg"
     ]
   },
   {
@@ -546,6 +629,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/theatre-maly.jpg",
+      "/places/theatre-maly-1.jpg",
+      "/places/theatre-maly-2.jpg"
     ]
   },
   {
@@ -571,6 +659,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/cat-museum.jpg",
+      "/places/theatre-mht-1.jpg",
+      "/places/theatre-mht-2.jpg"
     ]
   },
   {
@@ -596,6 +689,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/theatre-sovremennik.jpg",
+      "/places/theatre-sovremennik-1.jpg",
+      "/places/theatre-sovremennik-2.jpg"
     ]
   },
   {
@@ -646,6 +744,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/theatre-lenkom.jpg",
+      "/places/theatre-lenkom-1.jpg",
+      "/places/theatre-lenkom-2.jpg"
     ]
   },
   {
@@ -671,6 +774,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/theatre-etcetera.jpg",
+      "/places/theatre-etcetera-1.jpg",
+      "/places/theatre-etcetera-2.jpg"
     ]
   },
   {
@@ -696,6 +804,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/theatre-tabakerka.jpg",
+      "/places/theatre-tabakerka-1.jpg",
+      "/places/theatre-tabakerka-2.jpg"
     ]
   },
   {
@@ -721,6 +834,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/theatre-operetta.jpg",
+      "/places/theatre-operetta-1.jpg",
+      "/places/theatre-operetta-2.jpg"
     ]
   },
   {
@@ -746,6 +864,10 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/theatre-novaya-opera.jpg",
+      "/places/theatre-novaya-opera-1.jpg"
     ]
   },
   {
@@ -896,6 +1018,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/park-gorky.jpg",
+      "/places/park-gorky-1.jpg",
+      "/places/park-gorky-2.jpg"
     ]
   },
   {
@@ -921,6 +1048,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/park-zaryadye.jpg",
+      "/places/park-zaryadye-1.jpg",
+      "/places/park-zaryadye-2.jpg"
     ]
   },
   {
@@ -946,6 +1078,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/park-alexandrovsky.jpg",
+      "/places/park-alexandrovsky-1.jpg",
+      "/places/park-alexandrovsky-2.jpg"
     ]
   },
   {
@@ -971,6 +1108,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/park-krasnaya-presnya.jpg",
+      "/places/park-krasnaya-presnya-1.jpg",
+      "/places/park-krasnaya-presnya-2.jpg"
     ]
   },
   {
@@ -996,6 +1138,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/park-patriarshiye.jpg",
+      "/places/park-patriarshiye-1.jpg",
+      "/places/park-patriarshiye-2.jpg"
     ]
   },
   {
@@ -1021,6 +1168,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/park-chistye-prudy.jpg",
+      "/places/park-chistye-prudy-1.jpg",
+      "/places/park-chistye-prudy-2.jpg"
     ]
   },
   {
@@ -1071,6 +1223,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/park-ekaterininsky.jpg",
+      "/places/park-ekaterininsky-1.jpg",
+      "/places/park-ekaterininsky-2.jpg"
     ]
   },
   {
@@ -1121,6 +1278,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/park-muzeon.jpg",
+      "/places/park-muzeon-1.jpg",
+      "/places/park-muzeon-2.jpg"
     ]
   },
   {
@@ -1146,6 +1308,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-chaika.jpg",
+      "/places/active-chaika-1.jpg",
+      "/places/active-chaika-2.jpg"
     ]
   },
   {
@@ -1171,6 +1338,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-gorky-skate.jpg",
+      "/places/active-gorky-skate-1.jpg",
+      "/places/active-gorky-skate-2.jpg"
     ]
   },
   {
@@ -1196,6 +1368,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-patriarshiye-skate.jpg",
+      "/places/active-patriarshiye-skate-1.jpg",
+      "/places/active-patriarshiye-skate-2.jpg"
     ]
   },
   {
@@ -1221,6 +1398,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-chistye-skate.jpg",
+      "/places/active-chistye-skate-1.jpg",
+      "/places/active-chistye-skate-2.jpg"
     ]
   },
   {
@@ -1246,6 +1428,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-gorky-boats.jpg",
+      "/places/active-gorky-boats-1.jpg",
+      "/places/active-gorky-boats-2.jpg"
     ]
   },
   {
@@ -1271,6 +1458,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-muzeon-velo.jpg",
+      "/places/active-muzeon-velo-1.jpg",
+      "/places/active-muzeon-velo-2.jpg"
     ]
   },
   {
@@ -1296,6 +1488,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-gorky-skatepark.jpg",
+      "/places/active-gorky-skatepark-1.jpg",
+      "/places/active-gorky-skatepark-2.jpg"
     ]
   },
   {
@@ -1321,6 +1518,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-presnya-skate.jpg",
+      "/places/active-presnya-skate-1.jpg",
+      "/places/active-presnya-skate-2.jpg"
     ]
   },
   {
@@ -1371,6 +1573,11 @@
       "minAge",
       "kidsFriendly",
       "indoor"
+    ],
+    "photos": [
+      "/places/active-olympiysky.jpg",
+      "/places/active-olympiysky-1.jpg",
+      "/places/active-olympiysky-2.jpg"
     ]
   }
 ]
