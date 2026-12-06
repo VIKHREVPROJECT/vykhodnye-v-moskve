@@ -4,6 +4,7 @@ import { CATEGORIES, DISTRICTS } from '../data'
 import { buildPlan } from '../lib/plan.js'
 import type { Place } from '../types'
 import RouteMap from '../components/RouteMap'
+import PlaceGallery from '../components/PlaceGallery'
 import curatedData from '../../data/places.json'
 
 const curatedPlaces = curatedData as Place[]
@@ -233,39 +234,63 @@ export default function Plan() {
 
           <div className="plan-descriptions">
             <h3>Описания мест</h3>
-            {displaySlots.map((slot) => (
-              <button
-                key={slot.period}
-                type="button"
-                className="desc-card"
-                onClick={() => setSelected(slot.place)}
-              >
-                {slot.place.photo && (
-                  <img
-                    className="desc-photo"
-                    src={slot.place.photo}
-                    alt={slot.place.name}
-                    loading="lazy"
-                  />
-                )}
-                <div className="desc-body">
-                  <div className="desc-title">
-                    <span className="plan-period">{slot.label}</span>
-                    <span>{slot.place.name}</span>
+            {displaySlots.map((slot) => {
+              const photos =
+                slot.place.photos ?? (slot.place.photo ? [slot.place.photo] : [])
+              return (
+                <article key={slot.period} className="desc-card">
+                  <PlaceGallery photos={photos} name={slot.place.name} />
+                  <div className="desc-body">
+                    <div className="desc-title">
+                      <span className="plan-period">{slot.label}</span>
+                      <h4>{slot.place.name}</h4>
+                    </div>
+                    {slot.place.description && (
+                      <p className="desc-text">{slot.place.description}</p>
+                    )}
+                    <div className="desc-meta">
+                      {slot.place.address && <span>{slot.place.address}</span>}
+                      {slot.place.openingHours && <span>{slot.place.openingHours}</span>}
+                      <span>
+                        {slot.place.price === 0 ? 'Бесплатно' : `${slot.place.price ?? 0} ₽`}
+                      </span>
+                    </div>
+                    <div className="desc-links">
+                      <button
+                        type="button"
+                        className="link-btn"
+                        onClick={() => setSelected(slot.place)}
+                      >
+                        Подробнее
+                      </button>
+                      {slot.place.website && (
+                        <a href={slot.place.website} target="_blank" rel="noreferrer">
+                          Сайт
+                        </a>
+                      )}
+                      {slot.place.lat !== undefined && slot.place.lon !== undefined && (
+                        <a
+                          href={`https://www.openstreetmap.org/?mlat=${slot.place.lat}&mlon=${slot.place.lon}#map=16/${slot.place.lat}/${slot.place.lon}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Карта
+                        </a>
+                      )}
+                      {slot.place.lat !== undefined && slot.place.lon !== undefined && (
+                        <a
+                          href={`https://yandex.ru/maps/?ll=${slot.place.lon},${slot.place.lat}&z=16&text=${encodeURIComponent('кафе')}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Еда рядом
+                        </a>
+                      )}
+                    </div>
                   </div>
-                  {slot.place.description && (
-                    <p className="desc-text">{slot.place.description}</p>
-                  )}
-                  <div className="desc-meta">
-                    {slot.place.address && <span>{slot.place.address}</span>}
-                    {slot.place.openingHours && <span>{slot.place.openingHours}</span>}
-                    <span>
-                      {slot.place.price === 0 ? 'Бесплатно' : `${slot.place.price ?? 0} ₽`}
-                    </span>
-                  </div>
-                </div>
-              </button>
-            ))}
+                </article>
+              )
+            })}
           </div>
 
           {plan.alternatives.length > 0 && (

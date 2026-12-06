@@ -20,6 +20,7 @@ export interface Place {
   lon?: number
   website?: string
   photo?: string
+  photos?: string[]
   description?: string
   price?: number
   durationMin?: number
