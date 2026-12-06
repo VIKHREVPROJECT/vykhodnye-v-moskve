@@ -1,0 +1,9 @@
+{
+  "userAgent": "vykhodnye-v-moskve-parser/0.3 (+https://github.com/VIKHREVPROJECT/vykhodnye-v-moskve)",
+  "rateLimitMs": 1000,
+  "retries": 3,
+  "cacheDir": "data/cache",
+  "output": "data/places.json",
+  "photoDir": "public/places",
+  "reportsDir": "docs/reports"
+}

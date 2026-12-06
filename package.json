@@ -7,7 +7,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "parse": "node scripts/parse.mjs",
+    "parse:museum": "node scripts/parse.mjs --category museum --limit 10",
+    "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -6,3 +6,5 @@ build/
 .env.*
 
 .ssh-key/
+data/cache/
+data/logs/
