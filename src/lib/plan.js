@@ -1,0 +1,232 @@
+// Движок подбора плана дня: профиль → маршрут по местам.
+// Чистая логика без сети и UI. Правила — docs/questionnaire-logic.md.
+
+const SPEED_KMH = 20
+const TRAVEL_BUFFER_MIN = 5
+const PERIOD_LABEL = { morning: 'Утро', day: 'День', evening: 'Вечер' }
+const DAY_KEYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
+
+export function haversineKm(a, b) {
+  const r = 6371
+  const dLat = ((b.lat - a.lat) * Math.PI) / 180
+  const dLon = ((b.lon - a.lon) * Math.PI) / 180
+  const lat1 = (a.lat * Math.PI) / 180
+  const lat2 = (b.lat * Math.PI) / 180
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2
+  return 2 * r * Math.asin(Math.sqrt(h))
+}
+
+export function estimateEtaMin(a, b) {
+  return Math.round((haversineKm(a, b) / SPEED_KMH) * 60) + TRAVEL_BUFFER_MIN
+}
+
+export function parseTime(text) {
+  const [h, m] = String(text).split(':').map(Number)
+  return h * 60 + (m || 0)
+}
+
+export function formatTime(minutes) {
+  const h = Math.floor(minutes / 60) % 24
+  const m = Math.round(minutes % 60)
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
+}
+
+function parseDays(text) {
+  const days = []
+  for (const rawChunk of text.split(',')) {
+    const chunk = rawChunk.trim()
+    const range = chunk.match(
+      /^(Пн|Вт|Ср|Чт|Пт|Сб|Вс)\s*[-–]\s*(Пн|Вт|Ср|Чт|Пт|Сб|Вс)$/,
+    )
+    if (range) {
+      const from = DAY_KEYS.indexOf(range[1])
+      const to = DAY_KEYS.indexOf(range[2])
+      for (let i = 0; i < 7; i += 1) {
+        const day = (from + i) % 7
+        days.push(day)
+        if (day === to) break
+      }
+    } else {
+      const index = DAY_KEYS.indexOf(chunk)
+      if (index !== -1) days.push(index)
+    }
+  }
+  return [...new Set(days)]
+}
+
+export function parseOpeningHours(raw) {
+  if (!raw) return null
+  const result = {}
+  for (const part of raw.split(';')) {
+    const match = part
+      .trim()
+      .match(/^([^0-9]+)\s*(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})$/)
+    if (!match) continue
+    const start = parseTime(match[2])
+    const end = parseTime(match[3])
+    for (const day of parseDays(match[1])) {
+      if (!result[day]) result[day] = []
+      result[day].push({ start, end })
+    }
+  }
+  return Object.keys(result).length > 0 ? result : null
+}
+
+function isOpenRange(hours, day, startMin, endMin) {
+  if (!hours) return null
+  const intervals = hours[day]
+  if (!intervals) return false
+  return intervals.some(
+    (interval) => startMin >= interval.start && endMin <= interval.end,
+  )
+}
+
+function scorePlace(place, ctx) {
+  const interestMatch =
+    ctx.interests.length === 0 || ctx.interests.includes(place.category) ? 1 : 0
+
+  const ageOk = place.minAge <= ctx.ageLimit
+  const ageScore = ageOk ? 1 : 0.3
+
+  const proximity = Math.max(
+    0,
+    Math.min(1, 1 - ctx.eta / Math.max(ctx.maxTravelMin, 1)),
+  )
+
+  const budgetScore = Math.max(
+    0,
+    Math.min(1, 1 - place.price / Math.max(ctx.priceLeft, 1)),
+  )
+
+  const diversity =
+    ctx.previousCategory && ctx.previousCategory === place.category ? 0.4 : 1
+
+  let eveningBonus = 0
+  if (ctx.period === 'evening') {
+    const preferred = ctx.eveningWithKids
+      ? ['park', 'active', 'theatre', 'museum']
+      : ['theatre', 'cinema', 'active', 'gallery']
+    if (preferred.includes(place.category)) eveningBonus = 0.15
+  }
+
+  const familyBonus = ctx.isFamily && place.kidsFriendly ? 0.1 : 0
+
+  return (
+    0.35 * interestMatch +
+    0.25 * ageScore +
+    0.2 * proximity +
+    0.15 * budgetScore +
+    0.05 * diversity +
+    eveningBonus +
+    familyBonus
+  )
+}
+
+export function buildPlan(profile, places) {
+  const startMin = parseTime(profile.startTime)
+  const endMin = parseTime(profile.endTime)
+  const totalMin = Math.max(endMin - startMin, 180)
+  const slotLen = Math.floor(totalMin / 3)
+
+  const interests = profile.interests ?? []
+  const kidsAges = profile.kidsAges ?? []
+  const minKidAge = kidsAges.length > 0 ? Math.min(...kidsAges) : null
+  const ageLimit =
+    profile.company === 'family' && minKidAge !== null ? minKidAge : profile.age
+  const day = profile.day ?? 5
+
+  const periods = [
+    { key: 'morning', start: startMin, end: startMin + slotLen },
+    { key: 'day', start: startMin + slotLen, end: startMin + 2 * slotLen },
+    { key: 'evening', start: startMin + 2 * slotLen, end: endMin },
+  ]
+
+  const slots = []
+  const chosen = new Set()
+  let budgetLeft = profile.budget
+  let currentTime = startMin
+  let previousPoint = profile.start
+
+  for (let i = 0; i < periods.length; i += 1) {
+    const period = periods[i]
+    const slotMinutes = Math.max(period.end - period.start, 30)
+
+    const candidates = places
+      .filter((place) => !chosen.has(place.id))
+      .filter(
+        (place) => interests.length === 0 || interests.includes(place.category),
+      )
+      .filter((place) => (place.price ?? 0) <= budgetLeft)
+      .map((place) => {
+        const eta = estimateEtaMin(previousPoint, place)
+        const estStart = Math.max(period.start, currentTime + eta)
+        const estEnd = estStart + (place.durationMin ?? 60)
+        const hours = parseOpeningHours(place.openingHours)
+        const open = isOpenRange(hours, day, estStart, estEnd)
+        const feasible =
+          eta + (place.durationMin ?? 60) <= slotMinutes && open !== false
+
+        const score = scorePlace(place, {
+          interests,
+          ageLimit,
+          isFamily: profile.company === 'family',
+          eta,
+          maxTravelMin: profile.maxTravelMin,
+          priceLeft: budgetLeft,
+          previousCategory: slots[i - 1]?.place.category ?? null,
+          eveningWithKids: profile.eveningWithKids,
+          period: period.key,
+        })
+
+        return { place, eta, feasible, score, open }
+      })
+      .sort((a, b) => b.score - a.score)
+
+    const feasible = candidates.filter((c) => c.feasible)
+    const best = (feasible.length > 0 ? feasible : candidates)[0]
+    if (!best) continue
+
+    const place = best.place
+    const startAt = Math.max(period.start, currentTime + best.eta)
+    const endAt = startAt + (place.durationMin ?? 60)
+
+    const notes = []
+    if (place.minAge > ageLimit) notes.push(`Рекомендовано ${place.minAge}+`)
+    if (best.open === null) notes.push('Часы уточните')
+
+    slots.push({
+      period: period.key,
+      label: PERIOD_LABEL[period.key],
+      place,
+      startTime: formatTime(startAt),
+      endTime: formatTime(endAt),
+      etaFromPreviousMin: best.eta,
+      price: place.price ?? 0,
+      notes,
+    })
+
+    chosen.add(place.id)
+    budgetLeft -= place.price ?? 0
+    currentTime = endAt
+    previousPoint = place
+  }
+
+  const alternatives = places
+    .filter((place) => !chosen.has(place.id))
+    .filter(
+      (place) => interests.length === 0 || !interests.includes(place.category),
+    )
+    .map((place) => ({ place, eta: estimateEtaMin(profile.start, place) }))
+    .sort((a, b) => a.eta - b.eta)
+    .slice(0, 6)
+    .map((item) => item.place)
+
+  return {
+    slots,
+    totalPrice: slots.reduce((sum, slot) => sum + slot.price, 0),
+    totalTravelMin: slots.reduce((sum, slot) => sum + slot.etaFromPreviousMin, 0),
+    alternatives,
+  }
+}
