@@ -37,7 +37,7 @@ function Planner() {
 
       <header className="header">
         <h1>Выходные в Москве</h1>
-        <p>Подбор культурных мест: музеи, галереи, театры и кинотеатры</p>
+        <p>Подбор культурных мест: музеи, галереи, театры, кино и активный отдых</p>
       </header>
 
       <form className="filters" onSubmit={handleSubmit}>
@@ -46,7 +46,7 @@ function Planner() {
           <select value={category} onChange={(e) => setCategory(e.target.value)}>
             {CATEGORIES.map((c) => (
               <option key={c.slug} value={c.slug}>
-                {c.emoji} {c.label}
+                {c.label}
               </option>
             ))}
           </select>
@@ -88,9 +88,7 @@ function Planner() {
               <li key={p.id} className="place">
                 <div className="place-title">
                   <span className="place-name">{p.name}</span>
-                  <span className="badge">
-                    {categoryObj.emoji} {p.category}
-                  </span>
+                  <span className="badge">{p.category}</span>
                 </div>
                 {p.address && <div className="place-address">{p.address}</div>}
                 <div className="place-links">

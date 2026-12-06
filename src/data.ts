@@ -4,7 +4,6 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'museum',
     label: 'Музеи',
-    emoji: '🏛️',
     filter: '["tourism"="museum"]',
     photo: '/cat-museum.jpg',
     fact: 'Оружейная палата Кремля — первый общедоступный музей Москвы, основан в 1806 году.',
@@ -12,15 +11,13 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'gallery',
     label: 'Галереи и выставки',
-    emoji: '🖼️',
     filter: '["tourism"="gallery"]',
     photo: '/cat-gallery.jpg',
-    fact: 'Третьяковская галерея основана в 1856 году — одно из крупнейших собраний русского искусства.',
+    fact: 'ВДНХ открылась в 1939 году — крупнейшая выставка достижений страны площадью более 300 гектаров.',
   },
   {
     slug: 'theatre',
     label: 'Театры',
-    emoji: '🎭',
     filter: '["amenity"="theatre"]',
     photo: '/cat-cinema.jpg',
     fact: 'Большой театр ведёт историю с 1776 года — один из старейших театров России.',
@@ -28,7 +25,6 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'cinema',
     label: 'Кинотеатры',
-    emoji: '🎬',
     filter: '["amenity"="cinema"]',
     photo: '/cat-theatre.jpg',
     fact: 'Фильм «Москва слезам не верит» получил «Оскар» в 1981 году — визитная карточка Москвы на экране.',
@@ -36,7 +32,6 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'active',
     label: 'Активный отдых',
-    emoji: '🏎️',
     filter: '["leisure"="sports_centre"]',
     photo: '/cat-active.jpg',
     fact: 'Георгий Чивчян — двукратный чемпион мира по дрифту (FIA Intercontinental Drifting Cup, 2018–2019).',

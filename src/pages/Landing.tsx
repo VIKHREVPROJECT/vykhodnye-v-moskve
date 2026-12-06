@@ -12,7 +12,7 @@ export default function Landing() {
           <h1>Выходные в Москве</h1>
           <p className="landing-tagline">
             Сервис, который помогает спланировать выходные: выберите, как хотите
-            отдохнуть и в какой части города — а мы подберём культурные места.
+            отдохнуть и в какой части города — а мы подберём места и соберём план дня.
           </p>
           <Link className="cta" to="/app">
             Подобрать места →
@@ -25,16 +25,56 @@ export default function Landing() {
         <p>
           Спланировать выходные в большом городе — это поиск событий по разным
           источникам и куча времени. Сервис собирает культурные места Москвы в
-          одном месте: музеи, галереи, театры и кинотеатры.
+          одном месте и составляет из них готовый план.
         </p>
       </section>
 
       <section className="landing-section">
         <h2>Как это работает</h2>
         <ol className="steps">
-          <li><span>1</span> Выберите категорию — музеи, галереи, театры или кино.</li>
-          <li><span>2</span> Укажите часть Москвы — округ, где планируете отдых.</li>
-          <li><span>3</span> Получите список мест с адресом, сайтом и картой.</li>
+          <li><span>1</span> Выберите формат отдыха, район и категорию.</li>
+          <li>
+            <span>2</span> Сервис подберёт места и соберёт{' '}
+            <strong>план дня</strong>: что посмотреть утром, днём и вечером.
+          </li>
+          <li>
+            <span>3</span> Получите маршрут на карте и сохраните план на выходные.
+          </li>
+        </ol>
+      </section>
+
+      <section className="landing-section roadmap">
+        <h2>Дорожная карта</h2>
+        <p>Сервис развивается от простого списка мест к полноценному плану дня.</p>
+        <ol className="roadmap-list">
+          <li className="roadmap-item done">
+            <span className="roadmap-badge">готово</span>
+            <div>
+              <strong>v1 — Подбор мест</strong>
+              <p>Список мест по категории и округу: адрес, сайт, точка на карте.</p>
+            </div>
+          </li>
+          <li className="roadmap-item next">
+            <span className="roadmap-badge">в плане</span>
+            <div>
+              <strong>v2 — План дня</strong>
+              <p>Утро → день → вечер: сервис сам расставит места и предложит перерывы.</p>
+            </div>
+          </li>
+          <li className="roadmap-item future">
+            <span className="roadmap-badge">идея</span>
+            <div>
+              <strong>v3 — Маршрут на карте</strong>
+              <p>Порядок точек, расстояния и время в пути между местами.</p>
+            </div>
+          </li>
+          <li className="roadmap-item future">
+            <span className="roadmap-badge">идея</span>
+            <div>
+              <strong>v4 — Персонализация</strong>
+              <p>Формат отдыха, возраст, погода и сохранение планов на выходные.</p>
+            </div>
+          </li>
         </ol>
       </section>
 
@@ -49,9 +89,7 @@ export default function Landing() {
             >
               <span className="category-overlay" />
               <div className="category-body">
-                <span className="category-title">
-                  {c.emoji} {c.label}
-                </span>
+                <span className="category-title">{c.label}</span>
                 <span className="category-fact">{c.fact}</span>
               </div>
             </div>
