@@ -229,6 +229,16 @@ export default function Plan() {
             <div className="plan-map-block">
               <h3>Карта маршрута</h3>
               <RouteMap key={mapKey} start={planStart} points={mapPoints} />
+              <a
+                className="yandex-route-link"
+                href={`https://yandex.ru/maps/?rtext=${[planStart, ...mapPoints]
+                  .map((p) => `${p.lon},${p.lat}`)
+                  .join('~')}&rtt=auto`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Открыть маршрут в Яндекс.Картах →
+              </a>
             </div>
           )}
 

@@ -919,6 +919,19 @@ body {
   overflow: hidden;
 }
 
+.yandex-route-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.yandex-route-link:hover {
+  text-decoration: underline;
+}
+
 .route-marker {
   background: #d32f2f;
   color: #fff;
