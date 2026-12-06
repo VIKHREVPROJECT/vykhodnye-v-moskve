@@ -205,6 +205,10 @@ export function buildPlan(profile, places) {
       etaFromPreviousMin: best.eta,
       price: place.price ?? 0,
       notes,
+      alternatives: candidates
+        .filter((candidate) => candidate.place.id !== place.id)
+        .slice(0, 5)
+        .map((candidate) => candidate.place),
     })
 
     chosen.add(place.id)

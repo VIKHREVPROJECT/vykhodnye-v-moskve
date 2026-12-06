@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { CATEGORIES, DISTRICTS } from '../data'
 import { buildPlan } from '../lib/plan.js'
 import type { Place } from '../types'
+import RouteMap from '../components/RouteMap'
 import curatedData from '../../data/places.json'
 
 const curatedPlaces = curatedData as Place[]
@@ -16,6 +17,7 @@ interface PlanSlot {
   etaFromPreviousMin: number
   price: number
   notes: string[]
+  alternatives: Place[]
 }
 
 interface PlanResult {
@@ -25,11 +27,16 @@ interface PlanResult {
   alternatives: Place[]
 }
 
+interface StartPoint {
+  lat: number
+  lon: number
+}
+
 function categoryLabel(value: string) {
   return CATEGORIES.find((c) => c.slug === value)?.label ?? value
 }
 
-function districtCenter(slug: string) {
+function districtCenter(slug: string): StartPoint {
   const district = DISTRICTS.find((d) => d.slug === slug) ?? DISTRICTS[0]
   const [south, west, north, east] = district.bbox
   return { lat: (south + north) / 2, lon: (west + east) / 2 }
@@ -38,7 +45,10 @@ function districtCenter(slug: string) {
 export default function Plan() {
   const [open, setOpen] = useState(false)
   const [plan, setPlan] = useState<PlanResult | null>(null)
+  const [planStart, setPlanStart] = useState<StartPoint | null>(null)
   const [selected, setSelected] = useState<Place | null>(null)
+  const [overrides, setOverrides] = useState<Record<string, Place>>({})
+  const [openAlternatives, setOpenAlternatives] = useState<string | null>(null)
 
   const [company, setCompany] = useState<'solo' | 'couple' | 'family' | 'friends'>('family')
   const [age, setAge] = useState(35)
@@ -64,12 +74,13 @@ export default function Plan() {
       .map((s) => Number(s.trim()))
       .filter((n) => Number.isFinite(n) && n > 0)
 
+    const start = districtCenter(startDistrict)
     const result = buildPlan(
       {
         company,
         age,
         kidsAges,
-        start: districtCenter(startDistrict),
+        start,
         maxTravelMin,
         budget,
         startTime,
@@ -82,7 +93,39 @@ export default function Plan() {
     ) as PlanResult
 
     setPlan(result)
+    setPlanStart(start)
+    setOverrides({})
+    setOpenAlternatives(null)
     setOpen(false)
+  }
+
+  function swapPlace(period: string, place: Place) {
+    setOverrides((current) => ({ ...current, [period]: place }))
+    setOpenAlternatives(null)
+  }
+
+  const displaySlots = plan
+    ? plan.slots.map((slot) => ({
+        ...slot,
+        place: overrides[slot.period] ?? slot.place,
+      }))
+    : []
+
+  const mapPoints = displaySlots
+    .filter((slot) => slot.place.lat !== undefined && slot.place.lon !== undefined)
+    .map((slot) => ({
+      lat: slot.place.lat as number,
+      lon: slot.place.lon as number,
+      label: slot.place.name,
+    }))
+
+  const mapKey = displaySlots.map((slot) => slot.place.id).join('|')
+
+  function alternativesFor(slot: PlanSlot) {
+    const current = overrides[slot.period] ?? slot.place
+    return [slot.place, ...(slot.alternatives ?? [])].filter(
+      (place) => place.id !== current.id,
+    )
   }
 
   return (
@@ -102,7 +145,7 @@ export default function Plan() {
           <li><span>1</span> Фильтр по интересам, бюджету и часам работы.</li>
           <li><span>2</span> Рейтинг: возраст, близость, бюджет, разнообразие.</li>
           <li><span>3</span> Сборка плана: утро → день → вечер с дорогой и ценой.</li>
-          <li><span>4</span> Снизу — альтернативы, если план не подошёл.</li>
+          <li><span>4</span> Снизу — карта, описания мест и альтернативы.</li>
         </ol>
         <button type="button" className="cta" onClick={() => setOpen(true)}>
           Начать подбор →
@@ -117,47 +160,126 @@ export default function Plan() {
           </div>
 
           <ol className="plan-slots">
-            {plan.slots.map((slot) => (
-              <li key={slot.period} className="plan-slot">
-                <button
-                  type="button"
-                  className="plan-slot-btn"
-                  onClick={() => setSelected(slot.place)}
-                >
-                  <span className="plan-time">
-                    {slot.startTime}–{slot.endTime}
-                  </span>
-                  <div className="plan-slot-body">
-                    <div className="plan-slot-title">
-                      <span className="plan-period">{slot.label}</span>
-                      <span className="plan-slot-name">{slot.place.name}</span>
+            {displaySlots.map((slot) => {
+              const alternatives = alternativesFor(slot)
+              return (
+                <li key={slot.period} className="plan-slot">
+                  <button
+                    type="button"
+                    className="plan-slot-btn"
+                    onClick={() => setSelected(slot.place)}
+                  >
+                    <span className="plan-time">
+                      {slot.startTime}–{slot.endTime}
+                    </span>
+                    <div className="plan-slot-body">
+                      <div className="plan-slot-title">
+                        <span className="plan-period">{slot.label}</span>
+                        <span className="plan-slot-name">{slot.place.name}</span>
+                      </div>
+                      <div className="plan-slot-meta">
+                        <span>{categoryLabel(slot.place.category)}</span>
+                        <span>
+                          {slot.place.price === 0 ? 'Бесплатно' : `${slot.place.price ?? 0} ₽`}
+                        </span>
+                        <span>дорога {slot.etaFromPreviousMin} мин</span>
+                        {slot.notes.map((note) => (
+                          <span key={note} className="plan-note">{note}</span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="plan-slot-meta">
-                      <span>{categoryLabel(slot.place.category)}</span>
-                      <span>{slot.price === 0 ? 'Бесплатно' : `${slot.price} ₽`}</span>
-                      <span>дорога {slot.etaFromPreviousMin} мин</span>
-                      {slot.notes.map((note) => (
-                        <span key={note} className="plan-note">{note}</span>
-                      ))}
+                  </button>
+
+                  {alternatives.length > 0 && (
+                    <div className="plan-slot-alts">
+                      <button
+                        type="button"
+                        className="plan-alts-toggle"
+                        onClick={() =>
+                          setOpenAlternatives((current) =>
+                            current === slot.period ? null : slot.period,
+                          )
+                        }
+                      >
+                        Другие варианты ({alternatives.length})
+                      </button>
+                      {openAlternatives === slot.period && (
+                        <div className="plan-alt-chips">
+                          {alternatives.map((alt) => (
+                            <button
+                              key={alt.id}
+                              type="button"
+                              className="plan-alt"
+                              onClick={() => swapPlace(slot.period, alt)}
+                            >
+                              {alt.name}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  </div>
-                </button>
-              </li>
-            ))}
+                  )}
+                </li>
+              )
+            })}
           </ol>
+
+          {planStart && mapPoints.length > 0 && (
+            <div className="plan-map-block">
+              <h3>Карта маршрута</h3>
+              <RouteMap key={mapKey} start={planStart} points={mapPoints} />
+            </div>
+          )}
+
+          <div className="plan-descriptions">
+            <h3>Описания мест</h3>
+            {displaySlots.map((slot) => (
+              <button
+                key={slot.period}
+                type="button"
+                className="desc-card"
+                onClick={() => setSelected(slot.place)}
+              >
+                {slot.place.photo && (
+                  <img
+                    className="desc-photo"
+                    src={slot.place.photo}
+                    alt={slot.place.name}
+                    loading="lazy"
+                  />
+                )}
+                <div className="desc-body">
+                  <div className="desc-title">
+                    <span className="plan-period">{slot.label}</span>
+                    <span>{slot.place.name}</span>
+                  </div>
+                  {slot.place.description && (
+                    <p className="desc-text">{slot.place.description}</p>
+                  )}
+                  <div className="desc-meta">
+                    {slot.place.address && <span>{slot.place.address}</span>}
+                    {slot.place.openingHours && <span>{slot.place.openingHours}</span>}
+                    <span>
+                      {slot.place.price === 0 ? 'Бесплатно' : `${slot.place.price ?? 0} ₽`}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
 
           {plan.alternatives.length > 0 && (
             <div className="plan-alternatives">
-              <h3>Альтернативы</h3>
+              <h3>Альтернативы вне интересов</h3>
               <div className="plan-alt-grid">
-                {plan.alternatives.map((p) => (
+                {plan.alternatives.map((place) => (
                   <button
-                    key={p.id}
+                    key={place.id}
                     type="button"
                     className="plan-alt"
-                    onClick={() => setSelected(p)}
+                    onClick={() => setSelected(place)}
                   >
-                    {p.name}
+                    {place.name}
                   </button>
                 ))}
               </div>
