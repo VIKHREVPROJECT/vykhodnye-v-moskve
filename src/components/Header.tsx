@@ -16,10 +16,16 @@ export default function Header() {
             Главная
           </NavLink>
           <NavLink
-            to="/app"
+            to="/places"
             className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
           >
-            Подобрать места
+            Список мест
+          </NavLink>
+          <NavLink
+            to="/plan"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            Подбор
           </NavLink>
           <a
             className="nav-link nav-link-gh"

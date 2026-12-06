@@ -11,7 +11,7 @@ function categoryLabel(value: string) {
   return CATEGORIES.find((c) => c.slug === value)?.label ?? value
 }
 
-function Planner() {
+function PlacesList() {
   const [category, setCategory] = useState(CATEGORIES[0].slug)
   const [district, setDistrict] = useState('cao')
   const [places, setPlaces] = useState<Place[] | null>(null)
@@ -59,9 +59,18 @@ function Planner() {
       </Link>
 
       <header className="header">
-        <h1>Выходные в Москве</h1>
-        <p>Подбор культурных мест: музеи, галереи, театры, кино и активный отдых</p>
+        <h1>Список мест</h1>
+        <p>
+          Все места ЦАО по категории и округу. Это именно список — для готового
+          маршрута перейдите в «Подбор».
+        </p>
       </header>
+
+      <p className="plan-link">
+        <Link className="cta" to="/plan">
+          Собрать план дня →
+        </Link>
+      </p>
 
       <form className="filters" onSubmit={handleSubmit}>
         <label className="field">
@@ -87,7 +96,7 @@ function Planner() {
         </label>
 
         <button type="submit" disabled={loading}>
-          {loading ? 'Ищем…' : 'Подобрать места'}
+          {loading ? 'Ищем…' : 'Показать места'}
         </button>
       </form>
 
@@ -172,4 +181,4 @@ function Planner() {
   )
 }
 
-export default Planner
+export default PlacesList

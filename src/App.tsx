@@ -1,7 +1,8 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import Landing from './pages/Landing'
-import Planner from './pages/Planner'
+import PlacesList from './pages/PlacesList'
+import Plan from './pages/Plan'
 
 function App() {
   return (
@@ -9,7 +10,9 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/app" element={<Planner />} />
+        <Route path="/places" element={<PlacesList />} />
+        <Route path="/plan" element={<Plan />} />
+        <Route path="/app" element={<Navigate to="/places" replace />} />
       </Routes>
     </BrowserRouter>
   )
