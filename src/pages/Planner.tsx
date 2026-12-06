@@ -6,7 +6,7 @@ import type { Place } from '../types'
 
 function Planner() {
   const [category, setCategory] = useState(CATEGORIES[0].slug)
-  const [district, setDistrict] = useState(DISTRICTS[0].slug)
+  const [district, setDistrict] = useState('cao')
   const [places, setPlaces] = useState<Place[] | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)

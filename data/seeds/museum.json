@@ -1,0 +1,87 @@
+{
+  "category": "museum",
+  "city": "Москва",
+  "district": "ЦАО",
+  "places": [
+    {
+      "id": "museum-tretyakovka",
+      "name": "Третьяковская галерея",
+      "website": "https://www.tretyakovgallery.ru",
+      "wikipedia": "Третьяковская галерея",
+      "address": "Лаврушинский пер., 10",
+      "district": "Якиманка"
+    },
+    {
+      "id": "museum-pushkin",
+      "name": "ГМИИ им. А. С. Пушкина",
+      "website": "https://pushkinmuseum.art",
+      "wikipedia": "Государственный музей изобразительных искусств имени А. С. Пушкина",
+      "address": "ул. Волхонка, 12",
+      "district": "Хамовники"
+    },
+    {
+      "id": "museum-history",
+      "name": "Государственный исторический музей",
+      "website": "https://shm.ru",
+      "wikipedia": "Государственный исторический музей",
+      "address": "Красная площадь, 1",
+      "district": "Тверской"
+    },
+    {
+      "id": "museum-armoury",
+      "name": "Оружейная палата",
+      "website": "https://kreml.ru",
+      "wikipedia": "Оружейная палата",
+      "address": "Московский Кремль",
+      "district": "Тверской"
+    },
+    {
+      "id": "museum-moskovsky",
+      "name": "Музей Москвы",
+      "website": "https://mosmuseum.ru",
+      "wikipedia": "Музей Москвы",
+      "address": "Зубовский бул., 2",
+      "district": "Хамовники"
+    },
+    {
+      "id": "museum-mamm",
+      "name": "Мультимедиа Арт Музей (МАММ)",
+      "website": "https://mamm-mdf.ru",
+      "wikipedia": "Мультимедиа Арт Музей",
+      "address": "ул. Остоженка, 16",
+      "district": "Хамовники"
+    },
+    {
+      "id": "museum-garage",
+      "name": "Музей современного искусства «Гараж»",
+      "website": "https://garagemca.org",
+      "wikipedia": "Гараж (музей)",
+      "address": "ул. Крымский Вал, 9",
+      "district": "Якиманка"
+    },
+    {
+      "id": "museum-vostok",
+      "name": "Музей Востока",
+      "website": "https://orientmuseum.ru",
+      "wikipedia": "Музей Востока",
+      "address": "Никитский бул., 12а",
+      "district": "Тверской"
+    },
+    {
+      "id": "museum-pushkin-state",
+      "name": "Государственный музей А. С. Пушкина",
+      "website": "https://pushkinmuseum.ru",
+      "wikipedia": "Государственный музей А. С. Пушкина",
+      "address": "ул. Пречистенка, 12/2",
+      "district": "Хамовники"
+    },
+    {
+      "id": "museum-mmoma",
+      "name": "Московский музей современного искусства (ММОМА)",
+      "website": "https://mmoma.ru",
+      "wikipedia": "Московский музей современного искусства",
+      "address": "ул. Петровка, 25",
+      "district": "Тверской"
+    }
+  ]
+}
