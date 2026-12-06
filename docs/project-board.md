@@ -9,6 +9,7 @@
 - Дорожная карта: [roadmap.md](roadmap.md)
 - Бэклог задач: [бэклог-задач.md](бэклог-задач.md)
 - Функции интеграции: [integration-functions.md](integration-functions.md)
+- ТЗ на парсер: [tz-parser.md](tz-parser.md)
 - Инициация: [01-инициация/](01-инициация/)
 
 ## Этапы (milestones)
