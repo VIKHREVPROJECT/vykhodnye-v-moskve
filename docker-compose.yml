@@ -4,6 +4,7 @@ services:
       context: .
       args:
         VITE_YANDEX_MAPS_API_KEY: ${VITE_YANDEX_MAPS_API_KEY:-}
+        VITE_YANDEX_METRICA_ID: ${VITE_YANDEX_METRICA_ID:-}
     container_name: weekend-moscow-web
     restart: unless-stopped
     expose:
