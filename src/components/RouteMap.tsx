@@ -3,9 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 // Карты предоставлены сервисом Яндекс.Карты (API Яндекс.Карт).
 // Все права на картографические данные принадлежат Яндексу;
 // использование выполняется в рамках условий сервиса.
-const YANDEX_MAPS_API_KEY =
-  (import.meta.env.VITE_YANDEX_MAPS_API_KEY as string | undefined) ??
-  '738b26c3-55c0-4a10-ada1-d2a8e0413b5f'
+const YANDEX_MAPS_API_KEY = import.meta.env.VITE_YANDEX_MAPS_API_KEY as string | undefined
 
 export interface RoutePoint {
   lat: number
@@ -20,6 +18,9 @@ declare global {
 }
 
 function loadYmaps(): Promise<any> {
+  if (!YANDEX_MAPS_API_KEY) {
+    return Promise.reject(new Error('Не задан ключ Яндекс.Карт (VITE_YANDEX_MAPS_API_KEY)'))
+  }
   if (window.ymaps) {
     return new Promise((resolve) => window.ymaps.ready(() => resolve(window.ymaps)))
   }

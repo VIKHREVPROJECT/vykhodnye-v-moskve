@@ -48,7 +48,7 @@ if [ ! -f .env ]; then
   cat > .env <<'ENVEOF'
 # Домен для HTTPS. Пусто = доступ по IP (http://IP).
 DOMAIN=
-VITE_YANDEX_MAPS_API_KEY=738b26c3-55c0-4a10-ada1-d2a8e0413b5f
+VITE_YANDEX_MAPS_API_KEY=
 ENVEOF
   echo "Создан $APP_DIR/.env — задайте свой DOMAIN!"
 fi
