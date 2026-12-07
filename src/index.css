@@ -390,6 +390,11 @@ button:disabled {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
+  transition: transform 0.25s ease;
+}
+
+.site-header--hidden {
+  transform: translateY(-100%);
 }
 
 .site-header-inner {
@@ -1328,4 +1333,68 @@ body {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 12px;
+}
+
+/* ===== Хедер: гамбургер и авто-скрытие ===== */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+@media (max-width: 720px) {
+  .site-header-inner {
+    padding: 8px 14px;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav--open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    gap: 4px;
+    padding: 8px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(31, 58, 95, 0.12);
+  }
+
+  .site-nav--open .nav-link {
+    padding: 12px 14px;
+  }
+}
+
+/* Хедер не должен перекрывать контент, если открыто меню */
+.site-header--open {
+  transform: none;
 }
