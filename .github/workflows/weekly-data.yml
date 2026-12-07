@@ -25,7 +25,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Parse places (week includes opening hours)
-        run: node scripts/parse.mjs --all --limit 10
+        run: node scripts/parse.mjs --all --limit 100
 
       - name: Enrich photo galleries
         run: node scripts/enrich-photos.mjs
