@@ -1398,3 +1398,49 @@ body {
 .site-header--open {
   transform: none;
 }
+
+/* ===== Мобильные доработки: подбор и карточки ===== */
+@media (max-width: 520px) {
+  .plan-result {
+    padding: 14px;
+  }
+
+  .plan-slot-btn {
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .plan-time {
+    white-space: normal;
+  }
+
+  .plan-slot-title {
+    gap: 6px;
+  }
+
+  .plan-slot-name {
+    word-break: break-word;
+  }
+
+  .plan-summary {
+    gap: 8px 16px;
+  }
+
+  .plan-alternatives h3 {
+    font-size: 14px;
+  }
+
+  .plan-alt {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  .algo {
+    padding: 16px;
+  }
+
+  .plan-form {
+    gap: 12px;
+  }
+}

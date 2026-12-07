@@ -77,11 +77,16 @@ export default function Feedback() {
         <label className="field">
           <span>Сколько вам лет?</span>
           <input
-            type="number"
-            min="1"
-            max="99"
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={2}
+            autoComplete="off"
             value={age}
-            onChange={(e) => setAge(e.target.value)}
+            onChange={(e) => {
+              const digits = e.target.value.replace(/\D/g, '').slice(0, 2)
+              setAge(digits.replace(/^0+(?=\d)/, ''))
+            }}
             required
           />
         </label>
