@@ -4,6 +4,7 @@ dist/
 build/
 .env
 .env.*
+!.env.example
 
 .ssh-key/
 data/cache/
