@@ -1152,3 +1152,173 @@ body {
   color: #1f3a5f;
   border: 1px solid #c3d6ea;
 }
+
+/* Форма обратной связи */
+.feedback-form {
+  max-width: 720px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.feedback-form textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e0d9d0;
+  background: #fff;
+  resize: vertical;
+}
+
+.message {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.message.error {
+  color: #b3261e;
+}
+
+.message.loading {
+  color: #6b6259;
+}
+
+.muted {
+  color: #8a8178;
+}
+
+/* Отчёт */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #ece6de;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-card span {
+  font-size: 32px;
+  font-weight: 700;
+  color: #d32f2f;
+}
+
+.stat-card small {
+  color: #6b6259;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.report-card {
+  background: #fff;
+  border: 1px solid #ece6de;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.report-card h3 {
+  margin-top: 0;
+}
+
+.report-sub {
+  color: #6b6259;
+  margin: 12px 0 6px;
+}
+
+.big-number {
+  font-size: 30px;
+  font-weight: 700;
+  color: #d32f2f;
+  margin: 6px 0 14px;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 36px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.bar-label {
+  color: #4a4038;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  height: 12px;
+  background: #f2ece4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e45c4a, #d32f2f);
+  border-radius: 999px;
+}
+
+.bar-value {
+  text-align: right;
+  color: #6b6259;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-table-wrap {
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.report-table th,
+.report-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f0ebe4;
+  text-align: left;
+  vertical-align: top;
+}
+
+.report-table th {
+  color: #6b6259;
+  font-weight: 600;
+}
+
+.report-table td.wrap {
+  max-width: 280px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -9,6 +9,20 @@ services:
     expose:
       - "80"
 
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: weekend-moscow-api
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+      DATA_DIR: /app/data
+    volumes:
+      - feedback_data:/app/data
+    expose:
+      - "3001"
+
   caddy:
     image: caddy:2-alpine
     container_name: weekend-moscow-caddy
@@ -24,7 +38,9 @@ services:
       - caddy_config:/config
     depends_on:
       - web
+      - api
 
 volumes:
   caddy_data:
   caddy_config:
+  feedback_data:

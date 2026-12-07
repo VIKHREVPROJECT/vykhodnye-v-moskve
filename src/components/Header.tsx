@@ -27,6 +27,12 @@ export default function Header() {
           >
             Подбор
           </NavLink>
+          <NavLink
+            to="/feedback"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            Отзыв
+          </NavLink>
           <a
             className="nav-link nav-link-gh"
             href="https://github.com/VIKHREVPROJECT/vykhodnye-v-moskve"

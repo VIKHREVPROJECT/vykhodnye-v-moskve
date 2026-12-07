@@ -3,6 +3,8 @@ import Header from './components/Header'
 import Landing from './pages/Landing'
 import PlacesList from './pages/PlacesList'
 import Plan from './pages/Plan'
+import Feedback from './pages/Feedback'
+import Report from './pages/Report'
 
 function App() {
   return (
@@ -12,6 +14,8 @@ function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/places" element={<PlacesList />} />
         <Route path="/plan" element={<Plan />} />
+        <Route path="/feedback" element={<Feedback />} />
+        <Route path="/report" element={<Report />} />
         <Route path="/app" element={<Navigate to="/places" replace />} />
       </Routes>
     </BrowserRouter>
