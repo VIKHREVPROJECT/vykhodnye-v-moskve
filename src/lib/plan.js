@@ -6,6 +6,14 @@ const TRAVEL_BUFFER_MIN = 5
 const PERIOD_LABEL = { morning: 'Утро', day: 'День', evening: 'Вечер' }
 const DAY_KEYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
 
+// Подпись слота по фактическому времени начала (а не по номеру слота)
+function labelForStart(startMinutes) {
+  const hour = Math.floor(startMinutes / 60)
+  if (hour < 12) return 'Утро'
+  if (hour < 17) return 'День'
+  return 'Вечер'
+}
+
 export function haversineKm(a, b) {
   const r = 6371
   const dLat = ((b.lat - a.lat) * Math.PI) / 180
@@ -103,12 +111,26 @@ function scorePlace(place, ctx) {
   const diversity =
     ctx.previousCategory && ctx.previousCategory === place.category ? 0.4 : 1
 
-  let eveningBonus = 0
-  if (ctx.period === 'evening') {
+  let periodBonus = 0
+  if (ctx.period === 'morning') {
+    if (['park', 'museum', 'gallery', 'active'].includes(place.category)) {
+      periodBonus = 0.12
+    }
+    if (['cinema', 'theatre'].includes(place.category)) {
+      periodBonus = -0.3
+    }
+  } else if (ctx.period === 'day') {
+    if (['museum', 'gallery', 'park', 'active'].includes(place.category)) {
+      periodBonus = 0.1
+    }
+    if (['cinema', 'theatre'].includes(place.category)) {
+      periodBonus = -0.12
+    }
+  } else if (ctx.period === 'evening') {
     const preferred = ctx.eveningWithKids
       ? ['park', 'active', 'theatre', 'museum']
       : ['theatre', 'cinema', 'active', 'gallery']
-    if (preferred.includes(place.category)) eveningBonus = 0.15
+    if (preferred.includes(place.category)) periodBonus = 0.15
   }
 
   const familyBonus = ctx.isFamily && place.kidsFriendly ? 0.1 : 0
@@ -119,7 +141,7 @@ function scorePlace(place, ctx) {
     0.2 * proximity +
     0.15 * budgetScore +
     0.05 * diversity +
-    eveningBonus +
+    periodBonus +
     familyBonus
   )
 }
@@ -198,7 +220,7 @@ export function buildPlan(profile, places) {
 
     slots.push({
       period: period.key,
-      label: PERIOD_LABEL[period.key],
+      label: labelForStart(startAt),
       place,
       startTime: formatTime(startAt),
       endTime: formatTime(endAt),
