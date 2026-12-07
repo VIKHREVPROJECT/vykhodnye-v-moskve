@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header'
+import Analytics from './components/Analytics'
 import Landing from './pages/Landing'
 import PlacesList from './pages/PlacesList'
 import Plan from './pages/Plan'
@@ -10,6 +11,7 @@ function App() {
   return (
     <BrowserRouter>
       <Header />
+      <Analytics />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/places" element={<PlacesList />} />

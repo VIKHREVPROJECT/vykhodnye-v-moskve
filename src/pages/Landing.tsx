@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CATEGORIES } from '../data'
 import Snow from '../components/Snow'
+import ShareBlock from '../components/ShareBlock'
 
 export default function Landing() {
   return (
@@ -166,6 +167,8 @@ export default function Landing() {
           проект «по-взрослому»: документация, Git, задачи и работающий продукт.
         </p>
       </section>
+
+      <ShareBlock />
 
       <footer className="landing-footer">
         <p>Данные — OpenStreetMap (Overpass API), бесплатно и без ключа.</p>

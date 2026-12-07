@@ -1322,3 +1322,10 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.share-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
