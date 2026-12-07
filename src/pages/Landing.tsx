@@ -173,6 +173,9 @@ export default function Landing() {
       <footer className="landing-footer">
         <p>Данные — OpenStreetMap (Overpass API), бесплатно и без ключа.</p>
         <p>
+          <Link to="/privacy">Политика конфиденциальности</Link>
+        </p>
+        <p>
           Зимняя афиша —{' '}
           <a href="https://zima.mos.ru/" target="_blank" rel="noreferrer">
             zima.mos.ru

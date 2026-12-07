@@ -48,25 +48,80 @@ function Bars({ data }: { data: Record<string, number> }) {
 }
 
 export default function Report() {
+  const [token, setToken] = useState('')
+  const [input, setInput] = useState('')
   const [stats, setStats] = useState<Stats | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/api/feedback/stats')
+    if (!token) return
+    let cancelled = false
+    setError(null)
+    fetch('/api/feedback/stats', { headers: { 'x-admin-token': token } })
       .then((response) => {
-        if (!response.ok) throw new Error(String(response.status))
+        if (response.status === 401) throw new Error('Неверный пароль')
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
         return response.json()
       })
-      .then(setStats)
-      .catch((err) => setError(String(err)))
-  }, [])
+      .then((data) => {
+        if (!cancelled) setStats(data)
+      })
+      .catch((err) => {
+        if (!cancelled) setError(String(err.message ?? err))
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [token])
+
+  if (!token) {
+    return (
+      <div className="app">
+        <Link className="back-link" to="/">← На главную</Link>
+        <div className="algo">
+          <h2>Отчёт по отзывам</h2>
+          <p>Введите пароль администратора — отчёт содержит контакты.</p>
+          <form
+            className="plan-form"
+            onSubmit={(event) => {
+              event.preventDefault()
+              setToken(input)
+            }}
+          >
+            <label className="field">
+              <span>Пароль</span>
+              <input
+                type="password"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                autoFocus
+              />
+            </label>
+            <div className="field">
+              <button type="submit">Войти</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    )
+  }
 
   if (error) {
     return (
       <div className="app">
         <Link className="back-link" to="/">← На главную</Link>
-        <p className="message error">Не удалось загрузить отчёт: {error}</p>
-        <p className="muted">API должен быть запущен (`pnpm run api`).</p>
+        <p className="message error">{error}</p>
+        <button
+          type="button"
+          className="cta"
+          onClick={() => {
+            setToken('')
+            setInput('')
+            setStats(null)
+          }}
+        >
+          Ввести другой пароль
+        </button>
       </div>
     )
   }

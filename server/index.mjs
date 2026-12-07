@@ -93,6 +93,11 @@ const server = createServer(async (req, res) => {
   }
 
   if (url.pathname === '/api/feedback/stats' && req.method === 'GET') {
+    const adminToken = process.env.ADMIN_TOKEN
+    if (adminToken && req.headers['x-admin-token'] !== adminToken) {
+      json(res, 401, { error: 'Неверный пароль администратора' })
+      return
+    }
     const list = await readFeedback()
     json(res, 200, buildStats(list))
     return

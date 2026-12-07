@@ -6,6 +6,7 @@ import PlacesList from './pages/PlacesList'
 import Plan from './pages/Plan'
 import Feedback from './pages/Feedback'
 import Report from './pages/Report'
+import Privacy from './pages/Privacy'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/plan" element={<Plan />} />
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/report" element={<Report />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/app" element={<Navigate to="/places" replace />} />
       </Routes>
     </BrowserRouter>

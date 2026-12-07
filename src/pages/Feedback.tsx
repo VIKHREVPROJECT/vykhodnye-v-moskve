@@ -209,6 +209,10 @@ export default function Feedback() {
         )}
 
         <div className="field field-wide">
+          <p className="muted">
+            Отправляя форму, вы соглашаетесь с{' '}
+            <Link to="/privacy">политикой конфиденциальности</Link>.
+          </p>
           <button type="submit" disabled={status === 'sending'}>
             {status === 'sending' ? 'Отправляем…' : 'Отправить'}
           </button>

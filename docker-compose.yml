@@ -18,6 +18,7 @@ services:
     environment:
       PORT: 3001
       DATA_DIR: /app/data
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
     volumes:
       - feedback_data:/app/data
     expose:
