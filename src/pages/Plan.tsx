@@ -5,9 +5,7 @@ import { buildPlan } from '../lib/plan.js'
 import type { Place } from '../types'
 import RouteMap from '../components/RouteMap'
 import PlaceGallery from '../components/PlaceGallery'
-import curatedData from '../../data/places.json'
-
-const curatedPlaces = curatedData as Place[]
+import { usePlaces } from '../lib/usePlaces'
 
 interface PlanSlot {
   period: string
@@ -50,6 +48,7 @@ export default function Plan() {
   const [selected, setSelected] = useState<Place | null>(null)
   const [overrides, setOverrides] = useState<Record<string, Place>>({})
   const [openAlternatives, setOpenAlternatives] = useState<string | null>(null)
+  const { places: dataPlaces } = usePlaces()
 
   const [company, setCompany] = useState<'solo' | 'couple' | 'family' | 'friends'>('family')
   const [age, setAge] = useState(35)
@@ -90,7 +89,7 @@ export default function Plan() {
         eveningWithKids: company === 'family' ? eveningWithKids : false,
         day: 5,
       },
-      curatedPlaces,
+      dataPlaces ?? [],
     ) as PlanResult
 
     setPlan(result)
@@ -148,8 +147,13 @@ export default function Plan() {
           <li><span>3</span> Сборка плана: утро → день → вечер с дорогой и ценой.</li>
           <li><span>4</span> Снизу — карта, описания мест и альтернативы.</li>
         </ol>
-        <button type="button" className="cta" onClick={() => setOpen(true)}>
-          Начать подбор →
+        <button
+          type="button"
+          className="cta"
+          disabled={!dataPlaces}
+          onClick={() => setOpen(true)}
+        >
+          {dataPlaces ? 'Начать подбор →' : 'Загружаем базу…'}
         </button>
       </section>
 

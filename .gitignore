@@ -9,3 +9,4 @@ build/
 .ssh-key/
 data/cache/
 data/logs/
+public/places.json

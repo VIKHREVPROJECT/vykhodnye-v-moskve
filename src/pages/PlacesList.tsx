@@ -3,15 +3,14 @@ import { Link } from 'react-router-dom'
 import { CATEGORIES, DISTRICTS } from '../data'
 import { fetchPlaces } from '../api'
 import type { Place } from '../types'
-import curatedData from '../../data/places.json'
-
-const curatedPlaces = curatedData as Place[]
+import { usePlaces } from '../lib/usePlaces'
 
 function categoryLabel(value: string) {
   return CATEGORIES.find((c) => c.slug === value)?.label ?? value
 }
 
 function PlacesList() {
+  const { places: curatedPlaces } = usePlaces()
   const [category, setCategory] = useState(CATEGORIES[0].slug)
   const [district, setDistrict] = useState('cao')
   const [places, setPlaces] = useState<Place[] | null>(null)
@@ -23,7 +22,7 @@ function PlacesList() {
   const districtObj = DISTRICTS.find((d) => d.slug === district) ?? DISTRICTS[0]
 
   function curatedFor(cat: string, dist: string) {
-    if (dist !== 'cao' && dist !== 'all') return []
+    if (!curatedPlaces || (dist !== 'cao' && dist !== 'all')) return []
     return curatedPlaces.filter((p) => p.category === cat)
   }
 
