@@ -2628,31 +2628,6 @@
     ]
   },
   {
-    "id": "gallery-galereya-iskusstva-stran-evropy-i-ameriki-xix-xx-vekov",
-    "category": "gallery",
-    "name": "Галерея искусства стран Европы и Америки XIX—XX веков",
-    "address": "улица Волхонка, 14 с6",
-    "lat": 55.7466271,
-    "lon": 37.6051028,
-    "photo": "/places/gallery-galereya-iskusstva-stran-evropy-i-ameriki-xix-xx-vekov.jpg",
-    "description": "Галерея нового искусства — здание Пушкинского музея, где представлены работы западноевропейских и американских художников XIX—XX веков, в том числе собрания импрессионистов и постимпрессионистов из коллекций меценатов Сергея Щукина и Ивана Морозова.",
-    "price": 400,
-    "durationMin": 60,
-    "minAge": 0,
-    "kidsFriendly": true,
-    "indoor": true,
-    "openingHours": "",
-    "website": "https://pushkinmuseum.art/museum/buildings/gallery",
-    "source": "curated",
-    "estimatedFields": [
-      "price",
-      "durationMin",
-      "minAge",
-      "kidsFriendly",
-      "indoor"
-    ]
-  },
-  {
     "id": "gallery-galereya-ili-glazunova",
     "category": "gallery",
     "name": "Галерея Ильи Глазунова",
@@ -3587,31 +3562,6 @@
     "indoor": true,
     "openingHours": "",
     "website": "https://teatrpushkin.ru/",
-    "source": "curated",
-    "estimatedFields": [
-      "price",
-      "durationMin",
-      "minAge",
-      "kidsFriendly",
-      "indoor"
-    ]
-  },
-  {
-    "id": "theatre-teatr-et-cetera",
-    "category": "theatre",
-    "name": "Театр Et Cetera",
-    "address": "Фролов переулок, 2",
-    "lat": 55.7650113,
-    "lon": 37.6358084,
-    "photo": "/places/theatre-teatr-et-cetera.jpg",
-    "description": "Московский театр «Et Cetera» под руководством Александра Калягина — драматический театр в Москве. Расположен возле станций метро «Тургеневская», «Чистые пруды», «Сретенский бульвар» во Фроловом переулке. Открылся в 1993 году. Является государственным бюджетным учреждением культуры города Москвы.",
-    "price": 1000,
-    "durationMin": 150,
-    "minAge": 6,
-    "kidsFriendly": false,
-    "indoor": true,
-    "openingHours": "",
-    "website": "http://et-cetera.ru/",
     "source": "curated",
     "estimatedFields": [
       "price",
