@@ -12,6 +12,7 @@
 - ТЗ на парсер: [tz-parser.md](tz-parser.md)
 - План масштабирования: [data-scaling-plan.md](data-scaling-plan.md)
 - Шаблоны отчётов: [report-template.md](report-template.md)
+- Текущие ограничения: [limitations.md](limitations.md)
 - Инициация: [01-инициация/](01-инициация/)
 
 ## Охват (scope)
