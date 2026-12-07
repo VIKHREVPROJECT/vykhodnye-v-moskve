@@ -2,3 +2,7 @@
     encode gzip
     reverse_proxy web:80
 }
+
+www.{$DOMAIN:weekendmos.ru} {
+    redir https://{$DOMAIN:weekendmos.ru}{uri} permanent
+}
