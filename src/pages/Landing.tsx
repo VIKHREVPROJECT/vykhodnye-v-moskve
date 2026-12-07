@@ -45,7 +45,7 @@ export default function Landing() {
 
       <section className="landing-section roadmap">
         <h2>Дорожная карта</h2>
-        <p>Сервис развивается от простого списка мест к полноценному плану дня.</p>
+        <p>От списка мест — к плану дня, еде рядом и базе в 10 000 мест.</p>
         <ol className="roadmap-list">
           <li className="roadmap-item done">
             <span className="roadmap-badge">готово</span>
@@ -54,25 +54,39 @@ export default function Landing() {
               <p>Список мест по категории и округу: адрес, сайт, точка на карте.</p>
             </div>
           </li>
+          <li className="roadmap-item done">
+            <span className="roadmap-badge">готово</span>
+            <div>
+              <strong>v2 — План дня</strong>
+              <p>Утро → день → вечер: сервис сам расставляет места, учитывает бюджет и часы.</p>
+            </div>
+          </li>
+          <li className="roadmap-item done">
+            <span className="roadmap-badge">готово</span>
+            <div>
+              <strong>v3 — Маршрут на карте</strong>
+              <p>Точки и маршрут на Яндекс.Картах, время в пути.</p>
+            </div>
+          </li>
           <li className="roadmap-item next">
             <span className="roadmap-badge">в плане</span>
             <div>
-              <strong>v2 — План дня</strong>
-              <p>Утро → день → вечер: сервис сам расставит места и предложит перерывы.</p>
+              <strong>v4 — Еда рядом</strong>
+              <p>Кафе и рестораны рядом с местами отдыха: где перекусить по пути.</p>
+            </div>
+          </li>
+          <li className="roadmap-item next">
+            <span className="roadmap-badge">в плане</span>
+            <div>
+              <strong>v5 — 10 000 мест</strong>
+              <p>Расширение базы: тысячи мест и событий по всей Москве.</p>
             </div>
           </li>
           <li className="roadmap-item future">
             <span className="roadmap-badge">идея</span>
             <div>
-              <strong>v3 — Маршрут на карте</strong>
-              <p>Порядок точек, расстояния и время в пути между местами.</p>
-            </div>
-          </li>
-          <li className="roadmap-item future">
-            <span className="roadmap-badge">идея</span>
-            <div>
-              <strong>v4 — Персонализация</strong>
-              <p>Формат отдыха, возраст, погода и сохранение планов на выходные.</p>
+              <strong>v6 — Персонализация</strong>
+              <p>Погода, сохранение планов и рекомендации под профиль.</p>
             </div>
           </li>
         </ol>
