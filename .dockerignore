@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.github
+data/cache
+data/logs
+.ssh-key
+.env
+.env.*
+*.log
+.DS_Store
