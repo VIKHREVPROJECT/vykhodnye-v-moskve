@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.1] — 2026-12-08
+
+- Недельное обновление на VPS: `scripts/vps-weekly-update.sh` + cron
+  (понедельник 04:10 UTC, после GitHub Actions): `git pull`, rebuild, health-check,
+  лог с ротацией.
+- Первый запуск скрипта на сервере — успешно (https 200, API 401).
+- Инструкция — в [docs/deploy-vps.md](docs/deploy-vps.md).
+
 ## [0.11.0] — 2026-12-08
 
 - Игра «Исследователь города»: страница `/game` («в разработке»), анонс на

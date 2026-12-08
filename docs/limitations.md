@@ -52,7 +52,8 @@
 - **Бэкапов нет** (данные отзывов — docker volume `feedback_data`).
 - **Мониторинга нет** (uptime, ошибки, Sentry).
 - **Автотестов нет** (есть только `scripts/test-plan.mjs` для движка).
-- Недельное обновление базы — GitHub Actions; cron на VPS не настроен.
+- Недельное обновление базы — GitHub Actions + cron на VPS
+  (`scripts/vps-weekly-update.sh`, понедельник 04:10 UTC).
 
 ## 5. Функциональные ограничения
 
