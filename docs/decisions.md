@@ -41,3 +41,13 @@
 **Контекст:** куплен VPS для деплоя.
 **Решение:** Docker (multi-stage: build → nginx) + Compose (web + Caddy для TLS).
 **Следствия:** воспроизводимый деплой и авто-HTTPS; недельное обновление — `git pull` + rebuild по cron.
+
+## ADR-8. Prerender на SSR вместо headless-браузера
+
+**Контекст:** SPA плохо индексируется; нужны HTML-карточки мест и каталог.
+**Решение:** `react-dom/server` + `createMemoryRouter` в build-шаге: скрипт
+`scripts/prerender.mjs` рендерит маршруты в статические HTML, клиент
+гидратирует (`hydrateRoot`), данные приходят через `window.__PLACES__`.
+**Следствия:** 639 страниц за <1 с, без Puppeteer и без отдельного сервера;
+head-логика заголовков/JSON-LD живёт в `scripts/prerender.mjs` (дублирует
+подписи категорий — держать в синхроне с `src/data.ts`).

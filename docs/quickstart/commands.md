@@ -5,7 +5,7 @@
 ```bash
 pnpm install
 pnpm dev            # http://localhost:5173
-pnpm run build      # tsc + vite build
+pnpm run build      # tsc + vite build + prerender (статический HTML)
 pnpm run api        # API фидбека (порт 3001)
 ```
 
@@ -21,6 +21,7 @@ node scripts/enrich-mosdata.mjs --apply
 node scripts/enrich-photos.mjs
 node scripts/import-seeds.mjs
 node scripts/test-plan.mjs
+node scripts/prerender.mjs        # только prerender (после vite build)
 ```
 
 ## Деплой (на сервере)

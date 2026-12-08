@@ -18,6 +18,9 @@ export default function Landing() {
           <Link className="cta" to="/plan">
             Собрать план дня →
           </Link>
+          <Link className="cta-secondary" to="/catalog">
+            Все места каталогом
+          </Link>
         </div>
       </header>
 

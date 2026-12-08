@@ -9,3 +9,6 @@ data/logs
 .env.*
 *.log
 .DS_Store
+
+# Выгрузки data.mos.ru (локальные, не нужны в образе)
+MOSDATA - выгрузки

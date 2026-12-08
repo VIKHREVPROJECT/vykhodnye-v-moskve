@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const SHARE_TEXT =
   'Сервис «Выходные в Москве» — соберёт план дня из мест, еды и маршрута за пару минут. Попробуй!'
@@ -6,7 +6,12 @@ const SHARE_TEXT =
 export default function ShareBlock() {
   const [copied, setCopied] = useState(false)
 
-  const siteUrl = typeof window !== 'undefined' ? window.location.origin : ''
+  // На сервере (prerender) window нет — берём прод-домен, чтобы разметка
+  // совпала при гидратации; после монтирования подставляем фактический origin.
+  const [siteUrl, setSiteUrl] = useState('https://weekendmos.ru')
+  useEffect(() => {
+    setSiteUrl(window.location.origin)
+  }, [])
   const encodedUrl = encodeURIComponent(siteUrl)
   const encodedText = encodeURIComponent(SHARE_TEXT)
 

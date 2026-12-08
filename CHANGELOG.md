@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.10.0] — 2026-12-08
+
+- **Prerender (SSR)**: 639 статических страниц — главная, каталог, /places,
+  /plan, /feedback, /privacy и 632 карточки `/place/<id>/`.
+- У каждой страницы свой title, description, canonical, JSON-LD (Museum/Park/
+  ArtGallery/… + BreadcrumbList), OG-теги.
+- Каталог `/catalog`: все места по категориям, ссылки на карточки.
+- Гидратация: `hydrateRoot`, данные — через `window.__PLACES__`; SPA-маршруты
+  без prerender работают как раньше.
+- `sitemap.xml` генерируется на build: 638 URL вместо 5.
+- nginx: `try_files $uri $uri.html $uri/ /index.html` (отдача готовых HTML).
+
 ## [0.9.0] — 2026-12-08
 
 - Данные: **+204 часов работы** и **+107 сайтов** из офлайн-выгрузок data.mos.ru

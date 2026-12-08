@@ -6,13 +6,14 @@
   "packageManager": "pnpm@11.28.5",
   "scripts": {
     "dev": "node scripts/sync-data.mjs && vite",
-    "build": "node scripts/sync-data.mjs && tsc && vite build",
+    "build": "node scripts/sync-data.mjs && tsc && vite build && node scripts/prerender.mjs",
     "api": "node server/index.mjs",
     "preview": "vite preview",
     "parse": "node scripts/parse.mjs",
     "parse:museum": "node scripts/parse.mjs --category museum --limit 10",
     "parse:all": "node scripts/parse.mjs --all --limit 10",
-    "validate:data": "node scripts/validate-data.mjs"
+    "validate:data": "node scripts/validate-data.mjs",
+    "prerender": "node scripts/prerender.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
