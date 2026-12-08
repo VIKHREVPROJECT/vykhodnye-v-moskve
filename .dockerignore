@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-ssr
 .git
 .github
 data/cache
@@ -11,4 +12,4 @@ data/logs
 .DS_Store
 
 # Выгрузки data.mos.ru (локальные, не нужны в образе)
-MOSDATA - выгрузки
+MOSDATA*
