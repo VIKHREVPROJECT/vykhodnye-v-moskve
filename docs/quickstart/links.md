@@ -17,6 +17,7 @@
 - **Задачи:** https://vikhrevproject.kaiten.ru/space/956663/boards/2006600
 - **Волонтёры:** https://vikhrevproject.kaiten.ru/space/956663/boards/2006697
 - **Баги:** https://vikhrevproject.kaiten.ru/space/956663/boards/2006707
+- **Игра «Исследователь города»:** https://vikhrevproject.kaiten.ru/space/956663/boards/2007310
 
 ## Документы
 
