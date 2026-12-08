@@ -63,6 +63,8 @@
 
 - Доска проекта: [project-board.md](project-board.md)
 - Ограничения: [limitations.md](limitations.md)
+- API данных: [api-design.md](api-design.md)
+- Роли и доступы: [team-roles.md](team-roles.md)
 - Дорожная карта: [roadmap.md](roadmap.md)
 - Решения (ADR): [decisions.md](decisions.md)
 - Бэклог: [бэклог-задач.md](бэклог-задач.md)
