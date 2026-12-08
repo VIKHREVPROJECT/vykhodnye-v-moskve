@@ -65,3 +65,18 @@ docker compose up -d --build # пересобрать и обновить
 - `https://your-domain.ru` открывается.
 - `/plan` и `/places` работают (SPA-fallback).
 - Фото `/places/museum-tretyakovka.jpg` отдаются.
+
+## Если SSH отвечает `Connection refused`
+
+Это fail2ban: после нескольких неверных паролей порт 22 временно закрывается
+для IP. Подождите 10–60 минут и повторите (банится только ваш IP, сайт и
+HTTPS работают). Если есть консоль reg.ru — разбаньте вручную:
+
+```bash
+fail2ban-client set sshd unbanip <ваш-IP>
+```
+
+## Требования к месту
+
+Docker-сборка (node + pnpm + vite + prerender) требует ~1–2 ГБ свободно.
+Проверяйте `df -h /` — на VPS с 19 ГБ свободно должно быть не меньше 3 ГБ.

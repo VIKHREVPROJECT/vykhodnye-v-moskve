@@ -10,6 +10,8 @@
   белый список полей, анти-спам 20/час, без CORS-звёздочки, `timingSafeEqual`.
 - CI: `permissions: contents: read`; Dependabot; `SECURITY.md`;
   `docs/security-audit.md`.
+- Задеплоено на прод 08.12: 640 страниц, sitemap 639 URL, `/game`,
+  `/catalog`, `/place/*`; API отзывов проверен (401/200).
 
 ## [0.10.0] — 2026-12-08
 
