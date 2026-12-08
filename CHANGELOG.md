@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.12.0] — 2026-12-08
+
+- UGC «Предложить место»: форма `/suggest` (название, категория, адрес, сайт,
+  комментарий, контакт), ссылка в футере, prerender + sitemap.
+- API заявок: `POST /api/suggestions` (валидация, 5/час, 16 КБ),
+  `GET /api/suggestions?status=`, `POST /api/suggestions/:id/approve|reject`.
+- Модерация `/admin/submissions` под `ADMIN_TOKEN`, `noindex`, закрыта в robots.
+- Хранение заявок — `data/suggestions.json` в volume `feedback_data`.
+- Проверено на проде: страницы 200, API 400/401/200/404.
+
 ## [0.11.2] — 2026-12-08
 
 - ADR-9: JSON → SQLite → Postgres, конкретные пороги миграции и план.
