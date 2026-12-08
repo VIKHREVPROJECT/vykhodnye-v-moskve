@@ -43,13 +43,24 @@
 
 ## Недельное обновление базы
 
-GitHub Actions обновляет репозиторий. На VPS добавьте cron:
+GitHub Actions обновляет репозиторий каждый понедельник в 03:00 UTC. На VPS
+cron подтягивает изменения и пересобирает контейнеры:
 
-```cron
-0 4 * * 1 cd /opt/vykhodnye-v-moskve && git pull && docker compose up -d --build
+```bash
+# 1. скрипт лежит в репозитории
+chmod +x /opt/vykhodnye-v-moskve/scripts/vps-weekly-update.sh
+
+# 2. cron: понедельник, 04:10 UTC (07:10 МСК) — после GitHub Actions
+(crontab -l 2>/dev/null; echo '10 4 * * 1 flock -n /tmp/vykhodnye-weekly.lock /opt/vykhodnye-v-moskve/scripts/vps-weekly-update.sh') | crontab -
+
+# 3. проверить
+crontab -l
+tail -f /opt/vykhodnye-v-moskve/data/logs/weekly-update.log
 ```
 
-(путь замените на свой).
+Скрипт делает `git pull --ff-only`, `docker compose up -d --build`, проверяет
+`https://weekendmos.ru/` и `/api/feedback/stats` (должен быть 401) и пишет лог
+в `data/logs/weekly-update.log` (ротация — последние ~2000 строк).
 
 ## Полезные команды
 
