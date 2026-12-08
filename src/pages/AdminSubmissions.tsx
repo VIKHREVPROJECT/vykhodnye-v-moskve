@@ -86,7 +86,7 @@ export default function AdminSubmissions() {
           ← На главную
         </Link>
         <div className="algo">
-          <h2>Модерация заявок</h2>
+          <h1>Модерация заявок</h1>
           <p>Введите пароль администратора — заявки содержат контакты.</p>
           <form
             className="plan-form"

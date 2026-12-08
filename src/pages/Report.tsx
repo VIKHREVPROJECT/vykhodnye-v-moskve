@@ -79,7 +79,7 @@ export default function Report() {
       <div className="app">
         <Link className="back-link" to="/">← На главную</Link>
         <div className="algo">
-          <h2>Отчёт по отзывам</h2>
+          <h1>Отчёт по отзывам</h1>
           <p>Введите пароль администратора — отчёт содержит контакты.</p>
           <form
             className="plan-form"

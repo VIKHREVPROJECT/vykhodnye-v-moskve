@@ -54,7 +54,7 @@ export default function Feedback() {
       <div className="app">
         <Link className="back-link" to="/">← На главную</Link>
         <div className="algo">
-          <h2>Спасибо за отзыв! 🙌</h2>
+          <h1>Спасибо за отзыв! 🙌</h1>
           <p>Ответ сохранён — он поможет сделать сервис лучше.</p>
           <p style={{ marginTop: 16 }}>
             <Link className="cta" to="/">На главную →</Link>
