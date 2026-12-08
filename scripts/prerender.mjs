@@ -272,9 +272,12 @@ for (const page of simple) {
     title: page.title,
     description: page.description,
     type: 'website',
-    // /places и /plan показывают форму — данные догрузятся после монтирования,
-    // поэтому страницы остаются лёгкими.
-    seed: null,
+    // Формам нужны места сразу: иначе план пишет «Загружаем базу…» —
+    // это дёргало бы пользователя и ухудшало первый рендер.
+    seed:
+      page.urlPath === '/places' || page.urlPath === '/plan'
+        ? { list: places, full: true }
+        : null,
   })
 }
 
