@@ -90,15 +90,34 @@ export default function RouteMap({ start, points }: Props) {
         })
 
         if (all.length > 1) {
-          map.geoObjects.add(
-            new ymaps.multiRouter.MultiRoute(
-              {
-                referencePoints: all.map((point) => [point.lat, point.lon]),
-                params: { routingMode: 'auto' },
-              },
-              { boundsAutoApply: true },
-            ),
+          const route = new ymaps.multiRouter.MultiRoute(
+            {
+              referencePoints: all.map((point) => [point.lat, point.lon]),
+              params: { routingMode: 'auto' },
+            },
+            { boundsAutoApply: true },
           )
+
+          // Если сервис маршрутов недоступен (401/сеть) — рисуем пунктир по
+          // точкам, чтобы карта не оставалась без линии.
+          let fallback: any = null
+          const drawFallback = () => {
+            if (fallback) return
+            fallback = new ymaps.Polyline(
+              all.map((point) => [point.lat, point.lon]),
+              {},
+              { strokeColor: '#d32f2f', strokeWidth: 4, strokeStyle: 'dash' },
+            )
+            map.geoObjects.add(fallback)
+          }
+          route.model.events.add('requestfail', drawFallback)
+          route.model.events.add('requestsuccess', () => {
+            if (fallback) {
+              map.geoObjects.remove(fallback)
+              fallback = null
+            }
+          })
+          map.geoObjects.add(route)
         }
       })
       .catch(() => setFailed(true))
