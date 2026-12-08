@@ -2,6 +2,7 @@
 // Импорт учреждений культуры из data.mos.ru (датасет 3101) в data/places.json.
 // Использование: node scripts/import-mosdata.mjs [--apply]
 import { readFile, writeFile } from 'node:fs/promises'
+import { formatMosHours } from './lib/hours.mjs'
 
 const SOURCE = process.env.MOSDATA || '/tmp/mos/3101/data-3101-08-12-2026.json'
 const APPLY = process.argv.includes('--apply')
@@ -24,16 +25,6 @@ const DEFAULTS = {
   cinema: { price: 400, durationMin: 120, indoor: true, label: 'Кинотеатр' },
   park: { price: 0, durationMin: 120, indoor: false, label: 'Парк' },
 }
-const DAYS = {
-  понедельник: 'Пн',
-  вторник: 'Вт',
-  среда: 'Ср',
-  четверг: 'Чт',
-  пятница: 'Пт',
-  суббота: 'Сб',
-  воскресенье: 'Вс',
-}
-const ORDER = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
 
 function norm(value) {
   return String(value ?? '')
@@ -88,28 +79,6 @@ function mapCategory(category, name) {
   if (/кинотеатр/i.test(String(name ?? ''))) return 'cinema'
   for (const [re, mapped] of CATEGORY_MAP) if (re.test(category)) return mapped
   return null
-}
-
-function formatHours(hours) {
-  if (!Array.isArray(hours) || hours.length === 0) return null
-  const byDay = {}
-  for (const item of hours) {
-    const day = DAYS[String(item.DayOfWeek ?? '').toLowerCase()]
-    if (day) byDay[day] = String(item.Hours ?? '').replace(/\s+/g, ' ')
-  }
-  const parts = []
-  let i = 0
-  while (i < ORDER.length) {
-    const value = byDay[ORDER[i]] ?? 'выходной'
-    let j = i
-    while (j + 1 < ORDER.length && (byDay[ORDER[j + 1]] ?? 'выходной') === value) j += 1
-    if (value !== 'выходной') {
-      const range = i === j ? ORDER[i] : `${ORDER[i]}-${ORDER[j]}`
-      parts.push(`${range} ${value.replace('-', '–')}`)
-    }
-    i = j + 1
-  }
-  return parts.length > 0 ? parts.join('; ') : null
 }
 
 function cleanWebsite(value) {
@@ -175,7 +144,7 @@ for (const row of rows) {
 
   const address = String(row.Location ?? '').replace(/\s+/g, ' ').trim() || null
   const website = cleanWebsite(row.WebSite)
-  const openingHours = formatHours(row.WorkingHours)
+  const openingHours = formatMosHours(row.WorkingHours)
 
   created.push({
     id: unique,

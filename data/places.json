@@ -282,7 +282,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 12:00–21:00",
     "website": "https://mmoma.ru",
     "source": "curated",
     "estimatedFields": [
@@ -312,7 +312,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн 10:00–18:00; Ср-Чт 10:00–18:00; Пт-Сб 10:00–21:00; Вс 10:00–18:00",
     "website": "https://shm.ru/museum/mov",
     "source": "curated",
     "estimatedFields": [
@@ -337,7 +337,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн 10:00–18:00; Ср 11:00–19:00; Чт-Вс 10:00–18:00",
     "website": "https://www.shm.ru/museum/pbr/",
     "source": "curated",
     "estimatedFields": [
@@ -362,7 +362,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Пт 11:00–19:00; Сб-Вс 12:00–19:00",
     "website": "https://www.sgm.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -412,7 +412,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт 13:00–21:00; Ср 11:00–20:00; Чт 13:00–21:00; Пт-Вс 11:00–20:00",
     "website": "https://muar.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -462,7 +462,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 11:00–19:00; Чт 13:00–21:00; Пт 11:00–19:00; Сб 13:00–21:00",
     "website": "https://www.gctm.ru/branch/mkm",
     "source": "curated",
     "estimatedFields": [
@@ -487,7 +487,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 11:00–18:00; Чт-Пт 12:00–21:00; Сб 11:00–18:00",
     "website": "https://music-museum.ru",
     "source": "curated",
     "estimatedFields": [
@@ -562,7 +562,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Ср 12:00–19:00; Чт 11:00–21:00; Пт 13:00–21:00; Сб-Вс 11:00–18:00",
     "website": "https://mxat.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -612,7 +612,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн 11:00–20:00; Вт-Ср 11:00–18:00; Чт 11:00–20:00; Пт-Вс 11:00–18:00",
     "website": "http://ognimos.ru",
     "source": "curated",
     "estimatedFields": [
@@ -662,7 +662,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн закрыто; Вт-Ср 10:00–19:00; Чт 10:00–21:00; Пт 10:00–19:00; Сб 10:00–21:00; Вс 10:00–19:00",
     "website": "https://kosmo-museum.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -687,7 +687,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 11:00–18:00; Чт-Пт 12:00–21:00; Сб 11:00–18:00",
     "website": "https://music-museum.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -787,7 +787,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт 11:00–18:00; Ср-Чт 11:00–21:00; Пт-Вс 11:00–18:00",
     "website": "https://goslitmuz.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -887,7 +887,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт 12:00–20:00; Ср 10:00–18:00; Чт 12:00–20:00; Пт 10:00–18:00; Сб 10:00–20:00; Вс 10:00–18:00",
     "website": "http://tolstoymuseum.ru/museums/museum_branchs/prechistenka",
     "source": "curated",
     "estimatedFields": [
@@ -912,7 +912,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Ср 11:00–19:00; Чт 13:00–21:00; Пт-Вс 11:00–19:00",
     "website": "https://scriabinmuseum.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -937,7 +937,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 12:00–19:00; Чт 12:00–21:00; Пт-Вс 12:00–19:00",
     "website": "http://www.dommuseum.ru",
     "source": "curated",
     "estimatedFields": [
@@ -987,7 +987,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 11:00–19:00; Чт 12:00–21:00; Пт-Вс 11:00–19:00",
     "website": "http://sovrhistory.ru",
     "source": "curated",
     "estimatedFields": [
@@ -1062,7 +1062,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 10:00–18:00; Чт 13:00–21:00; Пт-Вс 10:00–18:00",
     "website": "https://www.pushkinmuseum.ru/?q=content/muzey-turgeneva",
     "source": "curated",
     "estimatedFields": [
@@ -1137,7 +1137,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 11:00–19:00; Чт 11:00–21:00; Пт 11:00–19:00; Сб 11:00–21:00; Вс 11:00–19:00",
     "website": "https://www.domrz.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -1162,7 +1162,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Ср-Вс 10:00–17:00",
     "website": "https://www.tretyakovgallery.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -1212,7 +1212,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт 12:00–20:00; Ср 10:00–18:00; Чт 12:00–20:00; Пт-Вс 10:00–18:00",
     "website": "https://tolstoymuseum.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -1237,7 +1237,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт 11:00–18:00; Ср-Чт 11:00–21:00; Пт-Вс 11:00–18:00",
     "website": "http://goslitmuz.ru/museums/muzey-serebryanogo-veka/",
     "source": "curated",
     "estimatedFields": [
@@ -1262,7 +1262,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вт 14:00–21:00; Чт 14:00–21:00; Пт-Вс 11:00–18:00",
     "website": "http://www.rublev-museum.ru",
     "source": "curated",
     "estimatedFields": [
@@ -1287,7 +1287,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 10:00–18:00; Чт 12:00–21:00; Пт-Сб 10:00–18:00; Вс 11:00–18:00",
     "website": "http://www.gbmt.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -1312,7 +1312,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Чт 12:00–22:00; Пт 10:00–15:00; Вс 12:00–22:00",
     "website": "https://www.jewish-museum.ru",
     "source": "curated",
     "estimatedFields": [
@@ -1362,7 +1362,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Ср 10:00–18:00; Чт 10:00–21:00; Пт закрыто; Сб-Вс 10:00–18:00",
     "website": "http://www.1812panorama.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -1442,7 +1442,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 11:00–20:00; Чт 11:00–21:00; Пт-Вс 11:00–20:00",
     "website": "https://pushkinmuseum.art",
     "source": "curated",
     "estimatedFields": [
@@ -1547,7 +1547,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 12:00–22:00",
     "website": "https://moscowmanege.ru",
     "source": "curated",
     "estimatedFields": [
@@ -2016,7 +2016,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 12:00–21:00",
     "website": "https://trubnaya.vzmoscow.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -2241,7 +2241,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт 12:00–22:00; Ср-Вс 12:00–20:00",
     "website": "https://rah.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -2291,7 +2291,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 12:00–21:00",
     "website": "https://mmoma.ru/exhibitions/ermolaevsky17/",
     "source": "curated",
     "estimatedFields": [
@@ -2341,7 +2341,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Чт 11:00–20:00; Пт 13:00–22:00; Сб-Вс 11:00–20:00",
     "website": "https://nesterenko.arts.mos.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -2366,7 +2366,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:00–20:00",
     "website": "https://vzmoscow.ru/galleries/exhib_hall_here_taganka/index.php",
     "source": "curated",
     "estimatedFields": [
@@ -2391,7 +2391,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:00–20:00",
     "website": "https://shabolovka.vzmoscow.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -2416,7 +2416,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:00–20:00",
     "website": "https://vzmoscow.ru/galleries/gallery_peresvetov/index.php",
     "source": "curated",
     "estimatedFields": [
@@ -2441,7 +2441,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:00–20:00",
     "website": "https://psch.vzmoscow.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -2466,7 +2466,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:00–20:00",
     "website": "https://vzmoscow.ru/galleries/gallery_nagornaya/index.php",
     "source": "curated",
     "estimatedFields": [
@@ -2491,7 +2491,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:00–20:00",
     "website": "https://vzmoscow.ru/galleries/khodinka/index.php",
     "source": "curated",
     "estimatedFields": [
@@ -2516,7 +2516,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:00–20:00",
     "website": "https://www.nakashirke.com/",
     "source": "curated",
     "estimatedFields": [
@@ -2541,7 +2541,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:00–20:00",
     "website": "https://vzmoscow.ru/galleries/gallery_izmailovo/index.php",
     "source": "curated",
     "estimatedFields": [
@@ -2591,7 +2591,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Ср 11:00–19:00; Чт 11:00–21:00; Пт-Вс 11:00–19:00",
     "website": "https://glazunov-gallery.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3010,7 +3010,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Пт 19:00–22:00; Сб-Вс 18:00–22:00",
     "website": "https://bolshoi.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3060,8 +3060,8 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
-    "website": "",
+    "openingHours": "Пн-Вс 11:00–23:00",
+    "website": "https://teatr-estrada.ru",
     "source": "curated",
     "estimatedFields": [
       "price",
@@ -3085,7 +3085,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 13:00–19:00",
     "website": "http://okolo.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3110,7 +3110,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 11:00–22:00",
     "website": "http://www.mayakovsky.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3160,7 +3160,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Пт 13:00–20:00",
     "website": "http://ermistage.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3185,7 +3185,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 12:00–19:00",
     "website": "http://www.mxat-teatr.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3210,7 +3210,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 11:00–20:00",
     "website": "https://stanmus.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3260,7 +3260,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Пт 10:00–19:00; Сб-Вс закрыто",
     "website": "http://mbronnaya.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3285,7 +3285,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Пт 11:00–20:00; Сб-Вс 12:00–19:00",
     "website": "http://theatreofnations.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3335,7 +3335,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 12:00–20:00",
     "website": "https://teatrpushkin.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3360,7 +3360,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Пт 10:00–19:00",
     "website": "https://teamuz.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3385,7 +3385,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–19:00",
     "website": "https://puppet.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3435,7 +3435,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Пт 11:00–19:00",
     "website": "https://dmtya.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3460,7 +3460,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 11:00–22:00",
     "website": "https://electrotheatre.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3485,7 +3485,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Сб 11:30–19:30; Вс 11:30–19:00",
     "website": "http://www.moscowtyz.ru",
     "source": "curated",
     "estimatedFields": [
@@ -3510,7 +3510,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 12:00–20:30",
     "website": "http://sdart.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3560,7 +3560,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 11:00–18:00",
     "website": "http://www.praktikatheatre.ru",
     "source": "curated",
     "estimatedFields": [
@@ -3610,7 +3610,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Пт 13:00–19:00; Сб-Вс 13:00–18:00",
     "website": "https://mossoveta.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3635,7 +3635,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 11:00–20:00",
     "website": "http://tagankateatr.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3685,7 +3685,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:30–21:00",
     "website": "http://satire.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3710,7 +3710,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 14:00–19:00",
     "website": "http://www.napokrovke.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3735,7 +3735,6 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
     "website": "https://puppetmo.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3810,7 +3809,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Вс 11:30–19:30",
     "website": "https://teatrgogolya.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3835,7 +3834,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Пт 12:00–19:00",
     "website": "http://folkteatr.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3860,7 +3859,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Пт 11:00–18:00; Сб-Вс 10:00–18:00",
     "website": "http://skazkateatr.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3885,7 +3884,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Ср-Вс 10:30–18:30",
     "website": "https://www.ugolokdurova.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3910,7 +3909,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 11:00–19:00",
     "website": "https://teatrarmii.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3935,7 +3934,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Пт 11:00–20:00; Сб-Вс 10:00–19:00",
     "website": "https://teatrium.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -3960,7 +3959,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–19:00",
     "website": "https://www.mospuppets.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -4265,7 +4264,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Вт-Сб 10:00–22:00; Вс 10:00–20:00",
     "website": "https://mos-kino.ru/cinema/moskino-zhukovskiy-/",
     "source": "curated",
     "estimatedFields": [
@@ -4315,7 +4314,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс закрыто",
     "website": "https://www.mos-kino.ru/cinema/",
     "source": "curated",
     "estimatedFields": [
@@ -4615,7 +4614,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–22:00",
     "website": "https://www.mos-kino.ru/cinema/",
     "source": "curated",
     "estimatedFields": [
@@ -4665,7 +4664,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–22:00",
     "website": "https://www.mos-kino.ru/cinema/",
     "source": "curated",
     "estimatedFields": [
@@ -4865,7 +4864,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–22:00",
     "website": "https://www.mos-kino.ru/cinema/moskino_iskra/",
     "source": "curated",
     "estimatedFields": [
@@ -4890,7 +4889,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–22:00",
     "website": "https://www.mos-kino.ru/cinema/",
     "source": "curated",
     "estimatedFields": [
@@ -4915,7 +4914,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–22:00",
     "website": "https://www.mos-kino.ru/cinema/",
     "source": "curated",
     "estimatedFields": [
@@ -4990,7 +4989,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–22:00",
     "website": "https://www.mos-kino.ru/cinema/",
     "source": "curated",
     "estimatedFields": [
@@ -5140,7 +5139,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–22:00",
     "website": "https://www.mos-kino.ru/cinema/",
     "source": "curated",
     "estimatedFields": [
@@ -5290,7 +5289,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–22:00",
     "website": "https://www.mos-kino.ru/cinema/",
     "source": "curated",
     "estimatedFields": [
@@ -5315,7 +5314,7 @@
     "minAge": 6,
     "kidsFriendly": true,
     "indoor": true,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 10:00–23:59",
     "website": "https://mos-kino.ru/cinema/moskino_angara/",
     "source": "curated",
     "estimatedFields": [
@@ -5430,7 +5429,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "https://presnya-park.ru",
     "source": "curated",
     "estimatedFields": [
@@ -5521,7 +5520,7 @@
     "kidsFriendly": true,
     "indoor": false,
     "openingHours": "24/7",
-    "website": "",
+    "website": "https://parktaganskiy.ru",
     "source": "curated",
     "estimatedFields": [
       "price",
@@ -5655,7 +5654,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -5680,7 +5679,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -5830,7 +5829,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -5855,7 +5854,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -5880,7 +5879,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 06:00–00:00",
     "website": "http://www.sadbaumana.ru",
     "source": "curated",
     "estimatedFields": [
@@ -5930,7 +5929,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 09:00–21:00",
     "website": "https://www.okdit.mskobr.ru",
     "source": "curated",
     "estimatedFields": [
@@ -6005,7 +6004,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -6030,7 +6029,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -6180,7 +6179,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -6205,7 +6204,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -6380,7 +6379,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "http://liapark.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -6605,7 +6604,7 @@
     "minAge": 0,
     "kidsFriendly": true,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 00:00–23:59",
     "website": "http://www.sadovniki.park-kuzminki.ru",
     "source": "curated",
     "estimatedFields": [
@@ -6745,7 +6744,6 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": false,
-    "openingHours": "",
     "website": "",
     "source": "curated",
     "estimatedFields": [
@@ -7675,7 +7673,7 @@
     "minAge": 6,
     "kidsFriendly": false,
     "indoor": false,
-    "openingHours": "",
+    "openingHours": "Пн-Вс 07:00–23:00",
     "website": "http://davidovacenter.ru/",
     "source": "curated",
     "estimatedFields": [
@@ -12056,7 +12054,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 10:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-физкультурно-оздоровительный-комплекс-московское",
@@ -12079,7 +12079,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–21:00",
+    "website": "https://muor.mossport.ru"
   },
   {
     "id": "active-стадион-москвич",
@@ -12102,7 +12104,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://moskvich.mossport.ru"
   },
   {
     "id": "active-досуговый-центр-покровка",
@@ -12125,7 +12129,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 10:00–22:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-ск-сокол",
@@ -12217,7 +12223,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–23:00",
+    "website": "https://mfa.mossport.ru"
   },
   {
     "id": "active-ск-кронштадтский",
@@ -12263,7 +12271,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-ск-энтузиаст",
@@ -12309,7 +12319,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-ск-динамика",
@@ -12355,7 +12367,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 09:00–20:00; Сб-Вс закрыто",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-спортивный-зал-московской-футбольной-академии",
@@ -12378,7 +12392,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 10:00–21:00; Сб-Вс закрыто",
+    "website": "https://mfa.mossport.ru"
   },
   {
     "id": "active-стадион-тушино",
@@ -12401,7 +12417,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-пункт-хранения-спортивного-инвентаря-с-раздевалк",
@@ -12424,7 +12442,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 09:00–20:00; Сб-Вс закрыто",
+    "website": "https://zapad.mossport.ru"
   },
   {
     "id": "active-спортивный-клуб-люсиновский",
@@ -12447,7 +12467,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Чт 10:30–21:00; Пт 11:00–21:00; Сб-Вс закрыто",
+    "website": "https://yug.mossport.ru"
   },
   {
     "id": "active-мфск-формула-воды-ул-мироновская",
@@ -12470,7 +12492,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Сб 06:45–22:00; Вс 07:45–20:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-сз-кожуховский",
@@ -12516,7 +12540,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 10:00–22:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-спортивный-зал-сшор-по-художественной-гимнастике",
@@ -12539,7 +12565,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–20:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-спортивная-школа-шахматная-школа-анатолия-карпов",
@@ -12562,7 +12590,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-ск-серебряный-стр-2",
@@ -12608,7 +12638,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–00:00",
+    "website": "https://ffc.team/sphere"
   },
   {
     "id": "active-фок-московской-футбольной-академии",
@@ -12631,7 +12663,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–23:00",
+    "website": "https://mfa.mossport.ru"
   },
   {
     "id": "active-ск-ленинградка",
@@ -12677,7 +12711,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-ск-надежда",
@@ -12769,7 +12805,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 08:00–18:00; Сб-Вс закрыто",
+    "website": "https://vostok.mossport.ru"
   },
   {
     "id": "active-ск-гагаринский",
@@ -12815,7 +12853,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–23:00",
+    "website": "https://moskvich.mossport.ru"
   },
   {
     "id": "active-ск-лидер",
@@ -12861,7 +12901,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–23:00",
+    "website": "https://megasport.mossport.ru"
   },
   {
     "id": "active-спортивный-комплекс-севастопольский-к-4",
@@ -12884,7 +12926,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://sambo70.mossport.ru"
   },
   {
     "id": "active-бассейн-плавательный-московское-училище-олимпийс",
@@ -12907,7 +12951,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:30–22:00",
+    "website": "https://muor.mossport.ru"
   },
   {
     "id": "active-фок-семья",
@@ -12976,7 +13022,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Сб 08:00–20:00; Вс закрыто",
+    "website": "https://muor.mossport.ru"
   },
   {
     "id": "active-ск-гимнаст",
@@ -13045,7 +13093,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://moscow98.mossport.ru"
   },
   {
     "id": "active-ск-space-вднх",
@@ -13068,7 +13118,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–23:00",
+    "website": "https://racketspace.ru/contacts/vdnh"
   },
   {
     "id": "active-ск-серебряный",
@@ -13137,7 +13189,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–22:15",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-досуговый-центр-на-ул-черняховского",
@@ -13160,7 +13214,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн закрыто; Вт-Сб 09:00–20:00; Вс закрыто",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-вмх-велодром-марьинский-крытый",
@@ -13183,7 +13239,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–22:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-ск-мосфильмовский",
@@ -13229,7 +13287,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 07:00–23:00; Сб-Вс 09:00–22:00",
+    "website": "https://www.zaryadkaclub.ru"
   },
   {
     "id": "active-стадион-авангард",
@@ -13252,7 +13312,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-ск-меридиан-к-2",
@@ -13298,7 +13360,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–22:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-баскет-холл-москва",
@@ -13321,7 +13385,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://megasport.mossport.ru"
   },
   {
     "id": "active-вмх-велодром-бутырский-открытый",
@@ -13344,7 +13410,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–22:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-ск-старт",
@@ -13390,7 +13458,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 09:00–19:00; Сб-Вс закрыто",
+    "website": "https://detiabc.ru"
   },
   {
     "id": "active-ск-курьяново-фок-с-бассейном",
@@ -13413,7 +13483,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–22:00",
+    "website": "https://vostok.mossport.ru"
   },
   {
     "id": "active-вмх-велодром-марьинский-открытый",
@@ -13436,7 +13508,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–22:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-ск-нагорный",
@@ -13505,7 +13579,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–23:00",
+    "website": "https://megasport.mossport.ru"
   },
   {
     "id": "active-уск-стадиона-первомайский",
@@ -13528,7 +13604,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-спортивный-комплекс-среднего-профессионального-у",
@@ -13551,7 +13629,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–20:00",
+    "website": "https://muor.mossport.ru"
   },
   {
     "id": "active-ск-триумф",
@@ -13597,7 +13677,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-вмх-велодром-амурский",
@@ -13620,7 +13702,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–21:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-ск-коломенский",
@@ -13666,7 +13750,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-стадион-автомобилист",
@@ -13689,7 +13775,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–23:00",
+    "website": "https://mfa.mossport.ru"
   },
   {
     "id": "active-стадион-арена-сокол",
@@ -13712,7 +13800,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–23:00",
+    "website": "https://mfa.mossport.ru"
   },
   {
     "id": "active-ск-споу-мссуор-3",
@@ -13735,7 +13825,8 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Сб 08:00–21:00; Вс закрыто"
   },
   {
     "id": "active-фок-с-фехтовальным-залом-мссуор-3",
@@ -13758,7 +13849,8 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Сб 08:00–20:00; Вс закрыто"
   },
   {
     "id": "active-фок-мссуор-3",
@@ -13873,7 +13965,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://skod80.mossport.ru"
   },
   {
     "id": "active-соц-юность-москвы",
@@ -13896,7 +13990,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–23:00",
+    "website": "https://yum.mossport.ru"
   },
   {
     "id": "active-ск-вдохновение",
@@ -13942,7 +14038,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://yum.mossport.ru"
   },
   {
     "id": "active-конноспортивный-манеж-большой-кск-юность-москвы",
@@ -13965,7 +14063,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://yum.mossport.ru"
   },
   {
     "id": "active-ск-московской-теннисной-академии-на-ул-удальцова",
@@ -13988,7 +14088,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mta.mossport.ru"
   },
   {
     "id": "active-лц-академия-хоккея",
@@ -14011,7 +14113,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://skod80.mossport.ru"
   },
   {
     "id": "active-лдс-центральный",
@@ -14080,7 +14184,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 10:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-стадион-авангард-абк-со-спортивным-залом",
@@ -14103,7 +14209,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-дворец-спорта-мегаспорт-им-а-в-тарасова",
@@ -14126,7 +14234,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–23:00",
+    "website": "https://megasport.mossport.ru"
   },
   {
     "id": "active-конноспортивный-манеж-малый-кск-юность-москвы",
@@ -14149,7 +14259,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://yum.mossport.ru"
   },
   {
     "id": "active-стадион-первомайский",
@@ -14172,7 +14284,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-спортивный-комплекс-центральный-на-ул-3-я-фрунзе",
@@ -14195,7 +14309,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-ск-чемпион",
@@ -14379,7 +14495,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–21:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-ск-бутырский",
@@ -14448,7 +14566,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-пункт-проката-заречье",
@@ -14471,7 +14591,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 11:00–21:00; Сб-Вс 10:00–21:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-павильон-игра-стадиона-авангард",
@@ -14494,7 +14616,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-павильон-экстрим-стадиона-авангард",
@@ -14517,7 +14641,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-павильон-скольжение-стадиона-авангард",
@@ -14540,7 +14666,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-вмх-велодром-печатники",
@@ -14563,7 +14691,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–21:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-вмх-велодром-бутырский-крытый",
@@ -14586,7 +14716,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–22:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-международный-центр-самбо",
@@ -14609,7 +14741,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-тренаж-рный-корпус-стадиона-первомайский",
@@ -14632,7 +14766,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-ск-луч",
@@ -14701,7 +14837,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://moskvich.mossport.ru"
   },
   {
     "id": "active-дворец-борьбы-им-ивана-ярыгина",
@@ -14724,7 +14862,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 08:00–23:00; Сб-Вс 08:00–22:00",
+    "website": "https://vostok.mossport.ru"
   },
   {
     "id": "active-ск-раменки",
@@ -14770,7 +14910,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Сб 10:00–22:00; Вс 10:00–20:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-крытые-теннисные-корты",
@@ -14793,7 +14935,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://skod80.mossport.ru"
   },
   {
     "id": "active-стадион-локомотив",
@@ -14816,7 +14960,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-ск-москворечье",
@@ -14862,7 +15008,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 06:45–23:00",
+    "website": "https://moskvich.mossport.ru"
   },
   {
     "id": "active-спортивный-комплекс-севастопольский-к-3",
@@ -14885,7 +15033,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://sambo70.mossport.ru"
   },
   {
     "id": "active-спортивный-комплекс-дворец-детского-спорта",
@@ -14908,7 +15058,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-ск-дом-физической-культуры",
@@ -14931,7 +15083,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 10:00–22:00",
+    "website": "https://mgfso.mossport.ru"
   },
   {
     "id": "active-ск-сп-сшор-тринта-имени-ю-я-равинского-московско",
@@ -14954,7 +15108,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–00:00",
+    "website": "https://mba.mossport.ru"
   },
   {
     "id": "active-абк-вмх-велодрома-печатники-с-тренажерным-залом",
@@ -14977,7 +15133,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–21:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-ск-с-бассейном-москворечье",
@@ -15000,7 +15158,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 06:30–22:00",
+    "website": "https://yug.mossport.ru"
   },
   {
     "id": "active-спортивный-комплекс-московское-училище-олимпийск",
@@ -15023,7 +15183,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://muor.mossport.ru"
   },
   {
     "id": "active-культурно-спортивный-центр-прожектор",
@@ -15046,7 +15208,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://vostok.mossport.ru"
   },
   {
     "id": "active-плавательный-бассейн-гребного-канала-москва",
@@ -15069,7 +15233,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–22:00",
+    "website": "https://megasport.mossport.ru"
   },
   {
     "id": "active-пункт-проката-картинга-цтвс-москва",
@@ -15092,7 +15258,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 10:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-пункт-проката-мотокросса-цтвс-москва",
@@ -15115,7 +15283,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 10:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-пункт-проката-авангард",
@@ -15138,7 +15308,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 10:00–21:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-пункт-проката-коломенский",
@@ -15161,7 +15333,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн 13:30–20:00; Вт закрыто; Ср-Пт 13:30–20:00; Сб-Вс 13:30–15:30",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-абк-вмх-велодрома-коломенский-с-тренажерным-зало",
@@ -15184,7 +15358,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–21:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-абк-вмх-велодрома-амурский-с-тренажерным-залом",
@@ -15207,7 +15383,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–21:00",
+    "website": "https://mca.mossport.ru"
   },
   {
     "id": "active-центр-проката-гребной-канал-москва",
@@ -15230,7 +15408,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–19:30",
+    "website": "https://megasport.mossport.ru"
   },
   {
     "id": "active-ск-заряд",
@@ -15276,7 +15456,8 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 09:00–21:00"
   },
   {
     "id": "active-лыжно-биатлонная-трасса-в-лужниках",
@@ -15299,7 +15480,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 07:30–22:00; Сб-Вс 09:00–22:00",
+    "website": "https://ski-biathlon.sport.moscow"
   },
   {
     "id": "active-московский-дворец-ушу-цсио-мэш",
@@ -15322,7 +15505,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн 08:15–20:30; Вт-Ср 08:15–20:00; Чт 08:15–20:30; Пт 08:15–20:00; Сб 09:00–14:00; Вс закрыто",
+    "website": "https://mesh.mossport.ru"
   },
   {
     "id": "active-дворец-бильярдного-спорта-москвич",
@@ -15345,7 +15530,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://moskvich.mossport.ru"
   },
   {
     "id": "active-ск-доу-цоис-москва-98-на-ул-лобачевского",
@@ -15368,7 +15555,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://moscow98.mossport.ru"
   },
   {
     "id": "active-ск-оу-цсио-самбо-70",
@@ -15391,7 +15580,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Пт 08:00–21:00; Сб-Вс 10:00–20:00",
+    "website": "https://moscow98.mossport.ru"
   },
   {
     "id": "active-ск-доу-цоис-москва-98-на-ул-удальцова",
@@ -15414,7 +15605,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://moscow98.mossport.ru"
   },
   {
     "id": "active-ск-оу-цоис-москва-98-на-ул-удальцова-д-87-к-1",
@@ -15437,7 +15630,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:30–20:30",
+    "website": "https://moscow98.mossport.ru"
   },
   {
     "id": "active-ск-оу-цоис-москва-98-на-ул-лобачевского",
@@ -15460,7 +15655,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:30–20:30",
+    "website": "https://moscow98.mossport.ru"
   },
   {
     "id": "active-бассейн-марьино",
@@ -15483,7 +15680,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–22:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-лц-звезда",
@@ -15552,7 +15751,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00",
+    "website": "https://mosgorsport.ru"
   },
   {
     "id": "active-спортивный-зал-мгусит-западный-кампус",
@@ -15575,7 +15776,8 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 08:00–22:00"
   },
   {
     "id": "active-учебный-корпус-мгусит-северный-кампус",
@@ -15598,7 +15800,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Сб 08:00–22:00; Вс закрыто",
+    "website": "https://mgusit.mossport.ru"
   },
   {
     "id": "active-горка-для-тюбинга-и-сноуборда-в-лужниках",
@@ -15621,7 +15825,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн закрыто; Вт-Пт 12:00–20:00; Сб-Вс 11:00–21:00",
+    "website": "https://ano.mossport.ru"
   },
   {
     "id": "active-пункт-проката-коньков-и-кафе-стадиона-авангард",
@@ -15644,7 +15850,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн закрыто; Вт-Вс 10:00–22:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-гк-воробь-вы-горы-трамплин-к-40-к-20",
@@ -15667,7 +15875,9 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   },
   {
     "id": "active-гк-воробь-вы-горы-трамплин-к-75-к-72",
@@ -15690,6 +15900,8 @@
       "minAge",
       "kidsFriendly",
       "indoor"
-    ]
+    ],
+    "openingHours": "Пн-Вс 07:00–23:00",
+    "website": "https://mso.mossport.ru"
   }
 ]

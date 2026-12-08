@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Импорт спортивных объектов (data.mos.ru, датасет 629) в data/places.json как active.
 import { readFile, writeFile, readdir } from 'node:fs/promises'
+import { formatMosHours } from './lib/hours.mjs'
 import { join } from 'node:path'
 
 const DIR = process.env.SPORT_DIR || '/tmp/mos/629'
@@ -37,13 +38,8 @@ function cleanAddress(value) {
   text = text.replace(/^внутригородская территория[^,]*,\s*/i, '')
   return text || null
 }
-function fmtHours(value) {
-  if (!Array.isArray(value) || value.length === 0) return null
-  return value
-    .map((x) => `${x.DayOfWeek ?? ''} ${x.Hours ?? ''}`.trim())
-    .filter(Boolean)
-    .join('; ')
-}
+// Поля в датасете 629: DayWeek / WorkHours (а не DayOfWeek / Hours, как в 3101) —
+// общий форматтер в scripts/lib/hours.mjs понимает оба варианта.
 
 const files = (await readdir(DIR)).filter((f) => f.endsWith('.json'))
 const raw = JSON.parse(await readFile(join(DIR, files[0]), 'utf8'))
@@ -76,7 +72,7 @@ for (const row of rows) {
   ids.add(unique)
 
   const address = cleanAddress(row.ObjectAddress?.[0]?.Address)
-  const hours = fmtHours(row.WorkingHours)
+  const hours = formatMosHours(row.WorkingHours)
   const services = Array.isArray(row.Services) ? row.Services.slice(0, 3).join(', ') : ''
 
   created.push({

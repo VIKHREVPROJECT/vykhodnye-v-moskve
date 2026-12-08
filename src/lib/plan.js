@@ -67,10 +67,35 @@ function parseDays(text) {
 export function parseOpeningHours(raw) {
   if (!raw) return null
   const result = {}
+  const fullDay = { start: 0, end: 24 * 60 }
+
   for (const part of raw.split(';')) {
-    const match = part
-      .trim()
-      .match(/^([^0-9]+)\s*(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})$/)
+    const text = part.trim()
+
+    // «Пн-Вс круглосуточно», «24/7», «круглосуточно» — открыто всегда.
+    const always = text.match(/^(.*?)(?:круглосуточно|24\/7)$/i)
+    if (always && !/\d{1,2}:\d{2}/.test(always[1])) {
+      const days = parseDays(always[1])
+      for (const day of days.length > 0 ? days : [0, 1, 2, 3, 4, 5, 6]) {
+        if (!result[day]) result[day] = []
+        result[day].push(fullDay)
+      }
+      continue
+    }
+
+    // «Пн-Вс закрыто», «Пн закрыто» — закрытые дни; план их не выбирает.
+    const closed = text.match(/^(.*?)(?:закрыто|выходной|нерабочий день)$/i)
+    if (closed && !/\d{1,2}:\d{2}/.test(closed[1])) {
+      const days = parseDays(closed[1])
+      for (const day of days.length > 0 ? days : [0, 1, 2, 3, 4, 5, 6]) {
+        if (!result[day]) result[day] = []
+      }
+      continue
+    }
+
+    const match = text.match(
+      /^([^0-9]+)\s*(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})$/,
+    )
     if (!match) continue
     const start = parseTime(match[2])
     const end = parseTime(match[3])
