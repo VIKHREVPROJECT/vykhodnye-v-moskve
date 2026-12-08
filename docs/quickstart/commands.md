@@ -18,6 +18,8 @@ node scripts/parse.mjs --all --limit 100
 node scripts/enrich-hours.mjs --category museum
 node scripts/enrich-mosdata.mjs            # dry-run: часы/сайты из офлайн-выгрузок
 node scripts/enrich-mosdata.mjs --apply
+node scripts/import-wikidata.mjs           # dry-run: музеи/парки из Wikidata
+node scripts/import-wikidata.mjs --apply
 node scripts/enrich-photos.mjs
 node scripts/import-seeds.mjs
 node scripts/test-plan.mjs
