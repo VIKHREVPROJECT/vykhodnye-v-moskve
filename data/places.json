@@ -2003,31 +2003,6 @@
     ]
   },
   {
-    "id": "gallery-multimedia-art-muzey",
-    "category": "gallery",
-    "name": "Мультимедиа Арт Музей",
-    "address": "улица Остоженка, 16",
-    "lat": 55.741664,
-    "lon": 37.598536,
-    "photo": "/places/gallery-multimedia-art-muzey.jpg",
-    "description": "«Мультимедиа Арт Музей» (или «Мультимедиа Арт Музей, Москва»; МАММ) — московский художественный музей, появившийся в 1996 году. По итогам 2021 года стал третьим по посещаемости художественным музеем в мире. Открылся после продолжительной реставрации в апреле 2024 года.",
-    "price": 400,
-    "durationMin": 60,
-    "minAge": 0,
-    "kidsFriendly": true,
-    "indoor": true,
-    "openingHours": "",
-    "website": "https://mamm.art/",
-    "source": "curated",
-    "estimatedFields": [
-      "price",
-      "durationMin",
-      "minAge",
-      "kidsFriendly",
-      "indoor"
-    ]
-  },
-  {
     "id": "gallery-galereya-na-trubnoy",
     "category": "gallery",
     "name": "Галерея «На Трубной»",
@@ -2653,31 +2628,6 @@
     ]
   },
   {
-    "id": "gallery-tretyakovskaya-galereya",
-    "category": "gallery",
-    "name": "Третьяковская галерея",
-    "address": "Лаврушинский переулок, 10",
-    "lat": 55.7413613,
-    "lon": 37.6202196,
-    "photo": "/places/gallery-tretyakovskaya-galereya.jpg",
-    "description": "Всероссийское музейное объединение «Государственная Третьяковская галерея» (сокр. Третьяковская галерея, ГТГ; разг.",
-    "price": 400,
-    "durationMin": 60,
-    "minAge": 0,
-    "kidsFriendly": true,
-    "indoor": true,
-    "openingHours": "",
-    "website": "https://www.tretyakovgallery.ru/for-visitors/museums/tretyakovskaya-galereya/",
-    "source": "curated",
-    "estimatedFields": [
-      "price",
-      "durationMin",
-      "minAge",
-      "kidsFriendly",
-      "indoor"
-    ]
-  },
-  {
     "id": "gallery-ges-2",
     "category": "gallery",
     "name": "Дом культуры «ГЭС-2»",
@@ -2718,31 +2668,6 @@
     "indoor": true,
     "openingHours": "",
     "website": "https://centrezotov.ru/",
-    "source": "curated",
-    "estimatedFields": [
-      "price",
-      "durationMin",
-      "minAge",
-      "kidsFriendly",
-      "indoor"
-    ]
-  },
-  {
-    "id": "gallery-garage",
-    "category": "gallery",
-    "name": "Музей современного искусства «Гараж»",
-    "address": "улица Крымский Вал, 9 с32",
-    "lat": 55.7279251,
-    "lon": 37.6017678,
-    "photo": "/places/gallery-garage.jpg",
-    "description": "Музей современного искусства «Гараж» — российский музей современного искусства. Основан в 2008 году Дарьей Жуковой и Романом Абрамовичем, располагается в Парке Горького в Москве. В 2018 году музей посетили 818 тысяч человек, в 2019 году музей посетили 942 тысячи человек.",
-    "price": 400,
-    "durationMin": 60,
-    "minAge": 0,
-    "kidsFriendly": true,
-    "indoor": true,
-    "openingHours": "",
-    "website": "https://garagemca.org/",
     "source": "curated",
     "estimatedFields": [
       "price",

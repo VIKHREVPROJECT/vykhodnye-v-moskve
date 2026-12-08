@@ -135,6 +135,10 @@ function scorePlace(place, ctx) {
 
   const familyBonus = ctx.isFamily && place.kidsFriendly ? 0.1 : 0
 
+  // Повтор категории в рамках одного плана — сильный штраф (разнообразие)
+  const repeatPenalty =
+    ctx.usedCategories && ctx.usedCategories.includes(place.category) ? -0.4 : 0
+
   return (
     0.35 * interestMatch +
     0.25 * ageScore +
@@ -142,7 +146,8 @@ function scorePlace(place, ctx) {
     0.15 * budgetScore +
     0.05 * diversity +
     periodBonus +
-    familyBonus
+    familyBonus +
+    repeatPenalty
   )
 }
 
@@ -167,6 +172,7 @@ export function buildPlan(profile, places) {
 
   const slots = []
   const chosen = new Set()
+  const usedCategories = []
   let budgetLeft = profile.budget
   let currentTime = startMin
   let previousPoint = profile.start
@@ -198,6 +204,7 @@ export function buildPlan(profile, places) {
           maxTravelMin: profile.maxTravelMin,
           priceLeft: budgetLeft,
           previousCategory: slots[i - 1]?.place.category ?? null,
+          usedCategories: [...usedCategories],
           eveningWithKids: profile.eveningWithKids,
           period: period.key,
         })
@@ -234,6 +241,7 @@ export function buildPlan(profile, places) {
     })
 
     chosen.add(place.id)
+    usedCategories.push(place.category)
     budgetLeft -= place.price ?? 0
     currentTime = endAt
     previousPoint = place
