@@ -27,7 +27,6 @@ sitemap — 639 URL. Учебный проект VIKHREVPROJECT.
 ## Адрес
 
 - Прод: **https://weekendmos.ru**
-- Отчёт по отзывам: https://weekendmos.ru/report (пароль — в документе доступов)
 - Репозиторий: https://github.com/VIKHREVPROJECT/vykhodnye-v-moskve
 
 ## Структура
