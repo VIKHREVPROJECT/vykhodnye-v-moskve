@@ -57,7 +57,9 @@
 
 ## Как продолжить в новом чате
 
-1. Прочитать этот файл + `docs/project-board.md` + `docs/limitations.md`.
+👉 Быстрый старт: **[docs/quickstart/README.md](quickstart/README.md)**
+
+1. Прочитать `quickstart/README.md` + этот файл + `docs/project-board.md` + `docs/limitations.md`.
 2. `git log --oneline -10`, `git status` — что последнее.
 3. Kaiten — актуальные задачи и сроки.
 4. Прод проверить: `https://weekendmos.ru` (200), `/report` (401 без пароля).
