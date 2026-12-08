@@ -14,3 +14,6 @@ public/places.json
 scripts/create_access_doc.py
 Доступы-*
 Правила-*
+
+# Выгрузки data.mos.ru (большие файлы, не трекать)
+MOSDATA - выгрузки/
