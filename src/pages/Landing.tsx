@@ -186,7 +186,10 @@ export default function Landing() {
       <ShareBlock />
 
       <footer className="landing-footer">
-        <p>Данные — OpenStreetMap (Overpass API), бесплатно и без ключа.</p>
+        <p>
+          Данные — OpenStreetMap (Overpass API), открытые данные Москвы
+          (data.mos.ru) и Wikimedia Commons.
+        </p>
         <p>
           <Link to="/privacy">Политика конфиденциальности</Link>
         </p>
