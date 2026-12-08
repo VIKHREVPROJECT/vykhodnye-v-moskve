@@ -191,6 +191,7 @@ export default function Landing() {
           (data.mos.ru) и Wikimedia Commons.
         </p>
         <p>
+          <Link to="/suggest">Предложить место</Link> ·{' '}
           <Link to="/privacy">Политика конфиденциальности</Link>
         </p>
         <p>

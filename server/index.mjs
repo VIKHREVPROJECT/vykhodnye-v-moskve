@@ -6,6 +6,7 @@ import { timingSafeEqual } from 'node:crypto'
 const PORT = Number(process.env.PORT ?? 3001)
 const DATA_DIR = process.env.DATA_DIR ?? 'data'
 const FEEDBACK_PATH = join(DATA_DIR, 'feedback.json')
+const SUGGESTIONS_PATH = join(DATA_DIR, 'suggestions.json')
 
 async function readFeedback() {
   try {
@@ -18,6 +19,19 @@ async function readFeedback() {
 async function saveFeedback(list) {
   await mkdir(DATA_DIR, { recursive: true })
   await writeFile(FEEDBACK_PATH, `${JSON.stringify(list, null, 2)}\n`, 'utf8')
+}
+
+async function readSuggestions() {
+  try {
+    return JSON.parse(await readFile(SUGGESTIONS_PATH, 'utf8'))
+  } catch {
+    return []
+  }
+}
+
+async function saveSuggestions(list) {
+  await mkdir(DATA_DIR, { recursive: true })
+  await writeFile(SUGGESTIONS_PATH, `${JSON.stringify(list, null, 2)}\n`, 'utf8')
 }
 
 // CORS не нужен: API ходит через тот же домен (/api/ проксирует nginx),
@@ -33,9 +47,21 @@ function json(res, status, payload) {
 // Ограничение тела запроса — защита от «тяжёлых» POST.
 const MAX_BODY_BYTES = 16 * 1024
 
-// Простой анти-спам: не больше 20 отзывов в час с одного IP (in-memory).
-const RATE_LIMIT = { windowMs: 60 * 60 * 1000, max: 20 }
-const rateBuckets = new Map()
+// Простой анти-спам в памяти: скользящее окно по IP.
+function createRateLimiter({ windowMs, max }) {
+  const buckets = new Map()
+  return function isLimited(req) {
+    const ip = clientIp(req)
+    const now = Date.now()
+    const bucket = buckets.get(ip)
+    if (!bucket || now > bucket.resetAt) {
+      buckets.set(ip, { count: 1, resetAt: now + windowMs })
+      return false
+    }
+    bucket.count += 1
+    return bucket.count > max
+  }
+}
 
 function clientIp(req) {
   const forwarded = req.headers['x-real-ip'] || req.headers['x-forwarded-for']
@@ -43,17 +69,8 @@ function clientIp(req) {
   return req.socket.remoteAddress ?? 'unknown'
 }
 
-function isRateLimited(req) {
-  const ip = clientIp(req)
-  const now = Date.now()
-  const bucket = rateBuckets.get(ip)
-  if (!bucket || now > bucket.resetAt) {
-    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT.windowMs })
-    return false
-  }
-  bucket.count += 1
-  return bucket.count > RATE_LIMIT.max
-}
+const isRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 20 })
+const isSuggestionRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 5 })
 
 function text(value, max = 500) {
   if (typeof value !== 'string') return ''
@@ -87,11 +104,40 @@ function sanitizeFeedback(input) {
   }
 }
 
+function requireAdmin(req, res) {
+  const adminToken = process.env.ADMIN_TOKEN
+  if (!adminToken) {
+    json(res, 503, { error: 'ADMIN_TOKEN не настроен' })
+    return false
+  }
+  if (!tokenMatches(adminToken, req.headers['x-admin-token'])) {
+    json(res, 401, { error: 'Неверный пароль администратора' })
+    return false
+  }
+  return true
+}
+
 function tokenMatches(expected, actual) {
   if (!expected || typeof actual !== 'string') return false
   const a = Buffer.from(expected)
   const b = Buffer.from(actual)
   return a.length === b.length && timingSafeEqual(a, b)
+}
+
+const SUGGESTION_CATEGORIES = ['museum', 'gallery', 'theatre', 'cinema', 'park', 'active']
+
+function sanitizeSuggestion(input) {
+  if (!input || typeof input !== 'object') return null
+  const name = text(input.name, 120)
+  const category = String(input.category ?? '')
+  const address = text(input.address, 200)
+  const website = text(input.website, 200)
+  const comment = text(input.comment, 600)
+  const contact = text(input.contact, 120)
+  if (name.length < 2 || address.length < 3) return null
+  if (!SUGGESTION_CATEGORIES.includes(category)) return null
+  if (website && !/^(https?:\/\/)?[a-zа-я0-9.-]+\.[a-zа-я]{2,}(\/|$)/i.test(website)) return null
+  return { name, category, address, website, comment, contact }
 }
 
 async function readBody(req) {
@@ -185,18 +231,70 @@ const server = createServer(async (req, res) => {
   }
 
   if (url.pathname === '/api/feedback/stats' && req.method === 'GET') {
-    const adminToken = process.env.ADMIN_TOKEN
-    // Fail-closed: без пароля в окружении отчёт (с контактами) не отдаём.
-    if (!adminToken) {
-      json(res, 503, { error: 'ADMIN_TOKEN не настроен' })
-      return
-    }
-    if (!tokenMatches(adminToken, req.headers['x-admin-token'])) {
-      json(res, 401, { error: 'Неверный пароль администратора' })
-      return
-    }
+    if (!requireAdmin(req, res)) return
     const list = await readFeedback()
     json(res, 200, buildStats(list))
+    return
+  }
+
+  // UGC: «Предложить место».
+  if (url.pathname === '/api/suggestions' && req.method === 'POST') {
+    if (isSuggestionRateLimited(req)) {
+      json(res, 429, { error: 'Слишком много заявок, попробуйте позже' })
+      return
+    }
+    const { body, tooLarge } = await readBody(req)
+    if (tooLarge) {
+      json(res, 413, { error: 'Слишком большой запрос' })
+      return
+    }
+    let parsed
+    try {
+      parsed = JSON.parse(body)
+    } catch {
+      json(res, 400, { error: 'Некорректный JSON' })
+      return
+    }
+    const data = sanitizeSuggestion(parsed)
+    if (!data) {
+      json(res, 400, { error: 'Проверьте название, категорию и адрес' })
+      return
+    }
+    const list = await readSuggestions()
+    const item = {
+      id: `sug-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      ...data,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    }
+    list.push(item)
+    await saveSuggestions(list)
+    json(res, 201, { ok: true, id: item.id })
+    return
+  }
+
+  if (url.pathname === '/api/suggestions' && req.method === 'GET') {
+    if (!requireAdmin(req, res)) return
+    const status = url.searchParams.get('status') ?? 'pending'
+    const list = (await readSuggestions()).filter((item) => item.status === status)
+    json(res, 200, list.reverse())
+    return
+  }
+
+  const moderation = url.pathname.match(/^\/api\/suggestions\/([a-z0-9-]+)\/(approve|reject)$/)
+  if (moderation && req.method === 'POST') {
+    if (!requireAdmin(req, res)) return
+    const [, id, action] = moderation
+    const list = await readSuggestions()
+    const item = list.find((entry) => entry.id === id)
+    if (!item) {
+      json(res, 404, { error: 'Заявка не найдена' })
+      return
+    }
+    item.status = action === 'approve' ? 'approved' : 'rejected'
+    item.moderatedAt = new Date().toISOString()
+    await saveSuggestions(list)
+    json(res, 200, { ok: true, status: item.status })
     return
   }
 

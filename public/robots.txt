@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /report
+Disallow: /admin/
 
 Sitemap: https://weekendmos.ru/sitemap.xml

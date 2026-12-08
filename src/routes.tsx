@@ -10,6 +10,8 @@ import Report from './pages/Report'
 import Privacy from './pages/Privacy'
 import Catalog from './pages/Catalog'
 import Game from './pages/Game'
+import Suggest from './pages/Suggest'
+import AdminSubmissions from './pages/AdminSubmissions'
 import PlaceDetail from './pages/PlaceDetail'
 
 function Layout() {
@@ -35,6 +37,8 @@ export const routes: RouteObject[] = [
       { path: '/privacy', element: <Privacy /> },
       { path: '/catalog', element: <Catalog /> },
       { path: '/game', element: <Game /> },
+      { path: '/suggest', element: <Suggest /> },
+      { path: '/admin/submissions', element: <AdminSubmissions /> },
       { path: '/place/:id', element: <PlaceDetail /> },
       { path: '/app', element: <Navigate to="/places" replace /> },
     ],

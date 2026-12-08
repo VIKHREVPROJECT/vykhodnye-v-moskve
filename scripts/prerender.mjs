@@ -67,11 +67,11 @@ async function buildServerBundle() {
 }
 
 // ---------------------------------------------------------------- <head>
-function headFor({ title, description, url, type = 'website', jsonLd = [] }) {
+function headFor({ title, description, url, type = 'website', robots, jsonLd = [] }) {
   const blocks = jsonLd
     .map((item) => `<script type="application/ld+json">${jsonForScript(item)}</script>`)
     .join('\n    ')
-  return { title, description, url, type, blocks }
+  return { title, description, url, type, robots, blocks }
 }
 
 function applyHead(html, head) {
@@ -98,6 +98,7 @@ function applyHead(html, head) {
     `<link rel="canonical" href="${head.url}" />`,
     `<meta property="og:url" content="${head.url}" />`,
   ]
+  if (head.robots) extras.unshift(`<meta name="robots" content="${head.robots}" />`)
   if (head.blocks) extras.push(head.blocks)
 
   return out.replace('</head>', `    ${extras.join('\n    ')}\n  </head>`)
@@ -178,8 +179,8 @@ function placeDescription(place) {
 
 const pages = []
 
-function addPage({ url, file, title, description, type, jsonLd = [], seed = null, urlPath }) {
-  pages.push({ url, file, title, description, type, jsonLd, seed, urlPath })
+function addPage({ url, file, title, description, type, jsonLd = [], seed = null, urlPath, robots }) {
+  pages.push({ url, file, title, description, type, jsonLd, seed, urlPath, robots })
 }
 
 // Главная
@@ -243,6 +244,20 @@ const simple = [
       'Квизы о Москве на 1–3 минуты: «Собери слово», «В какой Москве ты родился», литературный квиз и необычные места. Раздел в разработке.',
   },
   {
+    urlPath: '/suggest',
+    file: 'suggest.html',
+    title: 'Предложить место — добавьте место в базу | Выходные в Москве',
+    description:
+      'Знаете музей, парк или театр, которого нет в каталоге? Предложите место — мы проверим и добавим в базу «Выходных в Москве».',
+  },
+  {
+    urlPath: '/admin/submissions',
+    file: 'admin/submissions.html',
+    title: 'Модерация заявок | Выходные в Москве',
+    description: 'Служебная страница модерации заявок на места.',
+    robots: 'noindex, nofollow',
+  },
+  {
     urlPath: '/feedback',
     file: 'feedback.html',
     title: 'Оставить отзыв | Выходные в Москве',
@@ -272,6 +287,7 @@ for (const page of simple) {
     title: page.title,
     description: page.description,
     type: 'website',
+    robots: page.robots,
     // Формам нужны места сразу: иначе план пишет «Загружаем базу…» —
     // это дёргало бы пользователя и ухудшало первый рендер.
     seed:
@@ -316,6 +332,7 @@ const sitemapUrls = [
   { loc: `${SITE}/places`, priority: '0.8', changefreq: 'weekly' },
   { loc: `${SITE}/plan`, priority: '0.8', changefreq: 'weekly' },
   { loc: `${SITE}/game`, priority: '0.5', changefreq: 'monthly' },
+  { loc: `${SITE}/suggest`, priority: '0.4', changefreq: 'monthly' },
   { loc: `${SITE}/feedback`, priority: '0.3', changefreq: 'monthly' },
   { loc: `${SITE}/privacy`, priority: '0.2', changefreq: 'yearly' },
   ...places.map((place) => ({

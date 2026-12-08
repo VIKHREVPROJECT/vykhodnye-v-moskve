@@ -1726,3 +1726,54 @@ body {
 .game-teaser {
   border-top: 1px solid var(--border);
 }
+
+/* ===== Заявки: /suggest и /admin/submissions ===== */
+.suggest-form textarea {
+  resize: vertical;
+}
+
+.suggestions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.suggestion-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.suggestion-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.suggestion-category {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.suggestion-address,
+.suggestion-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 2px 0;
+}
+
+.suggestion-comment {
+  margin: 8px 0;
+  line-height: 1.45;
+}
+
+.suggestion-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
