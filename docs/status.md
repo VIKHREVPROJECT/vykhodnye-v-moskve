@@ -28,6 +28,8 @@
   `/plan`, `/feedback`, `/privacy` и **632 карточки `/place/<id>/`**; у каждой
   свой title/description/canonical/JSON-LD; sitemap — 638 URL.
 - Каталог `/catalog` со всеми местами и перелинковкой на карточки.
+- Игра «Исследователь города»: страница `/game` «в разработке» + план
+  [game-plan.md](game-plan.md).
 - Метрика (114929014), sitemap, robots, JSON-LD, Вебмастер подтверждён.
 - Данные: дозаполнены часы (**+202**) и сайты (**+107**) из офлайн-выгрузок
   data.mos.ru (`scripts/enrich-mosdata.mjs`); починен импорт спорта (часы

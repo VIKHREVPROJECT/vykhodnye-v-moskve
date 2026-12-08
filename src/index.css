@@ -1623,3 +1623,106 @@ body {
     grid-template-columns: 110px 1fr;
   }
 }
+
+/* ===== Игра «Исследователь города» (/game) ===== */
+.game-hero {
+  background: linear-gradient(135deg, #1f2430 0%, #3a2a2a 60%, #7a1f1f 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 28px 22px;
+  margin-bottom: 8px;
+}
+
+.game-hero h1 {
+  margin: 10px 0 8px;
+  font-size: 32px;
+}
+
+.game-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+}
+
+.game-lead {
+  margin: 0;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.game-modes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.game-modes li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+}
+
+.game-modes strong {
+  font-size: 16px;
+}
+
+.game-modes span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.game-steps {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  counter-reset: step;
+}
+
+.game-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.game-steps li span {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text);
+  font-size: 12px;
+  flex: none;
+}
+
+.game-steps li.done {
+  color: var(--text);
+}
+
+.game-steps li.done span {
+  background: var(--accent);
+  color: #fff;
+}
+
+.game-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.game-teaser {
+  border-top: 1px solid var(--border);
+}

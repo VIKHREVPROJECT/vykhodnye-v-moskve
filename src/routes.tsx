@@ -9,6 +9,7 @@ import Feedback from './pages/Feedback'
 import Report from './pages/Report'
 import Privacy from './pages/Privacy'
 import Catalog from './pages/Catalog'
+import Game from './pages/Game'
 import PlaceDetail from './pages/PlaceDetail'
 
 function Layout() {
@@ -33,6 +34,7 @@ export const routes: RouteObject[] = [
       { path: '/report', element: <Report /> },
       { path: '/privacy', element: <Privacy /> },
       { path: '/catalog', element: <Catalog /> },
+      { path: '/game', element: <Game /> },
       { path: '/place/:id', element: <PlaceDetail /> },
       { path: '/app', element: <Navigate to="/places" replace /> },
     ],

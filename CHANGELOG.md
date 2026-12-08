@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.11.0] — 2026-12-08
+
+- Игра «Исследователь города»: страница `/game` («в разработке»), анонс на
+  лендинге, ссылка в меню; prerender + sitemap.
+- `docs/game-plan.md`: анализ ветки H (MVP «Собери слово», карточка результата,
+  рейтинг на SQLite, оценка 8–12 дней, риски).
+- Безопасность API отзывов: fail-closed без `ADMIN_TOKEN`, лимит тела 16 КБ,
+  белый список полей, анти-спам 20/час, без CORS-звёздочки, `timingSafeEqual`.
+- CI: `permissions: contents: read`; Dependabot; `SECURITY.md`;
+  `docs/security-audit.md`.
+
 ## [0.10.0] — 2026-12-08
 
 - **Prerender (SSR)**: 639 статических страниц — главная, каталог, /places,

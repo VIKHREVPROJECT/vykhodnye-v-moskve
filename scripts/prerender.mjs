@@ -236,6 +236,13 @@ const simple = [
       'Соберите план дня: формат отдыха, возраст, бюджет и время — сервис расставит места по утру, дню и вечеру.',
   },
   {
+    urlPath: '/game',
+    file: 'game.html',
+    title: 'Игра «Исследователь города» — скоро | Выходные в Москве',
+    description:
+      'Квизы о Москве на 1–3 минуты: «Собери слово», «В какой Москве ты родился», литературный квиз и необычные места. Раздел в разработке.',
+  },
+  {
     urlPath: '/feedback',
     file: 'feedback.html',
     title: 'Оставить отзыв | Выходные в Москве',
@@ -305,6 +312,7 @@ const sitemapUrls = [
   { loc: `${SITE}/catalog`, priority: '0.9', changefreq: 'weekly' },
   { loc: `${SITE}/places`, priority: '0.8', changefreq: 'weekly' },
   { loc: `${SITE}/plan`, priority: '0.8', changefreq: 'weekly' },
+  { loc: `${SITE}/game`, priority: '0.5', changefreq: 'monthly' },
   { loc: `${SITE}/feedback`, priority: '0.3', changefreq: 'monthly' },
   { loc: `${SITE}/privacy`, priority: '0.2', changefreq: 'yearly' },
   ...places.map((place) => ({

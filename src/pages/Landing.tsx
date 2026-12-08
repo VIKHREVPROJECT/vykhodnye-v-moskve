@@ -163,6 +163,18 @@ export default function Landing() {
         </div>
       </section>
 
+      <section className="landing-section game-teaser">
+        <h2>Скоро: игра «Исследователь города»</h2>
+        <p>
+          Короткие квизы о Москве: угадать место по факту, собрать слово, узнать
+          «свою» Москву. 1–3 минуты, с телефона, без регистрации — и карточка
+          результата для друзей.
+        </p>
+        <Link className="cta cta-outline" to="/game">
+          Заглянуть в раздел →
+        </Link>
+      </section>
+
       <section className="landing-section">
         <h2>Кто делает</h2>
         <p>
