@@ -86,7 +86,7 @@ export default function Game() {
         <Link className="cta" to="/plan">
           Пока — собрать план дня →
         </Link>
-        <Link className="cta-secondary" to="/catalog">
+        <Link className="cta cta-secondary" to="/catalog">
           Все места каталогом
         </Link>
       </div>

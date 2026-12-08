@@ -67,11 +67,11 @@ async function buildServerBundle() {
 }
 
 // ---------------------------------------------------------------- <head>
-function headFor({ title, description, url, type = 'website', robots, jsonLd = [] }) {
+function headFor({ title, description, url, type = 'website', robots, canonical = true, jsonLd = [] }) {
   const blocks = jsonLd
     .map((item) => `<script type="application/ld+json">${jsonForScript(item)}</script>`)
     .join('\n    ')
-  return { title, description, url, type, robots, blocks }
+  return { title, description, url, type, robots, canonical, blocks }
 }
 
 function applyHead(html, head) {
@@ -94,10 +94,8 @@ function applyHead(html, head) {
       `$1${head.type}$2`,
     )
 
-  const extras = [
-    `<link rel="canonical" href="${head.url}" />`,
-    `<meta property="og:url" content="${head.url}" />`,
-  ]
+  const extras = [`<meta property="og:url" content="${head.url}" />`]
+  if (head.canonical) extras.unshift(`<link rel="canonical" href="${head.url}" />`)
   if (head.robots) extras.unshift(`<meta name="robots" content="${head.robots}" />`)
   if (head.blocks) extras.push(head.blocks)
 
@@ -179,8 +177,8 @@ function placeDescription(place) {
 
 const pages = []
 
-function addPage({ url, file, title, description, type, jsonLd = [], seed = null, urlPath, robots }) {
-  pages.push({ url, file, title, description, type, jsonLd, seed, urlPath, robots })
+function addPage({ url, file, title, description, type, jsonLd = [], seed = null, urlPath, robots, canonical }) {
+  pages.push({ url, file, title, description, type, jsonLd, seed, urlPath, robots, canonical })
 }
 
 // Главная
@@ -276,6 +274,7 @@ const simple = [
     file: 'report.html',
     title: 'Отчёт по отзывам | Выходные в Москве',
     description: 'Сводный отчёт по отзывам сервиса «Выходные в Москве».',
+    robots: 'noindex, nofollow',
   },
 ]
 
@@ -288,6 +287,7 @@ for (const page of simple) {
     description: page.description,
     type: 'website',
     robots: page.robots,
+    canonical: page.canonical,
     // Формам нужны места сразу: иначе план пишет «Загружаем базу…» —
     // это дёргало бы пользователя и ухудшало первый рендер.
     seed:
@@ -296,6 +296,18 @@ for (const page of simple) {
         : null,
   })
 }
+
+// 404: отдаётся nginx для неизвестных адресов.
+addPage({
+  url: `${SITE}/404`,
+  urlPath: '/404',
+  file: '404.html',
+  title: 'Страница не найдена | Выходные в Москве',
+  description: 'Такой страницы нет — начните с каталога мест Москвы.',
+  type: 'website',
+  robots: 'noindex, nofollow',
+  canonical: false,
+})
 
 // Страницы мест
 for (const place of places) {

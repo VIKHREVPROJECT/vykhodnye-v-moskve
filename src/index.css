@@ -265,8 +265,8 @@ button:disabled {
 
 .cta {
   display: inline-block;
-  background: #fff;
-  color: #d32f2f;
+  background: var(--accent);
+  color: #fff;
   padding: 12px 24px;
   border-radius: 999px;
   font-weight: 700;
@@ -276,6 +276,33 @@ button:disabled {
 
 .cta:hover {
   transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+@media (max-width: 560px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .cta,
+  .hero-actions .cta-secondary {
+    text-align: center;
+  }
+}
+
+/* На тёмном герое главной — белая кнопка */
+.hero-content .cta {
+  background: #fff;
+  color: var(--accent);
 }
 
 .cta-secondary {

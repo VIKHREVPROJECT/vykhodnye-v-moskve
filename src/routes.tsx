@@ -12,6 +12,7 @@ import Catalog from './pages/Catalog'
 import Game from './pages/Game'
 import Suggest from './pages/Suggest'
 import AdminSubmissions from './pages/AdminSubmissions'
+import NotFound from './pages/NotFound'
 import PlaceDetail from './pages/PlaceDetail'
 
 function Layout() {
@@ -41,6 +42,7 @@ export const routes: RouteObject[] = [
       { path: '/admin/submissions', element: <AdminSubmissions /> },
       { path: '/place/:id', element: <PlaceDetail /> },
       { path: '/app', element: <Navigate to="/places" replace /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ]

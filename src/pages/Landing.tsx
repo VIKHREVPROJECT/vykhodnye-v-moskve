@@ -15,12 +15,14 @@ export default function Landing() {
             Сервис, который помогает спланировать выходные: выберите, как хотите
             отдохнуть и в какой части города — а мы подберём места и соберём план дня.
           </p>
-          <Link className="cta" to="/plan">
-            Собрать план дня →
-          </Link>
-          <Link className="cta-secondary" to="/catalog">
-            Все места каталогом
-          </Link>
+          <div className="hero-actions">
+            <Link className="cta" to="/plan">
+              Собрать план дня →
+            </Link>
+            <Link className="cta cta-secondary" to="/catalog">
+              Все места каталогом
+            </Link>
+          </div>
         </div>
       </header>
 
