@@ -4,7 +4,6 @@ import { NavLink, useLocation } from 'react-router-dom'
 const links = [
   { to: '/', label: 'Главная', end: true },
   { to: '/places', label: 'Список мест' },
-  { to: '/catalog', label: 'Каталог' },
   { to: '/game', label: 'Игра' },
   { to: '/plan', label: 'Подбор' },
   { to: '/feedback', label: 'Отзыв' },

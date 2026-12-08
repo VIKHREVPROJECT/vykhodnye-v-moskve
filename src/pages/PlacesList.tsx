@@ -115,7 +115,7 @@ function PlacesList() {
         <>
           <p className="count">
             Найдено: {places.length}
-            {fromCurated ? ' · курируемая база (ЦАО)' : ''}
+            {fromCurated ? ' · курируемая база' : ''}
           </p>
           <ul className="places">
             {places.map((p) => (
@@ -146,6 +146,7 @@ function PlacesList() {
                     </div>
                   )}
                   <div className="place-links">
+                    <Link to={`/place/${p.id}/`}>Подробнее</Link>
                     {p.website && (
                       <a href={p.website} target="_blank" rel="noreferrer">
                         Сайт

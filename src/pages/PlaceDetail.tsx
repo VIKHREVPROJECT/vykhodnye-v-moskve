@@ -77,7 +77,7 @@ export default function PlaceDetail() {
 
         {place.photo && (
           <img
-            className="place-photo"
+            className="place-hero"
             src={place.photo}
             alt={place.name}
             width="960"
