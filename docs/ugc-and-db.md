@@ -77,7 +77,7 @@ CREATE TABLE scores (
 
 ## Порядок внедрения
 
-1. **Схема + миграция** JSON → SQLite (данные 319 мест).
+1. **Схема + миграция** JSON → SQLite (данные 632 места).
 2. **API submissions** (POST + admin approve/reject).
 3. **Форма `/suggest`**.
 4. **Модерация** (страница под паролем).

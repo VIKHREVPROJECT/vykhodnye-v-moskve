@@ -1,7 +1,7 @@
 {
   "name": "vykhodnye-v-moskve",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.11.0",
   "type": "module",
   "packageManager": "pnpm@11.28.5",
   "scripts": {
@@ -13,7 +13,8 @@
     "parse:museum": "node scripts/parse.mjs --category museum --limit 10",
     "parse:all": "node scripts/parse.mjs --all --limit 10",
     "validate:data": "node scripts/validate-data.mjs",
-    "prerender": "node scripts/prerender.mjs"
+    "prerender": "node scripts/prerender.mjs",
+    "check:docs": "node scripts/check-docs.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

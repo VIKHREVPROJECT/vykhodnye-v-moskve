@@ -18,5 +18,10 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check docs
+        run: pnpm run check:docs
+
       - run: pnpm run build

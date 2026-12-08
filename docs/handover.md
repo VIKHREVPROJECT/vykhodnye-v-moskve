@@ -51,9 +51,11 @@ pnpm run validate:data                  # проверка
 
 ## Деплой
 
-1. Подключить репозиторий к Vercel / Netlify / GitHub Pages.
-2. Build command: `pnpm run build`, output: `dist`.
-3. После деплоя добавить `sitemap.xml` и прописать домен в Яндекс.Вебмастере.
+1. Сервер: `194.226.124.172`, проект `/opt/vykhodnye-v-moskve`.
+2. На сервере: `cd /opt/vykhodnye-v-moskve && git pull --ff-only && docker compose up -d --build`.
+3. Секреты — в `.env` на сервере (`DOMAIN`, ключ Яндекс.Карт, Метрика, `ADMIN_TOKEN`).
+4. Проверка: https://weekendmos.ru (200), `/sitemap.xml` (639 URL), `/api/feedback/stats` (401).
+5. Вебмастер: sitemap и переобход — когда сервис Яндекса оживёт (R-01).
 
 ## Доступы
 

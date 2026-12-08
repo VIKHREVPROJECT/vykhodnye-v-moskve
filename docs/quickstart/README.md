@@ -24,7 +24,8 @@ git status
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" https://weekendmos.ru/          # 200
-curl -s -o /dev/null -w "%{http_code}\n" https://weekendmos.ru/report     # 401 без пароля
+curl -s -o /dev/null -w "%{http_code}\n" https://weekendmos.ru/report     # 200 (форма)
+curl -s -o /dev/null -w "%{http_code}\n" https://weekendmos.ru/api/feedback/stats  # 401
 ```
 
 ## 4. Kaiten — актуальные задачи
