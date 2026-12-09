@@ -10,6 +10,7 @@ const MAX_SCORE = 3200
 const ROUND_TTL_MS = 30 * 60 * 1000
 const MIN_ROUND_MS = 5 * 1000
 const isRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 5 })
+const isRoundRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 30 })
 
 // Раунды в памяти: одноразовый токен на игру, чтобы нельзя было прислать
 // произвольный результат без игры.
@@ -42,6 +43,10 @@ function startOfWeekUtc(now) {
 }
 
 export function handleRoundStart(req, res) {
+  if (isRoundRateLimited(req)) {
+    json(res, 429, { error: 'Слишком много раундов, попробуйте позже' })
+    return
+  }
   const id = randomUUID()
   rounds.set(id, { createdAt: Date.now() })
   // Чистим старые раунды, чтобы карта не росла.
@@ -101,6 +106,12 @@ export async function handleScoreSubmit(req, res) {
     correct > total
   ) {
     json(res, 400, { error: 'Некорректный результат' })
+    return
+  }
+
+  // Потолок очков за один верный ответ: 100 + скорость 60 + серия 50.
+  if (score > correct * 210) {
+    json(res, 400, { error: 'Некорректный результат: очки не сходятся с ответами' })
     return
   }
 
