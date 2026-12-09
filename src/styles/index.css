@@ -2519,3 +2519,119 @@ body {
   opacity: 0.4;
   cursor: default;
 }
+
+/* ===== Эпохи Москвы ===== */
+.epoch-timeline {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.epoch-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.epoch-years {
+  display: inline-block;
+  background: #eef2f7;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.epoch-card h2 {
+  margin: 8px 0 6px;
+  font-size: 20px;
+}
+
+.epoch-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.epoch-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.epoch-facts li {
+  background: #eef4fb;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+
+.epoch-source {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.epochs-page .game-start-panel {
+  margin: 12px 0;
+}
+
+.epoch-board {
+  margin-top: 12px;
+}
+
+.epoch-question {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.epoch-options {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.epoch-option {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.epoch-option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.epoch-option:disabled {
+  cursor: default;
+}
+
+.epoch-option-years {
+  min-width: 58px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.epoch-option.is-correct {
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+}
+
+.epoch-option.is-wrong {
+  background: #fdecea;
+  border-color: #f5b5ae;
+}

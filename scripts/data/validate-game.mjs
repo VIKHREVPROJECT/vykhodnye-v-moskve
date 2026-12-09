@@ -38,5 +38,39 @@ for (const question of questions) {
   }
 }
 
-console.log(`Вопросов: ${questions.length}, ошибок: ${failed}`)
-if (failed > 0) process.exit(1)
+console.log(`Вопросов «Собери слово»: ${questions.length}, ошибок: ${failed}`)
+
+// Эпохи: периоды и вопросы квиза.
+const epochsData = JSON.parse(await readFile('src/features/epochs/epochs.json', 'utf8'))
+const epochIds = new Set(epochsData.epochs.map((epoch) => epoch.id))
+let epochsFailed = 0
+for (const epoch of epochsData.epochs) {
+  for (const field of ['id', 'years', 'title', 'summary']) {
+    if (!epoch[field]) {
+      epochsFailed += 1
+      console.error(`✗ epoch ${epoch.id ?? '?'}: нет «${field}»`)
+    }
+  }
+  if (!Array.isArray(epoch.facts) || epoch.facts.length === 0) {
+    epochsFailed += 1
+    console.error(`✗ epoch ${epoch.id}: нет facts`)
+  }
+}
+for (const question of epochsData.questions) {
+  if (!epochIds.has(question.epochId)) {
+    epochsFailed += 1
+    console.error(`✗ ${question.id}: неизвестная эпоха ${question.epochId}`)
+  }
+  if (question.placeId && !placeIds.has(question.placeId)) {
+    epochsFailed += 1
+    console.error(`✗ ${question.id}: placeId не найден: ${question.placeId}`)
+  }
+  if (!question.text || !question.fact) {
+    epochsFailed += 1
+    console.error(`✗ ${question.id}: нет text/fact`)
+  }
+}
+console.log(
+  `Эпох: ${epochsData.epochs.length}, вопросов: ${epochsData.questions.length}, ошибок: ${epochsFailed}`,
+)
+if (failed + epochsFailed > 0) process.exit(1)

@@ -7,9 +7,9 @@
 - Сайт: **https://weekendmos.ru** (HTTPS, домен до 07.12.2027)
 - VPS: `194.226.124.172`, Ubuntu 26.04, Docker (web / api / caddy)
 - Проект на сервере: `/opt/vykhodnye-v-moskve`
-- **Прод обновлён 09.12.2026** (`665cd83` + рейтинг): 645 страниц с prerender,
-  sitemap 642 URL, часы 384/632, работают `/catalog`, `/game`, `/game/word`, `/game/rating`
-  и `/place/*`.
+- **Прод обновлён 09.12.2026** (`cf2dfd9` + эпохи): 647 страниц с prerender,
+  sitemap 644 URL, часы 384/632, работают `/catalog`, `/game`, `/game/word`, `/game/epochs`,
+  `/epochs`, `/game/rating` и `/place/*`.
 
 ## Данные
 
@@ -27,15 +27,17 @@
 - Фото: исправлены чужие заглушки, дозаполнено 7 реальных.
 - Описания: убраны 163 «пустышки».
 - **Prerender (SSR)**: 644 статических страницы — `/`, `/catalog`, `/places`,
-  `/plan`, `/game`, `/game/word`, `/game/rating`, `/suggest`, `/feedback`, `/privacy` и
+  `/plan`, `/game`, `/game/word`, `/game/epochs`, `/epochs`, `/game/rating`, `/suggest`, `/feedback`, `/privacy` и
   **632 карточки `/place/<id>/`**; у каждой свой title/description/canonical/
-  JSON-LD; sitemap — 642 URL.
+  JSON-LD; sitemap — 644 URL.
 - Каталог `/catalog` со всеми местами и перелинковкой на карточки.
 - Игра «Исследователь города»: **режим «Собери слово» (`/game/word`)** —
   12 вопросов, очки/серии/уровни, результат и карточка-шеринг; остальные
   режимы — по плану [game-plan.md](game-plan.md).
 - Рейтинг игры: `GET /api/game/leaderboard`, отправка результата с одноразовым
   токеном раунда; `/game/rating` (неделя / всё время).
+- **Эпохи Москвы**: раздел `/epochs` (7 периодов) и квиз `/game/epochs`
+  (8 вопросов, 4 варианта, объяснение после ответа).
 - UGC: форма `/suggest`, API заявок и модерация `/admin/submissions` под
   `ADMIN_TOKEN` (хранение — volume `feedback_data`).
 - **Архитектура**: `src/{app,pages,features,shared,styles}`, сервер разбит на

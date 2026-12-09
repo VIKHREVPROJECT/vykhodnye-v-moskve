@@ -249,6 +249,20 @@ const simple = [
       'Проведите пальцем по буквам и соберите название московского места: 12 слов от коротких к длинным, 2–3 минуты, очки и уровни. Игра «Исследователь города».',
   },
   {
+    urlPath: '/epochs',
+    file: 'epochs.html',
+    title: 'Эпохи Москвы — история города по периодам | Выходные в Москве',
+    description:
+      'Семь эпох Москвы: от первого упоминания в 1147 году до современного мегаполиса. Кратко о событиях, зданиях и людях каждого периода.',
+  },
+  {
+    urlPath: '/game/epochs',
+    file: 'game/epochs.html',
+    title: 'Квиз «Эпохи Москвы» — угадайте период | Выходные в Москве',
+    description:
+      'Восемь событий из истории Москвы — определите, к какой эпохе они относятся. Квиз с фактами и объяснениями.',
+  },
+  {
     urlPath: '/game/rating',
     file: 'game/rating.html',
     title: 'Рейтинг игры «Исследователь города» | Выходные в Москве',
@@ -360,6 +374,8 @@ const sitemapUrls = [
   { loc: `${SITE}/game`, priority: '0.5', changefreq: 'monthly' },
   { loc: `${SITE}/game/word`, priority: '0.7', changefreq: 'weekly' },
   { loc: `${SITE}/game/rating`, priority: '0.5', changefreq: 'weekly' },
+  { loc: `${SITE}/epochs`, priority: '0.6', changefreq: 'monthly' },
+  { loc: `${SITE}/game/epochs`, priority: '0.6', changefreq: 'monthly' },
   { loc: `${SITE}/suggest`, priority: '0.4', changefreq: 'monthly' },
   { loc: `${SITE}/feedback`, priority: '0.3', changefreq: 'monthly' },
   { loc: `${SITE}/privacy`, priority: '0.2', changefreq: 'yearly' },

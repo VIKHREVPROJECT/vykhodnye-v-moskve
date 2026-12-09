@@ -7,6 +7,10 @@ const MODES = [
     text: 'Из перемешанных букв — имя улицы или места: Тверская, Арбат, Зарядье. Подсказка — факт из базы.',
   },
   {
+    title: '«Эпохи Москвы»',
+    text: 'Событие или здание — определите, к какой эпохе оно относится: от XII века до наших дней.',
+  },
+  {
     title: '«В какой Москве ты родился»',
     text: '5–7 вопросов о районе, доме и дворе — результат «моя Москва» и карточка для шеринга.',
   },
@@ -47,6 +51,9 @@ export default function Game() {
       <div className="game-actions game-actions--hero">
         <Link className="cta" to="/game/word">
           Играть в «Собери слово» →
+        </Link>
+        <Link className="cta cta-secondary" to="/game/epochs">
+          Эпохи Москвы
         </Link>
         <Link className="cta cta-secondary" to="/game/rating">
           Рейтинг
