@@ -102,6 +102,10 @@ export default function WordGame() {
   }, [status, question])
 
   function start() {
+    const name = nickname.trim()
+    if (!name) return
+    localStorage.setItem('game:nickname', name)
+    setNickname(name)
     setRound(ORDERED)
     setIndex(0)
     setScore(0)
@@ -251,7 +255,7 @@ export default function WordGame() {
         body: JSON.stringify({
           roundId,
           playerId: localStorage.getItem('game:player') ?? '',
-          nickname,
+          nickname: nickname.trim() || 'Исследователь',
           score,
           correct: correctCount,
           total: round.length,
@@ -259,7 +263,7 @@ export default function WordGame() {
       })
       const data = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(data.error ?? `HTTP ${response.status}`)
-      localStorage.setItem('game:nickname', nickname)
+      localStorage.setItem('game:nickname', nickname.trim() || 'Исследователь')
       setSubmitState('ok')
       reachGoal('game_score_submit')
     } catch (error) {
@@ -333,8 +337,25 @@ export default function WordGame() {
               <li>Подсказка стоит 30 очков.</li>
               <li>Уровни: Новичок → Горожанин → Краевед → Знаток → Исследователь.</li>
             </ul>
+            <label className="game-nickname game-start-name">
+              <span>Имя для рейтинга *</span>
+              <input
+                value={nickname}
+                maxLength={20}
+                placeholder="Например, Фёдор"
+                onChange={(event) => setNickname(event.target.value)}
+              />
+            </label>
+            <p className="game-muted">
+              Имя увидят в рейтинге после игры. Можно изменить перед стартом.
+            </p>
             {best > 0 && <p className="game-muted">Ваш лучший результат: {best} очков.</p>}
-            <button type="button" className="game-check" onClick={start}>
+            <button
+              type="button"
+              className="game-check"
+              onClick={start}
+              disabled={!nickname.trim()}
+            >
               Начать раунд →
             </button>
           </section>
@@ -363,16 +384,9 @@ export default function WordGame() {
             </p>
 
             <div className="game-rating-submit">
-              <label className="game-nickname">
-                <span>Имя для рейтинга</span>
-                <input
-                  value={nickname}
-                  maxLength={20}
-                  placeholder="Исследователь"
-                  disabled={submitState === 'sending' || submitState === 'ok'}
-                  onChange={(event) => setNickname(event.target.value)}
-                />
-              </label>
+              <p className="game-muted">
+                Имя в рейтинге: <strong>{nickname.trim() || 'Исследователь'}</strong>
+              </p>
               <button
                 type="button"
                 className="game-check"

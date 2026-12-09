@@ -2742,3 +2742,7 @@ body {
   border-color: #a5d6a7;
   color: #2e7d32;
 }
+
+.game-start-name {
+  margin: 14px 0 6px;
+}
