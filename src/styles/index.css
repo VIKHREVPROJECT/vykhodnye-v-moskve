@@ -2224,6 +2224,9 @@ body {
 }
 
 .game-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 34px;
   height: 40px;
   border-radius: 8px;
