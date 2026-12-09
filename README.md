@@ -6,7 +6,7 @@
 ## Статус
 
 🟢 **Работает на проде.** 632 места, 640 статических страниц (prerender),
-sitemap — 639 URL. Учебный проект VIKHREVPROJECT.
+sitemap — 640 URL. Учебный проект VIKHREVPROJECT.
 
 ## Что внутри
 
