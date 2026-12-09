@@ -18,7 +18,8 @@
     "test:plan": "node scripts/dev/test-plan.mjs",
     "validate:game": "node scripts/data/validate-game.mjs",
     "db:migrate": "node scripts/db/migrate.mjs",
-    "test:db": "node scripts/dev/test-db.mjs"
+    "test:db": "node scripts/dev/test-db.mjs",
+    "test:storage": "node scripts/dev/test-storage.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

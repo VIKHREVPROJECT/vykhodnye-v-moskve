@@ -1,33 +1,21 @@
 // Игра: раунды (анти-чит) и рейтинг.
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
-import { join } from 'node:path'
 import { createRateLimiter, json, readBody, text } from './http.mjs'
+import {
+  addScore,
+  createRound,
+  getRound,
+  listScores,
+  markRoundUsed,
+} from './storage.mjs'
 
-const DATA_DIR = process.env.DATA_DIR ?? 'data'
-const SCORES_PATH = join(DATA_DIR, 'scores.json')
 const MAX_SCORE = 3200
 const ROUND_TTL_MS = 30 * 60 * 1000
 const MIN_ROUND_MS = 5 * 1000
 const isRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 5 })
 const isRoundRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 30 })
 
-// Раунды в памяти: одноразовый токен на игру, чтобы нельзя было прислать
-// произвольный результат без игры.
-const rounds = new Map()
-
-async function readScores() {
-  try {
-    return JSON.parse(await readFile(SCORES_PATH, 'utf8'))
-  } catch {
-    return []
-  }
-}
-
-async function saveScores(list) {
-  await mkdir(DATA_DIR, { recursive: true })
-  await writeFile(SCORES_PATH, `${JSON.stringify(list, null, 2)}\n`, 'utf8')
-}
+// Раунды — в SQLite: одноразовый токен на игру, переживает рестарт API.
 
 function cleanNickname(value) {
   const name = text(value, 20).replace(/[<>]/g, '').trim()
@@ -48,11 +36,7 @@ export function handleRoundStart(req, res) {
     return
   }
   const id = randomUUID()
-  rounds.set(id, { createdAt: Date.now() })
-  // Чистим старые раунды, чтобы карта не росла.
-  for (const [key, value] of rounds) {
-    if (Date.now() - value.createdAt > ROUND_TTL_MS) rounds.delete(key)
-  }
+  createRound(id)
   json(res, 201, { roundId: id })
 }
 
@@ -75,18 +59,18 @@ export async function handleScoreSubmit(req, res) {
   }
 
   const roundId = String(parsed.roundId ?? '')
-  const round = rounds.get(roundId)
-  if (!round) {
+  const round = getRound(roundId)
+  if (!round || round.used) {
     json(res, 409, { error: 'Раунд не найден или уже завершён — начните игру заново' })
     return
   }
-  const elapsed = Date.now() - round.createdAt
+  const elapsed = Date.now() - new Date(round.created_at).getTime()
   if (elapsed < MIN_ROUND_MS) {
     json(res, 400, { error: 'Слишком быстро — так не бывает' })
     return
   }
   if (elapsed > ROUND_TTL_MS) {
-    rounds.delete(roundId)
+    markRoundUsed(roundId)
     json(res, 409, { error: 'Раунд истёк — начните игру заново' })
     return
   }
@@ -115,10 +99,8 @@ export async function handleScoreSubmit(req, res) {
     return
   }
 
-  rounds.delete(roundId) // одноразовый токен
-  const list = await readScores()
-  list.push({
-    id: `score-${Date.now().toString(36)}`,
+  markRoundUsed(roundId) // одноразовый токен
+  addScore({
     playerId: text(parsed.playerId, 40) || 'anonymous',
     nickname: cleanNickname(parsed.nickname),
     mode: 'word',
@@ -127,7 +109,6 @@ export async function handleScoreSubmit(req, res) {
     total,
     createdAt: new Date().toISOString(),
   })
-  await saveScores(list)
   json(res, 201, { ok: true })
 }
 
@@ -136,9 +117,7 @@ export async function handleLeaderboard(req, res, url) {
   const limit = Math.min(Number(url.searchParams.get('limit') ?? 50) || 50, 100)
   const since = period === 'week' ? startOfWeekUtc(Date.now()) : 0
 
-  const list = (await readScores()).filter(
-    (item) => item.mode === 'word' && new Date(item.createdAt).getTime() >= since,
-  )
+  const list = listScores({ mode: 'word', since })
 
   // Лучший результат каждого игрока.
   const best = new Map()

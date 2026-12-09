@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS suggestions (
   name TEXT NOT NULL,
   category TEXT NOT NULL,
   address TEXT NOT NULL,
+  lat REAL,
+  lon REAL,
   website TEXT,
   description TEXT,
   opening_hours TEXT,

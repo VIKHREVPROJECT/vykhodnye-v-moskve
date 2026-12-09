@@ -16,15 +16,15 @@
 
 ### Слияние одобренных заявок
 
-1. Выгрузить заявки из volume API:
+Заявки уже в SQLite (`data/app.db`); старый JSON-экспорт поддерживается как fallback.
+
+1. Проверить и слить (dry-run → apply):
    ```bash
-   docker compose exec -T api cat /app/data/suggestions.json > data/suggestions-export.json
+   node scripts/data/merge-suggestions.mjs --db=data/app.db
+   node scripts/data/merge-suggestions.mjs --db=data/app.db --apply
    ```
-2. Проверить и слить:
-   ```bash
-   node scripts/data/merge-suggestions.mjs          # dry-run: что добавится/почему пропуск
-   node scripts/data/merge-suggestions.mjs --apply  # записать data/places.json
-   ```
+2. Скрипт добавляет места в `data/places.json` и синхронизирует `places` в SQLite,
+   проставляет `merged_place_id` у заявки.
 3. `node scripts/data/validate-data.mjs && pnpm run build` и деплой.
 
 Скрипт берёт координаты из заявки, если они есть (иначе геокодирует адрес через

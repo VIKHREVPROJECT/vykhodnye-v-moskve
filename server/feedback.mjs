@@ -1,24 +1,8 @@
 // Отзывы: приём и сводный отчёт для администратора.
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
 import { createRateLimiter, json, readBody, requireAdmin, text } from './http.mjs'
+import { addFeedback, listFeedback } from './storage.mjs'
 
-const DATA_DIR = process.env.DATA_DIR ?? 'data'
-const FEEDBACK_PATH = join(DATA_DIR, 'feedback.json')
 const isRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 20 })
-
-async function readFeedback() {
-  try {
-    return JSON.parse(await readFile(FEEDBACK_PATH, 'utf8'))
-  } catch {
-    return []
-  }
-}
-
-async function saveFeedback(list) {
-  await mkdir(DATA_DIR, { recursive: true })
-  await writeFile(FEEDBACK_PATH, `${JSON.stringify(list, null, 2)}\n`, 'utf8')
-}
 
 // Оставляем только известные поля и приводим их к ожидаемым типам —
 // в хранилище не попадает произвольный JSON с контактами.
@@ -110,14 +94,12 @@ export async function handleFeedbackPost(req, res) {
     return
   }
 
-  const list = await readFeedback()
-  list.push({ ...data, createdAt: new Date().toISOString() })
-  await saveFeedback(list)
+  addFeedback(data)
   json(res, 201, { ok: true })
 }
 
 export async function handleFeedbackStats(req, res) {
   if (!requireAdmin(req, res)) return
-  const list = await readFeedback()
+  const list = listFeedback()
   json(res, 200, buildStats(list))
 }

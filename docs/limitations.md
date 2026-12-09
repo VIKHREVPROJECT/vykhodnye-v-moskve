@@ -65,9 +65,9 @@
 
 ## 6. Хранилище и допущения
 
-- **Сейчас** источники — JSON: `data/places.json`, `data/feedback.json`,
-  `data/suggestions.json`, `data/scores.json` (на VPS). SQLite — следующий шаг
-  (ветка `feature/db`).
+- **В ветке `feature/db`** API уже работает на SQLite (`data/app.db`):
+  рейтинг, раунды, UGC и отзывы. JSON остаётся импортом/выгрузкой; на `main`
+  пока JSON-версия API.
 - **Допущение:** один инстанс API, один VPS (2 ГБ RAM); SQLite с WAL.
   Конкурентная запись сериализуется — для текущего объёма достаточно.
 - **Postgres не берём сейчас:** порог из ADR-9 (10 000+ мест, несколько

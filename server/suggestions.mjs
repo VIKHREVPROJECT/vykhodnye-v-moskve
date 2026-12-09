@@ -1,25 +1,9 @@
 // UGC: заявки «предложить место» и их модерация.
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
 import { createRateLimiter, json, readBody, requireAdmin, text } from './http.mjs'
+import { addSuggestion, listSuggestions, getSuggestion, moderateSuggestion } from './storage.mjs'
 
-const DATA_DIR = process.env.DATA_DIR ?? 'data'
-const SUGGESTIONS_PATH = join(DATA_DIR, 'suggestions.json')
 const isRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 5 })
 const CATEGORIES = ['museum', 'gallery', 'theatre', 'cinema', 'park', 'active']
-
-async function readSuggestions() {
-  try {
-    return JSON.parse(await readFile(SUGGESTIONS_PATH, 'utf8'))
-  } catch {
-    return []
-  }
-}
-
-async function saveSuggestions(list) {
-  await mkdir(DATA_DIR, { recursive: true })
-  await writeFile(SUGGESTIONS_PATH, `${JSON.stringify(list, null, 2)}\n`, 'utf8')
-}
 
 function sanitizeSuggestion(input) {
   if (!input || typeof input !== 'object') return null
@@ -65,35 +49,29 @@ export async function handleSuggestionCreate(req, res) {
     json(res, 400, { error: 'Проверьте название, категорию, адрес и ссылки' })
     return
   }
-  const list = await readSuggestions()
   const item = {
     id: `sug-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     ...data,
     status: 'pending',
     createdAt: new Date().toISOString(),
   }
-  list.push(item)
-  await saveSuggestions(list)
+  addSuggestion(item)
   json(res, 201, { ok: true, id: item.id })
 }
 
 export async function handleSuggestionList(req, res, url) {
   if (!requireAdmin(req, res)) return
   const status = url.searchParams.get('status') ?? 'pending'
-  const list = (await readSuggestions()).filter((item) => item.status === status)
-  json(res, 200, list.reverse())
+  json(res, 200, listSuggestions(status))
 }
 
 export async function handleSuggestionModerate(req, res, id, action) {
   if (!requireAdmin(req, res)) return
-  const list = await readSuggestions()
-  const item = list.find((entry) => entry.id === id)
+  const item = getSuggestion(id)
   if (!item) {
     json(res, 404, { error: 'Заявка не найдена' })
     return
   }
-  item.status = action === 'approve' ? 'approved' : 'rejected'
-  item.moderatedAt = new Date().toISOString()
-  await saveSuggestions(list)
-  json(res, 200, { ok: true, status: item.status })
+  const updated = moderateSuggestion(id, action)
+  json(res, 200, { ok: true, status: updated.status })
 }

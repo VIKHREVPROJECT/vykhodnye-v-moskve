@@ -1,7 +1,7 @@
 # SQLite: схема, миграция и границы
 
-Статус: **фундамент в ветке `feature/db`** (09.12). API пока читает/пишет JSON;
-SQLite готов к следующему шагу — репозиториям и переключению API.
+Статус: **API переведён на SQLite в ветке `feature/db`** (09.12): рейтинг,
+раунды, UGC и отзывы пишутся в БД. JSON остаётся для импорта и выгрузок.
 
 ## Решение
 
@@ -24,7 +24,7 @@ SQLite готов к следующему шагу — репозиториям 
 Индексы: `places(category)`, `game_scores(mode, created_at)`,
 `suggestions(status, created_at)`, `feedback(created_at)`.
 
-## Миграция
+## Миграция и деплой
 
 ```bash
 pnpm run db:migrate --dry-run   # во временной БД, ничего не пишет
@@ -32,24 +32,27 @@ pnpm run db:migrate             # data/app.db
 pnpm run db:migrate --db=/tmp/app.db --data-dir=data
 ```
 
-- Скрипт `scripts/db/migrate.mjs` идемпотентен: места/заявки — upsert, отзывы и
-  результаты — проверка по натуральному ключу.
-- Перед миграцией на VPS сделать бэкап JSON:
+- При старте API (`initStorage`) пустая БД автоматически импортирует
+  `places.json`, `suggestions.json`, `scores.json`, `feedback.json`.
+- Скрипт идемпотентен: места/заявки — upsert, отзывы и результаты — проверка
+  по натуральному ключу.
+- **Перед деплоем** сделать бэкап volume и JSON:
 
 ```bash
 docker compose exec -T api cat /app/data/feedback.json > backup-feedback.json
-# далее — data/app.db + sqlite3 .backup / VACUUM INTO
+docker run --rm -v feedback_data:/data -v "$PWD:/backup" alpine   tar czf /backup/feedback-volume.tgz -C /data .
 ```
 
-- Тест: `pnpm run test:db` (схема, импорт, повторный запуск, бэкап).
+- Тесты: `pnpm run test:db` (схема/миграция/бэкап) и
+  `pnpm run test:storage` (репозитории).
 
 ## Этапы
 
 1. ✅ Схема + миграция + тесты (эта ветка).
-2. ⏳ Репозитории (`server/db.mjs` → `getScores/addScore/...`), API на SQLite,
-   JSON остаётся fallback на 2 недели.
-3. ⏳ Рейтинг/UGC/отзывы на SQLite; раунды игры в `game_rounds`.
-4. ⏳ JSON — только выгрузка/бэкап.
+2. ✅ Репозитории (`server/storage.mjs`), API читает/пишет SQLite; при первом
+   старте пустая БД импортируется из JSON (`server/migrate.mjs`).
+3. ✅ Рейтинг, UGC, отзывы и раунды игры — в БД; раунды переживают рестарт API.
+4. ⏳ JSON — только импорт/выгрузка; после деплоя — бэкап и проверка восстановления.
 
 ## Ограничения SQLite
 

@@ -1,18 +1,25 @@
 #!/usr/bin/env node
 // Слияние одобренных UGC-заявок в базу мест.
 //
-// Заявки лежат в volume API (data/suggestions.json). Выгрузите их:
-//   docker compose exec -T api cat /app/data/suggestions.json > data/suggestions-export.json
-// затем:
+// Заявки берутся из SQLite (data/app.db), при отсутствии — из
+// data/suggestions-export.json (старый формат).
 //   node scripts/data/merge-suggestions.mjs            # dry-run
 //   node scripts/data/merge-suggestions.mjs --apply    # записать
+//   node scripts/data/merge-suggestions.mjs --db=/path/app.db
 //
 // Адрес геокодируется через Nominatim (OpenStreetMap), 1 запрос/сек.
 // Дубли отсекаются по названию и координатам; уже добавленные — по suggestionId.
 import { readFile, writeFile, rename } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { openDatabase } from '../../server/db.mjs'
 
 const APPLY = process.argv.includes('--apply')
 const PLACES_FILE = process.env.PLACES_FILE || 'data/places.json'
+const DB_PATH =
+  (process.argv.find((arg) => arg.startsWith('--db='))?.slice('--db='.length) ??
+    process.env.DB_PATH) ||
+  join(process.env.DATA_DIR || 'data', 'app.db')
 const SUGGESTIONS_FILE = process.env.SUGGESTIONS_FILE || 'data/suggestions-export.json'
 const BBOX = { latMin: 55.1, latMax: 56.1, lonMin: 36.8, lonMax: 38.0 }
 const UA = 'vykhodnye-v-moskve/1.0 (data merge; github.com/VIKHREVPROJECT)'
@@ -84,14 +91,41 @@ async function geocode(address) {
 
 const places = JSON.parse(await readFile(PLACES_FILE, 'utf8'))
 let suggestions
-try {
-  suggestions = JSON.parse(await readFile(SUGGESTIONS_FILE, 'utf8'))
-} catch {
-  console.error(`Не найден файл заявок: ${SUGGESTIONS_FILE}`)
-  process.exit(1)
+let db = null
+if (existsSync(DB_PATH)) {
+  db = openDatabase(DB_PATH)
+  suggestions = db
+    .prepare("SELECT * FROM suggestions WHERE status = 'approved'")
+    .all()
+    .map((row) => ({
+      id: row.id,
+      name: row.name,
+      category: row.category,
+      address: row.address,
+      lat: row.lat,
+      lon: row.lon,
+      website: row.website,
+      description: row.description,
+      openingHours: row.opening_hours,
+      photo: row.photo,
+      consent: Boolean(row.consent),
+      contact: row.contact,
+      createdAt: row.created_at,
+    }))
+  console.log(`Заявки: SQLite ${DB_PATH} (${suggestions.length} approved)`)
+} else {
+  try {
+    suggestions = JSON.parse(await readFile(SUGGESTIONS_FILE, 'utf8')).filter(
+      (item) => item.status === 'approved',
+    )
+    console.log(`Заявки: JSON ${SUGGESTIONS_FILE} (${suggestions.length} approved)`)
+  } catch {
+    console.error(`Не найден ни ${DB_PATH}, ни ${SUGGESTIONS_FILE}`)
+    process.exit(1)
+  }
 }
 
-const approved = suggestions.filter((item) => item.status === 'approved')
+const approved = suggestions
 const created = []
 const skipped = []
 
@@ -199,6 +233,45 @@ if (!APPLY) {
   const tmp = `${PLACES_FILE}.tmp`
   await writeFile(tmp, `${JSON.stringify(places, null, 2)}\n`)
   await rename(tmp, PLACES_FILE)
+  if (db) {
+    const upsert = db.prepare(`
+      INSERT INTO places (id, name, category, address, lat, lon, description, price,
+        duration_min, min_age, kids_friendly, indoor, opening_hours, website, photo,
+        photos, source, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+      ON CONFLICT(id) DO UPDATE SET
+        name = excluded.name, category = excluded.category, address = excluded.address,
+        lat = excluded.lat, lon = excluded.lon, description = excluded.description,
+        price = excluded.price, duration_min = excluded.duration_min,
+        min_age = excluded.min_age, kids_friendly = excluded.kids_friendly,
+        indoor = excluded.indoor, opening_hours = excluded.opening_hours,
+        website = excluded.website, photo = excluded.photo, photos = excluded.photos,
+        source = excluded.source, updated_at = datetime('now')
+    `)
+    const mark = db.prepare('UPDATE suggestions SET merged_place_id = ? WHERE id = ?')
+    for (const item of created) {
+      upsert.run(
+        item.id,
+        item.name,
+        item.category,
+        item.address,
+        item.lat,
+        item.lon,
+        item.description,
+        item.price,
+        item.durationMin,
+        item.minAge,
+        item.kidsFriendly ? 1 : 0,
+        item.indoor ? 1 : 0,
+        item.openingHours ?? null,
+        item.website ?? null,
+        item.photo ?? null,
+        item.photos ? JSON.stringify(item.photos) : null,
+        item.source ?? null,
+      )
+      mark.run(item.id, item.suggestionId)
+    }
+  }
   console.log(`✅ ${PLACES_FILE}: ${places.length} мест`)
 } else {
   console.log('Нечего записывать')

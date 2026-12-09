@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { existsSync } from 'node:fs'
-import { migrateData } from '../db/migrate.mjs'
+import { migrateData } from '../../server/migrate.mjs'
 import { backupDatabase, openDatabase, tableCount } from '../../server/db.mjs'
 
 const dir = await mkdtemp(join(tmpdir(), 'vykhodnye-db-'))

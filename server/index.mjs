@@ -3,8 +3,17 @@ import { json } from './http.mjs'
 import { handleFeedbackPost, handleFeedbackStats } from './feedback.mjs'
 import { handleSuggestionCreate, handleSuggestionList, handleSuggestionModerate } from './suggestions.mjs'
 import { handleLeaderboard, handleRoundStart, handleScoreSubmit } from './game.mjs'
+import { initStorage } from './storage.mjs'
 
 const PORT = Number(process.env.PORT ?? 3001)
+
+try {
+  await initStorage()
+  console.log(`Хранилище: SQLite (${process.env.DB_PATH ?? `${process.env.DATA_DIR ?? 'data'}/app.db`})`)
+} catch (error) {
+  console.error('Не удалось инициализировать SQLite:', error)
+  process.exit(1)
+}
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost')
