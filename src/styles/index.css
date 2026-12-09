@@ -2678,3 +2678,11 @@ body {
     text-align: center;
   }
 }
+
+/* Плашка «сколько займёт посещение» */
+.plan-duration {
+  background: #eef2f7;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}

@@ -41,6 +41,14 @@ function districtCenter(slug: string): StartPoint {
   return { lat: (south + north) / 2, lon: (west + east) / 2 }
 }
 
+function formatDuration(min?: number): string {
+  if (min === undefined) return ''
+  if (min < 60) return `${min} мин`
+  const hours = Math.floor(min / 60)
+  const minutes = min % 60
+  return minutes ? `${hours} ч ${minutes} мин` : `${hours} ч`
+}
+
 export default function Plan() {
   const [open, setOpen] = useState(false)
   const [plan, setPlan] = useState<PlanResult | null>(null)
@@ -51,11 +59,11 @@ export default function Plan() {
   const { places: dataPlaces } = usePlaces()
 
   const [company, setCompany] = useState<'solo' | 'couple' | 'family' | 'friends'>('family')
-  const [age, setAge] = useState(35)
+  const [age, setAge] = useState<number | ''>(35)
   const [kids, setKids] = useState('5, 9')
   const [startDistrict, setStartDistrict] = useState('cao')
-  const [maxTravelMin, setMaxTravelMin] = useState(40)
-  const [budget, setBudget] = useState(5000)
+  const [maxTravelMin, setMaxTravelMin] = useState<number | ''>(40)
+  const [budget, setBudget] = useState<number | ''>(5000)
   const [startTime, setStartTime] = useState('13:00')
   const [endTime, setEndTime] = useState('21:00')
   const [interests, setInterests] = useState<string[]>(['museum', 'park', 'active'])
@@ -75,14 +83,18 @@ export default function Plan() {
       .filter((n) => Number.isFinite(n) && n > 0)
 
     const start = districtCenter(startDistrict)
+    const ageValue = age === '' ? 35 : Math.min(99, Math.max(1, Math.round(age)))
+    const travelValue =
+      maxTravelMin === '' ? 40 : Math.min(120, Math.max(5, Math.round(maxTravelMin)))
+    const budgetValue = budget === '' ? 5000 : Math.max(0, Math.round(budget))
     const result = buildPlan(
       {
         company,
-        age,
+        age: ageValue,
         kidsAges,
         start,
-        maxTravelMin,
-        budget,
+        maxTravelMin: travelValue,
+        budget: budgetValue,
         startTime,
         endTime,
         interests,
@@ -188,6 +200,11 @@ export default function Plan() {
                           {slot.place.price === 0 ? 'Бесплатно' : `${slot.place.price ?? 0} ₽`}
                         </span>
                         <span>дорога {slot.etaFromPreviousMin} мин</span>
+                        {slot.place.durationMin !== undefined && (
+                          <span className="plan-duration">
+                            ≈ {formatDuration(slot.place.durationMin)}
+                          </span>
+                        )}
                         {slot.notes.map((note) => (
                           <span key={note} className="plan-note">{note}</span>
                         ))}
@@ -272,6 +289,11 @@ export default function Plan() {
                       <span>
                         {slot.place.price === 0 ? 'Бесплатно' : `${slot.place.price ?? 0} ₽`}
                       </span>
+                      {slot.place.durationMin !== undefined && (
+                        <span className="plan-duration">
+                          ≈ {formatDuration(slot.place.durationMin)}
+                        </span>
+                      )}
                     </div>
                     <div className="desc-links">
                       <button
@@ -360,7 +382,9 @@ export default function Plan() {
                   min="1"
                   max="99"
                   value={age}
-                  onChange={(e) => setAge(Number(e.target.value))}
+                  onChange={(e) =>
+                    setAge(e.target.value === '' ? '' : Number(e.target.value))
+                  }
                 />
               </label>
 
@@ -396,7 +420,9 @@ export default function Plan() {
                   min="5"
                   max="120"
                   value={maxTravelMin}
-                  onChange={(e) => setMaxTravelMin(Number(e.target.value))}
+                  onChange={(e) =>
+                    setMaxTravelMin(e.target.value === '' ? '' : Number(e.target.value))
+                  }
                 />
               </label>
 
@@ -407,7 +433,9 @@ export default function Plan() {
                   min="0"
                   step="500"
                   value={budget}
-                  onChange={(e) => setBudget(Number(e.target.value))}
+                  onChange={(e) =>
+                    setBudget(e.target.value === '' ? '' : Number(e.target.value))
+                  }
                 />
               </label>
 
@@ -483,7 +511,9 @@ export default function Plan() {
               {selected.price !== undefined && (
                 <span>{selected.price === 0 ? 'Бесплатно' : `${selected.price} ₽`}</span>
               )}
-              {selected.durationMin !== undefined && <span>~{selected.durationMin} мин</span>}
+              {selected.durationMin !== undefined && (
+                <span>≈ {formatDuration(selected.durationMin)}</span>
+              )}
               {selected.minAge !== undefined && (
                 <span>{selected.minAge === 0 ? '0+' : `${selected.minAge}+`}</span>
               )}
