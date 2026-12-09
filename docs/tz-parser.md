@@ -174,7 +174,7 @@ JSON Schema (draft-07) для валидации. Валидатор —
 ## 11. Архитектура (модули)
 
 ```
-scripts/parse.mjs          # CLI-вход
+scripts/data/parse.mjs          # CLI-вход
 scripts/lib/config.mjs     # загрузка конфигурации
 scripts/lib/http.mjs       # fetch + rate limit + retry + кэш
 scripts/lib/sources/overpass.mjs
@@ -193,7 +193,7 @@ data/places.schema.json
 ## 12. Интерфейс командной строки
 
 ```bash
-node scripts/parse.mjs --category museum --limit 10 \
+node scripts/data/parse.mjs --category museum --limit 10 \
   --out data/places.json [--resume] [--dry-run] [--no-cache] [--verbose]
 ```
 
@@ -237,7 +237,7 @@ node scripts/parse.mjs --category museum --limit 10 \
 ## 16. Этапы выполнения
 
 1. Схема `data/places.schema.json` + пример seed.
-2. `scripts/parse.mjs` + `http.mjs` (fetch, retry, rate limit, кэш).
+2. `scripts/data/parse.mjs` + `http.mjs` (fetch, retry, rate limit, кэш).
 3. Источники `overpass.mjs`, `wikipedia.mjs`, `wikidata.mjs`.
 4. Демо: 10 музеев → `data/places.json`.
 5. Подключение данных к приложению.

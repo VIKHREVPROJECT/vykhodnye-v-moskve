@@ -46,11 +46,11 @@
 
 **Контекст:** SPA плохо индексируется; нужны HTML-карточки мест и каталог.
 **Решение:** `react-dom/server` + `createMemoryRouter` в build-шаге: скрипт
-`scripts/prerender.mjs` рендерит маршруты в статические HTML, клиент
+`scripts/seo/prerender.mjs` рендерит маршруты в статические HTML, клиент
 гидратирует (`hydrateRoot`), данные приходят через `window.__PLACES__`.
 **Следствия:** 639 страниц за <1 с, без Puppeteer и без отдельного сервера;
-head-логика заголовков/JSON-LD живёт в `scripts/prerender.mjs` (дублирует
-подписи категорий — держать в синхроне с `src/data.ts`).
+head-логика заголовков/JSON-LD живёт в `scripts/seo/prerender.mjs` (дублирует
+подписи категорий — держать в синхроне с `src/shared/data.ts`).
 
 ## ADR-9. Хранилище: JSON → SQLite → Postgres и порог миграции
 

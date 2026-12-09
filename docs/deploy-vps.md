@@ -48,10 +48,10 @@ cron подтягивает изменения и пересобирает ко�
 
 ```bash
 # 1. скрипт лежит в репозитории
-chmod +x /opt/vykhodnye-v-moskve/scripts/vps-weekly-update.sh
+chmod +x /opt/vykhodnye-v-moskve/scripts/ops/vps-weekly-update.sh
 
 # 2. cron: понедельник, 04:10 UTC (07:10 МСК) — после GitHub Actions
-(crontab -l 2>/dev/null; echo '10 4 * * 1 flock -n /tmp/vykhodnye-weekly.lock /opt/vykhodnye-v-moskve/scripts/vps-weekly-update.sh') | crontab -
+(crontab -l 2>/dev/null; echo '10 4 * * 1 flock -n /tmp/vykhodnye-weekly.lock /opt/vykhodnye-v-moskve/scripts/ops/vps-weekly-update.sh') | crontab -
 
 # 3. проверить
 crontab -l

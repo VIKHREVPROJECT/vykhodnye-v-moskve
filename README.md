@@ -32,12 +32,15 @@ sitemap — 639 URL. Учебный проект VIKHREVPROJECT.
 
 ## Структура
 
-- `docs/` — документы проекта: статус, доска, ограничения, стратегия, игра.
+- `docs/` — документы проекта (статус, доска, решения, игра, волонтёры).
 - `data/places.json` — база мест (632).
-- `src/` — React-приложение (`src/pages/`, `src/components/`, `src/routes.tsx`).
-- `scripts/` — парсер, импорт data.mos.ru, обогащение часов, prerender.
-- `server/` — API отзывов (Node, без БД).
+- `src/app/` — вход, роутер, layout; `src/pages/` — страницы; `src/features/` —
+  данные, план, карта, шаринг; `src/shared/` — типы и справочники.
+- `server/` — API: `http`, `feedback`, `suggestions`.
+- `scripts/{data,seo,ops,dev}` + `scripts/lib` — парсер, prerender, бэкапы,
+  проверки.
 - `docker/` — nginx + Caddy (HTTPS), `docker-compose.yml`.
+- Подробно: [docs/architecture.md](docs/architecture.md).
 
 ## Как запустить
 
@@ -51,9 +54,9 @@ pnpm run api      # API отзывов, http://localhost:3001
 Данные:
 
 ```bash
-node scripts/parse.mjs --all --limit 10   # собрать места из OSM
-node scripts/validate-data.mjs            # проверить базу
-node scripts/prerender.mjs                # только prerender (после vite build)
+node scripts/data/parse.mjs --all --limit 10   # собрать места из OSM
+node scripts/data/validate-data.mjs            # проверить базу
+node scripts/seo/prerender.mjs                # только prerender (после vite build)
 ```
 
 ## Документация

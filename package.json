@@ -5,16 +5,17 @@
   "type": "module",
   "packageManager": "pnpm@11.28.5",
   "scripts": {
-    "dev": "node scripts/sync-data.mjs && vite",
-    "build": "node scripts/sync-data.mjs && tsc && vite build && node scripts/prerender.mjs",
+    "dev": "node scripts/data/sync-data.mjs && vite",
+    "build": "node scripts/data/sync-data.mjs && tsc && vite build && node scripts/seo/prerender.mjs",
     "api": "node server/index.mjs",
     "preview": "vite preview",
-    "parse": "node scripts/parse.mjs",
-    "parse:museum": "node scripts/parse.mjs --category museum --limit 10",
-    "parse:all": "node scripts/parse.mjs --all --limit 10",
-    "validate:data": "node scripts/validate-data.mjs",
-    "prerender": "node scripts/prerender.mjs",
-    "check:docs": "node scripts/check-docs.mjs"
+    "parse": "node scripts/data/parse.mjs",
+    "parse:museum": "node scripts/data/parse.mjs --category museum --limit 10",
+    "parse:all": "node scripts/data/parse.mjs --all --limit 10",
+    "validate:data": "node scripts/data/validate-data.mjs",
+    "prerender": "node scripts/seo/prerender.mjs",
+    "check:docs": "node scripts/dev/check-docs.mjs",
+    "test:plan": "node scripts/dev/test-plan.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

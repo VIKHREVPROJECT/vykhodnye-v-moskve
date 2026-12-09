@@ -67,7 +67,7 @@ cp .env.example .env
 ```bash
 pnpm run build          # production-сборка
 pnpm run validate:data  # проверка data/places.json
-node scripts/sync-data.mjs  # обновить public/places.json
+node scripts/data/sync-data.mjs  # обновить public/places.json
 ```
 
 ## Если что-то не работает

@@ -17,7 +17,7 @@
 - Часы работы — у **384/632 (61%)**; сайты — у 538/632; реальных фото — 163;
   галереи — 43.
 - Недельное обновление — GitHub Actions + cron на VPS: понедельник 04:10 UTC,
-  скрипт `scripts/vps-weekly-update.sh`, лог `data/logs/weekly-update.log`.
+  скрипт `scripts/ops/vps-weekly-update.sh`, лог `data/logs/weekly-update.log`.
 
 ## Что сделано (последние)
 
@@ -33,11 +33,14 @@
   [game-plan.md](game-plan.md).
 - UGC: форма `/suggest`, API заявок и модерация `/admin/submissions` под
   `ADMIN_TOKEN` (хранение — volume `feedback_data`).
+- **Архитектура**: `src/{app,pages,features,shared,styles}`, сервер разбит на
+  `http/feedback/suggestions`, скрипты — `data/seo/ops/dev`; переносимость и
+  правила — [architecture.md](architecture.md).
 - Метрика (114929014), sitemap, robots, JSON-LD, Вебмастер подтверждён.
 - Деплой на VPS 08.12: `git pull` + `docker compose up -d --build`; проверены
   страницы, sitemap, API (401 без токена / 200 с токеном).
 - Данные: дозаполнены часы (**+202**) и сайты (**+107**) из офлайн-выгрузок
-  data.mos.ru (`scripts/enrich-mosdata.mjs`); починен импорт спорта (часы
+  data.mos.ru (`scripts/data/enrich-mosdata.mjs`); починен импорт спорта (часы
   терялись из-за полей `DayWeek`/`WorkHours`); план понимает «24/7».
 - ⚠️ **R-01**: Вебмастер 2+ дня в read-only (sitemap/переобход недоступны) — см. [risks.md](risks.md).
 - ⚠️ **R-02**: API/экспорт data.mos.ru не работают (500/недоступен) — расширение через открытые данные заблокировано.
@@ -68,6 +71,7 @@
 
 - Доска проекта: [project-board.md](project-board.md)
 - Ограничения: [limitations.md](limitations.md)
+- Архитектура: [architecture.md](architecture.md)
 - API данных: [api-design.md](api-design.md)
 - Роли и доступы: [team-roles.md](team-roles.md)
 - Дорожная карта: [roadmap.md](roadmap.md)

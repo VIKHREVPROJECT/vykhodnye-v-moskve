@@ -26,7 +26,7 @@ Docker/nginx, GitHub-настройки.
 ## Проверки после правок
 
 ```bash
-node scripts/sync-data.mjs && pnpm run build      # сборка + prerender
+node scripts/data/sync-data.mjs && pnpm run build      # сборка + prerender
 PORT=3999 DATA_DIR=/tmp/fb ADMIN_TOKEN=test node server/index.mjs
 curl -i http://127.0.0.1:3999/api/feedback/stats             # 401
 curl -i -H 'x-admin-token: test' .../api/feedback/stats      # 200

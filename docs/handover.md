@@ -21,7 +21,7 @@ pnpm run build    # production-сборка в dist/
 
 | Путь | Что |
 |------|-----|
-| `src/` | React-приложение (страницы, компоненты, движок `src/lib/plan.js`) |
+| `src/` | React-приложение (страницы, компоненты, движок `src/features/plan/plan.js`) |
 | `data/places.json` | курируемая база мест |
 | `data/seeds/*.json` | seed-списки по категориям |
 | `scripts/` | парсер и обогащение |
@@ -31,10 +31,10 @@ pnpm run build    # production-сборка в dist/
 ## Данные и парсер
 
 ```bash
-node scripts/import-seeds.mjs          # слить data/import/*.json в seeds
-node scripts/parse.mjs --all --limit 50 # обогатить (координаты, фото, описания)
-node scripts/enrich-hours.mjs --category museum # часы работы
-node scripts/enrich-photos.mjs          # галереи фото
+node scripts/data/import-seeds.mjs          # слить data/import/*.json в seeds
+node scripts/data/parse.mjs --all --limit 50 # обогатить (координаты, фото, описания)
+node scripts/data/enrich-hours.mjs --category museum # часы работы
+node scripts/data/enrich-photos.mjs          # галереи фото
 pnpm run validate:data                  # проверка
 ```
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.13.0] — 2026-12-09
+
+- **Структура**: `src/app` (вход/роутер/SSR/layout), `src/pages/<feature>`,
+  `src/features/{places,plan,map,sharing,analytics,snow}`, `src/shared`,
+  `src/styles`.
+- **Сервер** разбит: `http.mjs` (ответы/тело/лимиты/авторизация), `feedback.mjs`,
+  `suggestions.mjs`, `index.mjs` (роутер).
+- **Скрипты**: `scripts/{data,seo,ops,dev}` + `scripts/lib`; обновлены
+  package.json, CI, weekly-workflow, Dockerfile API.
+- **Документация**: [architecture.md](docs/architecture.md) — дерево, правила,
+  переносимость, чек-лист новой фичи; README и пути в доках обновлены.
+- Поведение не менялось: 643 страницы prerender, `tsc`, `test:plan`,
+  `check:docs`, API-тесты — зелёные.
+
 ## [0.12.2] — 2026-12-08
 
 - **Карточки мест** на `/places`: фото 220 px слева (на мобильном — сверху),
@@ -10,7 +24,7 @@
   для SEO, ссылка — в футере), как было раньше.
 - **Холодный бэкап** `~/Desktop/backups-vykhodnye/2026-12-09/`:
   репозиторий с историей, `places.json`, отзывы и заявки с VPS, `prod.env`
-  (600), контрольные суммы, README. Скрипт — `scripts/backup-cold.sh`.
+  (600), контрольные суммы, README. Скрипт — `scripts/ops/backup-cold.sh`.
 - [branching-strategy.md](docs/branching-strategy.md): долгоживущие ветки на
   функции не нужны, короткие `feature/*` + структура папками.
 - [plan-2026-12-09.md](docs/plan-2026-12-09.md): план на завтра.
@@ -56,7 +70,7 @@
 
 ## [0.11.1] — 2026-12-08
 
-- Недельное обновление на VPS: `scripts/vps-weekly-update.sh` + cron
+- Недельное обновление на VPS: `scripts/ops/vps-weekly-update.sh` + cron
   (понедельник 04:10 UTC, после GitHub Actions): `git pull`, rebuild, health-check,
   лог с ротацией.
 - Первый запуск скрипта на сервере — успешно (https 200, API 401).
@@ -90,7 +104,7 @@
 ## [0.9.0] — 2026-12-08
 
 - Данные: **+204 часов работы** и **+107 сайтов** из офлайн-выгрузок data.mos.ru
-  (`scripts/enrich-mosdata.mjs`, сопоставление по названию и координатам).
+  (`scripts/data/enrich-mosdata.mjs`, сопоставление по названию и координатам).
 - Часы работы: 182/632 → **384/632 (61%)**; парки, музеи, театры и спорт.
 - Фикс импорта спорта: в датасете 629 поля `DayWeek`/`WorkHours` — часы терялись.
 - Движок плана: «24/7» и «круглосуточно» распознаются, ложное «Часы уточните»
@@ -100,7 +114,7 @@
 ## [0.8.0] — 2026-12-07
 
 - Этап 3: база мест грузится по сети (`/places.json`); бандл уменьшился (~490 → ~292 КБ).
-- Синхронизация данных при `dev`/`build` (`scripts/sync-data.mjs`).
+- Синхронизация данных при `dev`/`build` (`scripts/data/sync-data.mjs`).
 - Docker + Compose для VPS, скрипт настройки, доступ по IP без домена.
 
 ## [0.7.0] — 2026-12-07

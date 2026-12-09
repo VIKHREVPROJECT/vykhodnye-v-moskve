@@ -74,7 +74,7 @@
 
 ## Что дальше (делаю я)
 
-1. `node scripts/import-seeds.mjs` — слить `data/import/*.json` в `data/seeds/*.json`.
-2. `node scripts/parse.mjs --all --limit 50` — обогатить (координаты, фото, описания, часы).
-3. `node scripts/enrich-photos.mjs` — галереи фото.
-4. `node scripts/validate-data.mjs` — проверить базу.
+1. `node scripts/data/import-seeds.mjs` — слить `data/import/*.json` в `data/seeds/*.json`.
+2. `node scripts/data/parse.mjs --all --limit 50` — обогатить (координаты, фото, описания, часы).
+3. `node scripts/data/enrich-photos.mjs` — галереи фото.
+4. `node scripts/data/validate-data.mjs` — проверить базу.

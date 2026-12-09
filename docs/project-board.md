@@ -40,7 +40,7 @@
 База обновляется **раз в неделю** через GitHub Actions
 ([weekly-data.yml](../.github/workflows/weekly-data.yml)): парсер заново
 собирает данные (часы, фото, цены) и коммитит изменения. VPS подхватывает их
-по cron (понедельник 04:10 UTC): `scripts/vps-weekly-update.sh` делает
+по cron (понедельник 04:10 UTC): `scripts/ops/vps-weekly-update.sh` делает
 `git pull`, пересобирает контейнеры и проверяет сайт.
 
 ## Основные ветки (направления работ)

@@ -12,18 +12,18 @@ pnpm run api        # API фидбека (порт 3001)
 ## Данные и парсер
 
 ```bash
-node scripts/sync-data.mjs        # data/places.json → public/places.json
-node scripts/validate-data.mjs    # проверка базы
-node scripts/parse.mjs --all --limit 100
-node scripts/enrich-hours.mjs --category museum
-node scripts/enrich-mosdata.mjs            # dry-run: часы/сайты из офлайн-выгрузок
-node scripts/enrich-mosdata.mjs --apply
-node scripts/import-wikidata.mjs           # dry-run: музеи/парки из Wikidata
-node scripts/import-wikidata.mjs --apply
-node scripts/enrich-photos.mjs
-node scripts/import-seeds.mjs
-node scripts/test-plan.mjs
-node scripts/prerender.mjs        # только prerender (после vite build)
+node scripts/data/sync-data.mjs        # data/places.json → public/places.json
+node scripts/data/validate-data.mjs    # проверка базы
+node scripts/data/parse.mjs --all --limit 100
+node scripts/data/enrich-hours.mjs --category museum
+node scripts/data/enrich-mosdata.mjs            # dry-run: часы/сайты из офлайн-выгрузок
+node scripts/data/enrich-mosdata.mjs --apply
+node scripts/data/import-wikidata.mjs           # dry-run: музеи/парки из Wikidata
+node scripts/data/import-wikidata.mjs --apply
+node scripts/data/enrich-photos.mjs
+node scripts/data/import-seeds.mjs
+node scripts/dev/test-plan.mjs
+node scripts/seo/prerender.mjs        # только prerender (после vite build)
 ```
 
 ## Деплой (на сервере)
@@ -39,7 +39,7 @@ docker compose logs -f
 ## Обновить данные на проде
 
 ```bash
-node scripts/sync-data.mjs
+node scripts/data/sync-data.mjs
 git add data/places.json && git commit -m "data: обновление" && git push
 # затем на сервере: git pull --ff-only && docker compose up -d --build
 ```

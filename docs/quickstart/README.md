@@ -38,7 +38,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://weekendmos.ru/api/feedback/stat
 ## 5. Если нужно что-то сделать
 
 - **Код:** `pnpm install`, `pnpm dev`, `pnpm run build`.
-- **Данные:** `node scripts/parse.mjs --all`, `node scripts/sync-data.mjs`, `node scripts/validate-data.mjs`.
+- **Данные:** `node scripts/data/parse.mjs --all`, `node scripts/data/sync-data.mjs`, `node scripts/data/validate-data.mjs`.
 - **Деплой:** на сервере `cd /opt/vykhodnye-v-moskve && git pull --ff-only && docker compose up -d --build`.
 - Подробнее: [commands.md](commands.md).
 

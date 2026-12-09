@@ -28,14 +28,14 @@
 - **632 места**, 6 категорий (316 добавлено из data.mos.ru: 3101 + 629).
 - **61 место** — вне ЦАО (другие округа); доступны через фильтр «Вся Москва».
 - **Часы работы** — у **384/632** (61%); у 248 мест в плане «Часы уточните».
-  Дозаполнение — из офлайн-выгрузок data.mos.ru (`scripts/enrich-mosdata.mjs`).
+  Дозаполнение — из офлайн-выгрузок data.mos.ru (`scripts/data/enrich-mosdata.mjs`).
 - **Галереи** (несколько фото) — у части мест; у остальных одно фото или заглушка.
 - Близкие дубли по названиям убраны; возможны пересечения по смыслу.
 - **data.mos.ru API/экспорт** не работают (R-02 в [risks.md](risks.md)); данные
   получены ручной выгрузкой ZIP (папка `MOSDATA - выгрузки/`, в Git не
-  коммитится). Импорт — `scripts/import-mosdata.mjs`,
-  `scripts/import-sport.mjs`; дозаполнение часов/сайтов —
-  `scripts/enrich-mosdata.mjs`.
+  коммитится). Импорт — `scripts/data/import-mosdata.mjs`,
+  `scripts/data/import-sport.mjs`; дозаполнение часов/сайтов —
+  `scripts/data/enrich-mosdata.mjs`.
 
 ## 3. SEO и индексация
 
@@ -51,9 +51,9 @@
 
 - **Бэкапов нет** (данные отзывов — docker volume `feedback_data`).
 - **Мониторинга нет** (uptime, ошибки, Sentry).
-- **Автотестов нет** (есть только `scripts/test-plan.mjs` для движка).
+- **Автотестов нет** (есть только `scripts/dev/test-plan.mjs` для движка).
 - Недельное обновление базы — GitHub Actions + cron на VPS
-  (`scripts/vps-weekly-update.sh`, понедельник 04:10 UTC).
+  (`scripts/ops/vps-weekly-update.sh`, понедельник 04:10 UTC).
 
 ## 5. Функциональные ограничения
 
