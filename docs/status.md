@@ -49,7 +49,8 @@
 - Данные: дозаполнены часы (**+202**) и сайты (**+107**) из офлайн-выгрузок
   data.mos.ru (`scripts/data/enrich-mosdata.mjs`); починен импорт спорта (часы
   терялись из-за полей `DayWeek`/`WorkHours`); план понимает «24/7».
-- ⚠️ **R-01**: Вебмастер 2+ дня в read-only (sitemap/переобход недоступны) — см. [risks.md](risks.md).
+- ⚠️ **R-01**: Вебмастер **09.12 всё ещё read-only** (sitemap/переобход
+  недоступны; обход — через `robots.txt`) — см. [risks.md](risks.md).
 - ⚠️ **R-02**: API/экспорт data.mos.ru не работают (500/недоступен) — расширение через открытые данные заблокировано.
 - Безопасность: пароли сменены, история Git вычищена, отчёт под паролем.
 - Мобильные баги из отзыва: поле «возраст» + вёрстка слотов исправлены.
@@ -78,6 +79,7 @@
 
 - Доска проекта: [project-board.md](project-board.md)
 - Ограничения: [limitations.md](limitations.md)
+- Структура задач: [tasks-structure.md](tasks-structure.md)
 - Архитектура: [architecture.md](architecture.md)
 - API данных: [api-design.md](api-design.md)
 - Роли и доступы: [team-roles.md](team-roles.md)
