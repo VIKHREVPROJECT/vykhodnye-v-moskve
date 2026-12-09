@@ -12,7 +12,7 @@ import {
 const MAX_SCORE = 3200
 const ROUND_TTL_MS = 30 * 60 * 1000
 const MIN_ROUND_MS = 5 * 1000
-const isRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 5 })
+const isRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 20 })
 const isRoundRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 30 })
 
 // Раунды — в SQLite: одноразовый токен на игру, переживает рестарт API.
@@ -41,10 +41,6 @@ export function handleRoundStart(req, res) {
 }
 
 export async function handleScoreSubmit(req, res) {
-  if (isRateLimited(req)) {
-    json(res, 429, { error: 'Слишком много попыток, попробуйте позже' })
-    return
-  }
   const { body, tooLarge } = await readBody(req)
   if (tooLarge) {
     json(res, 413, { error: 'Слишком большой запрос' })
@@ -96,6 +92,12 @@ export async function handleScoreSubmit(req, res) {
   // Потолок очков за один верный ответ: 100 + скорость 60 + серия 50.
   if (score > correct * 210) {
     json(res, 400, { error: 'Некорректный результат: очки не сходятся с ответами' })
+    return
+  }
+
+  // Лимит считаем только по успешным отправкам: неудачные попытки не съедают квоту.
+  if (isRateLimited(req)) {
+    json(res, 429, { error: 'Слишком много результатов за час, попробуйте позже' })
     return
   }
 
