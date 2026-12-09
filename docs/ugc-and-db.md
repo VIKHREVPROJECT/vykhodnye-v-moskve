@@ -13,8 +13,26 @@
 - страница модерации `/admin/submissions` (под `ADMIN_TOKEN`, `noindex`);
 - заявки — `data/suggestions.json` в volume `feedback_data`.
 
-Осталось: слияние одобренных заявок в `data/places.json` (ручной экспорт из
-volume → скрипт), затем SQLite (ADR-9) — когда заявок станет много.
+### Слияние одобренных заявок
+
+1. Выгрузить заявки из volume API:
+   ```bash
+   docker compose exec -T api cat /app/data/suggestions.json > data/suggestions-export.json
+   ```
+2. Проверить и слить:
+   ```bash
+   node scripts/data/merge-suggestions.mjs          # dry-run: что добавится/почему пропуск
+   node scripts/data/merge-suggestions.mjs --apply  # записать data/places.json
+   ```
+3. `node scripts/data/validate-data.mjs && pnpm run build` и деплой.
+
+Скрипт геокодирует адрес через Nominatim (1 запрос/сек), отсекает дубли по
+названию и координатам (≤150 м), ставит `source: "ugc"` и `suggestionId` —
+повторный запуск не добавит место дважды. Файл `data/suggestions-export.json`
+содержит контакты и в Git не коммитится (`.gitignore`).
+
+Осталось: фото для UGC (лицензии/согласие) и SQLite (ADR-9) — когда заявок
+станет много.
 
 ## Зачем БД уже сейчас
 

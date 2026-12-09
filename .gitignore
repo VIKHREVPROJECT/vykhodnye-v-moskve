@@ -21,3 +21,6 @@ MOSDATA - выгрузки/
 
 # Временные файлы Word
 ~$*
+
+# Выгрузка UGC-заявок (содержит контакты)
+data/suggestions-export.json

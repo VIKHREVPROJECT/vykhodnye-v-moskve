@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.18.0] — 2026-12-09
+
+- **UGC-слияние**: `scripts/data/merge-suggestions.mjs` — одобренные заявки →
+  `data/places.json`: геокодирование Nominatim, дедуп по названию/координатам,
+  `source: "ugc"`, `suggestionId`, dry-run/`--apply`.
+- Выгрузка заявок из docker volume и процедура — в [docs/ugc-and-db.md](docs/ugc-and-db.md);
+  `data/suggestions-export.json` исключён из Git (контакты).
+- Проверено: валидная заявка добавляется, дубль и ненайденный адрес
+  пропускаются, `validatePlace` — OK.
+
 ## [0.17.0] — 2026-12-09
 
 - **Эпохи Москвы**: страница `/epochs` — 7 периодов (XII–XV … XXI) с краткими
