@@ -249,6 +249,13 @@ const simple = [
       'Соберите название московского места из перемешанных букв: 10 слов, 1–2 минуты, очки и уровни. Игра «Исследователь города».',
   },
   {
+    urlPath: '/game/rating',
+    file: 'game/rating.html',
+    title: 'Рейтинг игры «Исследователь города» | Выходные в Москве',
+    description:
+      'Лучшие результаты в игре «Собери слово»: рейтинг за неделю и за всё время. Сыграйте раунд и попробуйте побить.',
+  },
+  {
     urlPath: '/suggest',
     file: 'suggest.html',
     title: 'Предложить место — добавьте место в базу | Выходные в Москве',
@@ -351,7 +358,8 @@ const sitemapUrls = [
   { loc: `${SITE}/places`, priority: '0.8', changefreq: 'weekly' },
   { loc: `${SITE}/plan`, priority: '0.8', changefreq: 'weekly' },
   { loc: `${SITE}/game`, priority: '0.5', changefreq: 'monthly' },
-  { loc: `${SITE}/game/word`, priority: '0.7', changefreq: 'monthly' },
+  { loc: `${SITE}/game/word`, priority: '0.7', changefreq: 'weekly' },
+  { loc: `${SITE}/game/rating`, priority: '0.5', changefreq: 'weekly' },
   { loc: `${SITE}/suggest`, priority: '0.4', changefreq: 'monthly' },
   { loc: `${SITE}/feedback`, priority: '0.3', changefreq: 'monthly' },
   { loc: `${SITE}/privacy`, priority: '0.2', changefreq: 'yearly' },

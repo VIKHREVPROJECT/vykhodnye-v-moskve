@@ -27,8 +27,13 @@
   </url>
   <url>
     <loc>https://weekendmos.ru/game/word</loc>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://weekendmos.ru/game/rating</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://weekendmos.ru/suggest</loc>

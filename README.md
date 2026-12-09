@@ -5,8 +5,8 @@
 
 ## Статус
 
-🟢 **Работает на проде.** 632 места, 644 статических страницы (prerender),
-sitemap — 641 URL. Учебный проект VIKHREVPROJECT.
+🟢 **Работает на проде.** 632 места, 645 статических страниц (prerender),
+sitemap — 642 URL. Учебный проект VIKHREVPROJECT.
 
 ## Что внутри
 
@@ -19,9 +19,9 @@ sitemap — 641 URL. Учебный проект VIKHREVPROJECT.
 - **Карточки мест** `/place/<id>/` — адрес, часы, цена, сайт, карта; у каждой
   свой title, description, canonical и JSON-LD.
 - **Игра «Исследователь города»** — режим «Собери слово» уже играется
-  (`/game/word`), остальные режимы в разработке; план —
+  (`/game/word`) с рейтингом, остальные режимы в разработке; план —
   [docs/game-plan.md](docs/game-plan.md).
-- **Prerender** — 644 HTML-страницы собираются в `pnpm run build`
+- **Prerender** — 645 HTML-страниц собираются в `pnpm run build`
   (`react-dom/server`, гидратация на клиенте).
 - **Недельное обновление** — GitHub Actions.
 

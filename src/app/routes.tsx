@@ -11,6 +11,7 @@ import Privacy from '../pages/privacy/Privacy'
 import Catalog from '../pages/catalog/Catalog'
 import Game from '../pages/game/Game'
 import WordGame from '../pages/game/WordGame'
+import GameRating from '../pages/game/GameRating'
 import Suggest from '../pages/suggest/Suggest'
 import AdminSubmissions from '../pages/admin/AdminSubmissions'
 import NotFound from '../pages/not-found/NotFound'
@@ -40,6 +41,7 @@ export const routes: RouteObject[] = [
       { path: '/catalog', element: <Catalog /> },
       { path: '/game', element: <Game /> },
       { path: '/game/word', element: <WordGame /> },
+      { path: '/game/rating', element: <GameRating /> },
       { path: '/suggest', element: <Suggest /> },
       { path: '/admin/submissions', element: <AdminSubmissions /> },
       { path: '/place/:id', element: <PlaceDetail /> },

@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { json } from './http.mjs'
 import { handleFeedbackPost, handleFeedbackStats } from './feedback.mjs'
 import { handleSuggestionCreate, handleSuggestionList, handleSuggestionModerate } from './suggestions.mjs'
+import { handleLeaderboard, handleRoundStart, handleScoreSubmit } from './game.mjs'
 
 const PORT = Number(process.env.PORT ?? 3001)
 
@@ -28,6 +29,18 @@ const server = createServer(async (req, res) => {
 
   if (url.pathname === '/api/suggestions' && req.method === 'GET') {
     return handleSuggestionList(req, res, url)
+  }
+
+  if (url.pathname === '/api/game/round' && req.method === 'POST') {
+    return handleRoundStart(req, res)
+  }
+
+  if (url.pathname === '/api/game/scores' && req.method === 'POST') {
+    return handleScoreSubmit(req, res)
+  }
+
+  if (url.pathname === '/api/game/leaderboard' && req.method === 'GET') {
+    return handleLeaderboard(req, res, url)
   }
 
   const moderation = url.pathname.match(/^\/api\/suggestions\/([a-z0-9-]+)\/(approve|reject)$/)

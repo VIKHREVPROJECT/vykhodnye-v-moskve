@@ -36,6 +36,10 @@ export default function WordGame() {
   const [usedHint, setUsedHint] = useState(false)
   const [best, setBest] = useState(0)
   const [shareState, setShareState] = useState('')
+  const [roundId, setRoundId] = useState('')
+  const [nickname, setNickname] = useState('')
+  const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle')
+  const [submitError, setSubmitError] = useState('')
   const startedAt = useRef(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -44,6 +48,10 @@ export default function WordGame() {
     document.title = 'Собери слово — игра «Исследователь города» | Выходные в Москве'
     const stored = Number(localStorage.getItem('game:best') ?? 0)
     if (Number.isFinite(stored)) setBest(stored)
+    setNickname(localStorage.getItem('game:nickname') ?? '')
+    if (!localStorage.getItem('game:player')) {
+      localStorage.setItem('game:player', crypto.randomUUID())
+    }
   }, [])
 
   useEffect(() => {
@@ -65,7 +73,15 @@ export default function WordGame() {
     setShareState('')
     startedAt.current = Date.now()
     setStatus('playing')
+    setRoundId('')
+    setSubmitState('idle')
     reachGoal('game_start')
+    fetch('/api/game/round', { method: 'POST' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (data?.roundId) setRoundId(data.roundId)
+      })
+      .catch(() => setRoundId(''))
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -108,6 +124,34 @@ export default function WordGame() {
     setStreak(0)
     setFeedback({ correct: false, answer: question.answer })
     reachGoal('game_skip')
+  }
+
+  async function submitScore() {
+    if (!roundId || submitState === 'sending' || submitState === 'ok') return
+    setSubmitState('sending')
+    setSubmitError('')
+    try {
+      const response = await fetch('/api/game/scores', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          roundId,
+          playerId: localStorage.getItem('game:player') ?? '',
+          nickname,
+          score,
+          correct: correctCount,
+          total: round.length,
+        }),
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(data.error ?? `HTTP ${response.status}`)
+      localStorage.setItem('game:nickname', nickname)
+      setSubmitState('ok')
+      reachGoal('game_score_submit')
+    } catch (error) {
+      setSubmitState('error')
+      setSubmitError(error instanceof Error ? error.message : 'Не удалось отправить')
+    }
   }
 
   async function share() {
@@ -172,6 +216,37 @@ export default function WordGame() {
             Слов собрано: {correctCount} из {round.length}
             {best > 0 ? ` · лучший результат: ${best}` : ''}
           </p>
+          <div className="game-rating-submit">
+            <label className="field">
+              <span>Имя для рейтинга</span>
+              <input
+                value={nickname}
+                maxLength={20}
+                placeholder="Исследователь"
+                disabled={submitState === 'sending' || submitState === 'ok'}
+                onChange={(event) => setNickname(event.target.value)}
+              />
+            </label>
+            <button
+              type="button"
+              className="cta"
+              disabled={!roundId || submitState === 'sending' || submitState === 'ok'}
+              onClick={submitScore}
+            >
+              {submitState === 'sending'
+                ? 'Отправляем…'
+                : submitState === 'ok'
+                  ? 'В рейтинге ✓'
+                  : 'Отправить в рейтинг'}
+            </button>
+            <Link className="cta-secondary" to="/game/rating">
+              Рейтинг
+            </Link>
+            {!roundId && <p className="muted">Рейтинг недоступен — не удалось начать раунд.</p>}
+            {submitState === 'error' && <p className="message error">Ошибка: {submitError}</p>}
+            {submitState === 'ok' && <p className="muted">Результат в рейтинге. Спасибо!</p>}
+          </div>
+
           <div className="game-actions">
             <button type="button" className="cta" onClick={start}>
               Ещё раунд
