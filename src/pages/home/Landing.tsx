@@ -177,6 +177,19 @@ export default function Landing() {
         </Link>
       </section>
 
+      <section className="landing-section add-place-teaser">
+        <div className="add-place-teaser-body">
+          <h2>Знаете место, которого нет в каталоге?</h2>
+          <p>
+            Добавьте музей, парк, театр или площадку для активного отдыха:
+            проверим адрес, часы и фото — и опубликуем в «Выходных в Москве».
+          </p>
+        </div>
+        <Link className="cta add-place-teaser-cta" to="/add">
+          Добавить место →
+        </Link>
+      </section>
+
       <section className="landing-section">
         <h2>Кто делает</h2>
         <p>

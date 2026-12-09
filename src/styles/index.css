@@ -2635,3 +2635,46 @@ body {
   background: #fdecea;
   border-color: #f5b5ae;
 }
+
+/* ===== Блок «Добавить место» на главной ===== */
+.add-place-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #fff6f6 0%, #ffffff 70%);
+  border: 1px solid #f0d4d4;
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+
+.add-place-teaser-body {
+  flex: 1 1 420px;
+}
+
+.add-place-teaser h2 {
+  margin: 0 0 6px;
+}
+
+.add-place-teaser p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+.add-place-teaser-cta {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .add-place-teaser {
+    padding: 16px;
+  }
+
+  .add-place-teaser-cta {
+    width: 100%;
+    text-align: center;
+  }
+}
