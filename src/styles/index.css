@@ -1834,6 +1834,12 @@ body {
   margin: 16px 0 8px;
 }
 
+.game-actions--hero .cta-secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
 .game-progress {
   display: flex;
   flex-wrap: wrap;

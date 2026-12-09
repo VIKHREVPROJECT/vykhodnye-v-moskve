@@ -160,7 +160,7 @@ export default function AdminSubmissions() {
                 </button>
                 <button
                   type="button"
-                  className="cta-outline"
+                  className="cta cta-outline"
                   disabled={busy === item.id}
                   onClick={() => moderate(item.id, 'reject')}
                 >

@@ -48,10 +48,10 @@ export default function Game() {
         <Link className="cta" to="/game/word">
           Играть в «Собери слово» →
         </Link>
-        <Link className="cta-secondary" to="/game/rating">
+        <Link className="cta cta-secondary" to="/game/rating">
           Рейтинг
         </Link>
-        <Link className="cta-secondary" to="/plan">
+        <Link className="cta cta-secondary" to="/plan">
           Пока собрать план дня
         </Link>
       </div>
