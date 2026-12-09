@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORIES, DISTRICTS } from '../../shared/data'
 import { buildPlan } from '../../features/plan/plan.js'
@@ -68,6 +68,43 @@ export default function Plan() {
   const [endTime, setEndTime] = useState('21:00')
   const [interests, setInterests] = useState<string[]>(['museum', 'park', 'active'])
   const [eveningWithKids, setEveningWithKids] = useState(true)
+  const [transport, setTransport] = useState<'public' | 'car'>('public')
+  const [placesCount, setPlacesCount] = useState(3)
+  const [visited, setVisited] = useState<string[]>([])
+  const [refreshed, setRefreshed] = useState(false)
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('plan:visited')
+      const parsed = raw ? JSON.parse(raw) : []
+      if (Array.isArray(parsed)) {
+        setVisited(parsed.filter((id) => typeof id === 'string'))
+      }
+    } catch {
+      // ignore
+    }
+  }, [])
+
+  function toggleVisited(id: string) {
+    setVisited((prev) => {
+      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      try {
+        localStorage.setItem('plan:visited', JSON.stringify(next))
+      } catch {
+        // ignore
+      }
+      return next
+    })
+  }
+
+  function clearVisited() {
+    setVisited([])
+    try {
+      localStorage.removeItem('plan:visited')
+    } catch {
+      // ignore
+    }
+  }
 
   function toggleInterest(slug: string) {
     setInterests((list) =>
@@ -75,8 +112,7 @@ export default function Plan() {
     )
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  function buildCurrentPlan() {
     const kidsAges = kids
       .split(',')
       .map((s) => Number(s.trim()))
@@ -100,6 +136,9 @@ export default function Plan() {
         interests,
         eveningWithKids: company === 'family' ? eveningWithKids : false,
         day: 5,
+        transport,
+        placesCount,
+        visited,
       },
       dataPlaces ?? [],
     ) as PlanResult
@@ -108,7 +147,19 @@ export default function Plan() {
     setPlanStart(start)
     setOverrides({})
     setOpenAlternatives(null)
+    return result
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    buildCurrentPlan()
+    setRefreshed(false)
     setOpen(false)
+  }
+
+  function refreshRoutes() {
+    buildCurrentPlan()
+    setRefreshed(true)
   }
 
   function swapPlace(period: string, place: Place) {
@@ -174,7 +225,18 @@ export default function Plan() {
           <div className="plan-summary">
             <span>Итого: <strong>{plan.totalPrice} ₽</strong></span>
             <span>В пути: ~{plan.totalTravelMin} мин</span>
+            <span className="plan-summary-transport">
+              {transport === 'car' ? 'на машине' : 'на общественном транспорте'}
+            </span>
+            <button type="button" className="plan-refresh" onClick={refreshRoutes}>
+              Обновить маршруты ↻
+            </button>
           </div>
+          {refreshed && (
+            <p className="plan-refresh-note">
+              Маршрут обновлён с учётом транспорта и посещённых мест.
+            </p>
+          )}
 
           <ol className="plan-slots">
             {displaySlots.map((slot) => {
@@ -427,6 +489,38 @@ export default function Plan() {
               </label>
 
               <label className="field">
+                <span>Транспорт</span>
+                <select
+                  value={transport}
+                  onChange={(e) => setTransport(e.target.value as 'public' | 'car')}
+                >
+                  <option value="public">Общественный</option>
+                  <option value="car">Личный автомобиль</option>
+                </select>
+              </label>
+
+              <label className="field">
+                <span>Сколько мест</span>
+                <select
+                  value={placesCount}
+                  onChange={(e) => setPlacesCount(Number(e.target.value))}
+                >
+                  <option value="2">2 места — спокойно</option>
+                  <option value="3">3 места — обычный день</option>
+                  <option value="4">4 места — насыщенно</option>
+                </select>
+              </label>
+
+              <p className="plan-visited-info field-wide">
+                Уже отмечено как посещённое: <strong>{visited.length}</strong>{' '}
+                {visited.length > 0 && (
+                  <button type="button" className="link-btn" onClick={clearVisited}>
+                    сбросить
+                  </button>
+                )}
+              </p>
+
+              <label className="field">
                 <span>Бюджет на день, ₽</span>
                 <input
                   type="number"
@@ -518,6 +612,20 @@ export default function Plan() {
                 <span>{selected.minAge === 0 ? '0+' : `${selected.minAge}+`}</span>
               )}
               {selected.openingHours && <span>{selected.openingHours}</span>}
+            </div>
+            <div className="modal-visited-row">
+              <button
+                type="button"
+                className={`modal-visited${visited.includes(selected.id) ? ' is-visited' : ''}`}
+                onClick={() => toggleVisited(selected.id)}
+              >
+                {visited.includes(selected.id)
+                  ? 'Убрать из посещённых'
+                  : 'Я уже был здесь'}
+              </button>
+              <span className="muted">
+                Отметьте и нажмите «Обновить маршруты» — место исчезнет из плана.
+              </span>
             </div>
             <div className="modal-links">
               {selected.website && (

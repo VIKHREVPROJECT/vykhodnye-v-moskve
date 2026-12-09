@@ -3,6 +3,8 @@
 
 const SPEED_KMH = 20
 const TRAVEL_BUFFER_MIN = 5
+// Коэффициент времени в пути: общественный транспорт — база, личный — быстрее.
+const TRANSPORT_FACTOR = { public: 1, car: 0.8 }
 const PERIOD_LABEL = { morning: 'Утро', day: 'День', evening: 'Вечер' }
 const DAY_KEYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
 
@@ -26,8 +28,10 @@ export function haversineKm(a, b) {
   return 2 * r * Math.asin(Math.sqrt(h))
 }
 
-export function estimateEtaMin(a, b) {
-  return Math.round((haversineKm(a, b) / SPEED_KMH) * 60) + TRAVEL_BUFFER_MIN
+export function estimateEtaMin(a, b, transport = 'public') {
+  const factor = TRANSPORT_FACTOR[transport] ?? 1
+  const base = (haversineKm(a, b) / SPEED_KMH) * 60 + TRAVEL_BUFFER_MIN
+  return Math.max(3, Math.round(base * factor))
 }
 
 export function parseTime(text) {
@@ -180,7 +184,10 @@ export function buildPlan(profile, places) {
   const startMin = parseTime(profile.startTime)
   const endMin = parseTime(profile.endTime)
   const totalMin = Math.max(endMin - startMin, 180)
-  const slotLen = Math.floor(totalMin / 3)
+  const slotCount = Math.min(4, Math.max(2, Number(profile.placesCount) || 3))
+  const slotLen = Math.floor(totalMin / slotCount)
+  const transport = profile.transport === 'car' ? 'car' : 'public'
+  const visited = new Set(profile.visited ?? [])
 
   const interests = profile.interests ?? []
   const kidsAges = profile.kidsAges ?? []
@@ -189,11 +196,11 @@ export function buildPlan(profile, places) {
     profile.company === 'family' && minKidAge !== null ? minKidAge : profile.age
   const day = profile.day ?? 5
 
-  const periods = [
-    { key: 'morning', start: startMin, end: startMin + slotLen },
-    { key: 'day', start: startMin + slotLen, end: startMin + 2 * slotLen },
-    { key: 'evening', start: startMin + 2 * slotLen, end: endMin },
-  ]
+  const periods = Array.from({ length: slotCount }, (_, i) => ({
+    key: i === 0 ? 'morning' : i === slotCount - 1 ? 'evening' : 'day',
+    start: startMin + i * slotLen,
+    end: i === slotCount - 1 ? endMin : startMin + (i + 1) * slotLen,
+  }))
 
   const slots = []
   const chosen = new Set()
@@ -208,12 +215,13 @@ export function buildPlan(profile, places) {
 
     const candidates = places
       .filter((place) => !chosen.has(place.id))
+      .filter((place) => !visited.has(place.id))
       .filter(
         (place) => interests.length === 0 || interests.includes(place.category),
       )
       .filter((place) => (place.price ?? 0) <= budgetLeft)
       .map((place) => {
-        const eta = estimateEtaMin(previousPoint, place)
+        const eta = estimateEtaMin(previousPoint, place, transport)
         const estStart = Math.max(period.start, currentTime + eta)
         const estEnd = estStart + (place.durationMin ?? 60)
         const hours = parseOpeningHours(place.openingHours)
@@ -274,10 +282,11 @@ export function buildPlan(profile, places) {
 
   const alternatives = places
     .filter((place) => !chosen.has(place.id))
+    .filter((place) => !visited.has(place.id))
     .filter(
       (place) => interests.length === 0 || !interests.includes(place.category),
     )
-    .map((place) => ({ place, eta: estimateEtaMin(profile.start, place) }))
+    .map((place) => ({ place, eta: estimateEtaMin(profile.start, place, transport) }))
     .sort((a, b) => a.eta - b.eta)
     .slice(0, 6)
     .map((item) => item.place)

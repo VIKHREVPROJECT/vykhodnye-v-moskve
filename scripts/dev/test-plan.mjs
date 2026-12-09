@@ -54,3 +54,41 @@ show('Одиночка (все интересы)', {
   interests: [],
   eveningWithKids: false,
 })
+
+// Проверки гипотез персонализации (09.12): транспорт, число мест, посещённые.
+const base = {
+  company: 'solo',
+  age: 35,
+  kidsAges: [],
+  start: { lat: 55.7558, lon: 37.6173 },
+  maxTravelMin: 40,
+  budget: 5000,
+  startTime: '10:00',
+  endTime: '21:00',
+  interests: ['museum', 'park', 'active'],
+  eveningWithKids: false,
+  day: 5,
+}
+
+let failures = 0
+function check(label, condition) {
+  console.log(`${condition ? '✓' : '✗'} ${label}`)
+  if (!condition) failures += 1
+}
+
+const two = buildPlan({ ...base, placesCount: 2, transport: 'public' }, places)
+const three = buildPlan({ ...base, placesCount: 3, transport: 'public' }, places)
+const four = buildPlan({ ...base, placesCount: 4, transport: 'public' }, places)
+check('2 места → 2 слота', two.slots.length === 2)
+check('3 места → 3 слота', three.slots.length === 3)
+check('4 места → 4 слота', four.slots.length === 4)
+
+const publicPlan = buildPlan({ ...base, placesCount: 3, transport: 'public' }, places)
+const carPlan = buildPlan({ ...base, placesCount: 3, transport: 'car' }, places)
+check('личный транспорт быстрее общественного', carPlan.totalTravelMin <= publicPlan.totalTravelMin)
+
+const visitedId = publicPlan.slots[0]?.place.id
+const afterVisit = buildPlan({ ...base, placesCount: 3, visited: [visitedId] }, places)
+check('посещённое место исключено из плана', !afterVisit.slots.some((slot) => slot.place.id === visitedId))
+
+if (failures > 0) process.exitCode = 1
