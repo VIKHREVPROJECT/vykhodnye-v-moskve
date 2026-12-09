@@ -2076,21 +2076,23 @@ body {
 /* ===== Игра: небо, колесо букв (редизайн по референсу) ===== */
 .game-sky {
   min-height: calc(100vh - 72px);
-  background: #fff;
+  background: var(--bg);
   padding: 16px 0 40px;
 }
 
-/* Фото — только в области игры, по бокам остаётся белый фон страницы. */
+/* Окно игры — светлая вытянутая карточка (фон-фото временно убран). */
 .game-sky .app.game-word {
   max-width: 720px;
   margin: 0 auto;
-  padding: 18px 16px 20px;
+  padding: 20px 18px 24px;
   border-radius: 22px;
-  color: #fff;
-  background:
-    linear-gradient(180deg, rgba(8, 16, 38, 0.55) 0%, rgba(8, 16, 38, 0.78) 55%, rgba(8, 16, 38, 0.92) 100%),
-    url('/game-bg.jpg') center / cover no-repeat;
-  box-shadow: 0 12px 34px rgba(15, 30, 60, 0.18);
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 34px rgba(15, 30, 60, 0.1);
+  min-height: calc(100vh - 140px);
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: 520px) {
@@ -2099,8 +2101,9 @@ body {
   }
 
   .game-sky .app.game-word {
-    padding: 14px 12px 16px;
+    padding: 14px 12px 18px;
     border-radius: 18px;
+    min-height: calc(100vh - 110px);
   }
 }
 
@@ -2173,6 +2176,8 @@ body {
 
 .game-level {
   display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
   background: #6b4fd8;
   color: #fff;
   border-radius: 8px;
@@ -2432,4 +2437,82 @@ body {
   .game-word-slots {
     gap: 8px 12px;
   }
+}
+
+
+/* ===== Игра: светлая тема, вытянутое окно, drag-механика ===== */
+.game-topbar-title,
+.game-combo {
+  color: var(--muted);
+}
+
+.game-icon {
+  background: #eef2f7;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.game-progress-mini {
+  color: var(--muted);
+}
+
+.game-progress-mini i {
+  background: #e5e7eb;
+}
+
+.game-skip {
+  color: var(--accent);
+}
+
+.game-start-panel {
+  margin: auto 0;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(15, 30, 60, 0.08);
+}
+
+.game-wheel-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-wheel {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-wheel-letter {
+  z-index: 3;
+  cursor: grab;
+}
+
+.game-wheel-letter.is-selected {
+  background: #ffe3e3;
+  color: #8f1f33;
+  box-shadow: 0 0 0 2px #d32f2f inset;
+}
+
+.game-wheel-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.game-reset {
+  background: none;
+  border: none;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.game-reset:disabled {
+  opacity: 0.4;
+  cursor: default;
 }

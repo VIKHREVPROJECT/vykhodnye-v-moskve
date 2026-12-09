@@ -6,7 +6,7 @@ import { createRateLimiter, json, readBody, text } from './http.mjs'
 
 const DATA_DIR = process.env.DATA_DIR ?? 'data'
 const SCORES_PATH = join(DATA_DIR, 'scores.json')
-const MAX_SCORE = 2500
+const MAX_SCORE = 3200
 const ROUND_TTL_MS = 30 * 60 * 1000
 const MIN_ROUND_MS = 5 * 1000
 const isRateLimited = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 5 })
@@ -96,7 +96,7 @@ export async function handleScoreSubmit(req, res) {
     !Number.isInteger(correct) ||
     !Number.isInteger(total) ||
     total < 1 ||
-    total > 10 ||
+    total > 20 ||
     correct < 0 ||
     correct > total
   ) {

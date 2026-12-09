@@ -10,7 +10,7 @@ export interface GameQuestion {
   source: string
 }
 
-export const ROUND_SIZE = 10
+export const ROUND_SIZE = 12
 
 export const LEVELS = [
   { min: 1100, title: 'Исследователь' },
@@ -51,4 +51,8 @@ export function scoreForAnswer({
   const streakBonus = Math.min(streak * 10, 50)
   const hintPenalty = usedHint ? 30 : 0
   return Math.max(0, base + speed + streakBonus - hintPenalty)
+}
+
+export function lettersCount(answer: string): number {
+  return answer.replace(/\s/g, '').length
 }

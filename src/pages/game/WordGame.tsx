@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import questions from '../../features/game/questions.json'
 import {
-  ROUND_SIZE,
   isCorrect,
+  lettersCount,
   levelForScore,
   scoreForAnswer,
   type GameQuestion,
@@ -12,6 +12,8 @@ import { drawResultCard, shareResult, shareText } from '../../features/game/shar
 import { reachGoal } from '../../features/analytics/goals'
 
 const ALL = questions as GameQuestion[]
+// От коротких слов к длинным: уровень 1 — самое короткое слово.
+const ORDERED = [...ALL].sort((a, b) => lettersCount(a.answer) - lettersCount(b.answer))
 
 function shuffle<T>(items: T[]): T[] {
   const result = [...items]
@@ -29,6 +31,11 @@ interface WheelLetter {
 
 type Status = 'start' | 'playing' | 'done'
 
+interface Point {
+  x: number
+  y: number
+}
+
 export default function WordGame() {
   const [status, setStatus] = useState<Status>('start')
   const [round, setRound] = useState<GameQuestion[]>([])
@@ -37,7 +44,8 @@ export default function WordGame() {
   const [streak, setStreak] = useState(0)
   const [correctCount, setCorrectCount] = useState(0)
   const [wheel, setWheel] = useState<WheelLetter[]>([])
-  const [placed, setPlaced] = useState<(number | null)[]>([])
+  const [selected, setSelected] = useState<number[]>([])
+  const [dragPoint, setDragPoint] = useState<Point | null>(null)
   const [feedback, setFeedback] = useState<{ correct: boolean; answer: string } | null>(null)
   const [usedHint, setUsedHint] = useState(false)
   const [best, setBest] = useState(0)
@@ -48,9 +56,14 @@ export default function WordGame() {
   const [submitError, setSubmitError] = useState('')
   const startedAt = useRef(0)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const wheelRef = useRef<HTMLDivElement>(null)
+  const draggingRef = useRef(false)
+  const selectedRef = useRef<number[]>([])
+  const endDragRef = useRef<() => void>(() => {})
 
   const question = round[index]
   const level = levelForScore(score)
+  const slotsCount = question ? lettersCount(question.answer) : 0
 
   useEffect(() => {
     document.title = 'Собери слово — игра «Исследователь города» | Выходные в Москве'
@@ -62,26 +75,39 @@ export default function WordGame() {
     }
   }, [])
 
+  useEffect(() => {
+    selectedRef.current = selected
+  }, [selected])
+
+  useEffect(() => {
+    const onUp = () => endDragRef.current()
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
+    return () => {
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+    }
+  }, [])
+
   // Новый вопрос: буквы на колесе и пустые слоты.
   useEffect(() => {
     if (status !== 'playing' || !question) return
-    const letters = question.scramble.split('').map((letter, id) => ({ id, letter }))
-    setWheel(letters)
-    setPlaced(Array(question.answer.replace(/\s/g, '').length).fill(null))
+    setWheel(question.scramble.split('').map((letter, id) => ({ id, letter })))
+    setSelected([])
+    selectedRef.current = []
+    setDragPoint(null)
     setFeedback(null)
     setUsedHint(false)
     startedAt.current = Date.now()
   }, [status, question])
 
-  const usedIds = new Set(placed.filter((value): value is number => value !== null))
-
   function start() {
-    setRound(shuffle(ALL).slice(0, ROUND_SIZE))
+    setRound(ORDERED)
     setIndex(0)
     setScore(0)
     setStreak(0)
     setCorrectCount(0)
-    setPlaced([])
+    setSelected([])
     setWheel([])
     setFeedback(null)
     setUsedHint(false)
@@ -98,38 +124,83 @@ export default function WordGame() {
       .catch(() => setRoundId(''))
   }
 
-  function tapLetter(id: number) {
-    if (feedback || usedIds.has(id)) return
-    setPlaced((prev) => {
-      const slot = prev.indexOf(null)
-      if (slot === -1) return prev
-      const next = [...prev]
-      next[slot] = id
-      return next
-    })
+  function letterAt(clientX: number, clientY: number): number | null {
+    const element = document.elementFromPoint(clientX, clientY)?.closest('.game-wheel-letter')
+    if (!element) return null
+    const id = Number((element as HTMLElement).dataset.id)
+    return Number.isInteger(id) ? id : null
   }
 
-  function tapSlot(slot: number) {
+  function pointFromEvent(event: ReactPointerEvent<HTMLDivElement>): Point | null {
+    const box = wheelRef.current?.getBoundingClientRect()
+    if (!box) return null
+    return { x: event.clientX - box.left, y: event.clientY - box.top }
+  }
+
+  function startDrag(event: ReactPointerEvent<HTMLDivElement>) {
     if (feedback) return
-    setPlaced((prev) => prev.map((value, i) => (i === slot ? null : value)))
+    const id = letterAt(event.clientX, event.clientY)
+    if (id === null) return
+    event.preventDefault()
+    try {
+      wheelRef.current?.setPointerCapture(event.pointerId)
+    } catch {
+      // синтетические события могут не поддерживать capture
+    }
+    draggingRef.current = true
+    const next = [id]
+    selectedRef.current = next
+    setSelected(next)
+    setDragPoint(pointFromEvent(event))
+    reachGoal('game_drag_start')
   }
 
-  function reshuffle() {
-    if (feedback) return
-    setWheel((prev) => shuffle(prev))
-    reachGoal('game_shuffle')
+  function moveDrag(event: ReactPointerEvent<HTMLDivElement>) {
+    if (!draggingRef.current || feedback) return
+    event.preventDefault()
+    setDragPoint(pointFromEvent(event))
+    const id = letterAt(event.clientX, event.clientY)
+    if (id === null) return
+    const current = selectedRef.current
+    const last = current[current.length - 1]
+    if (id === last) return
+    if (current.includes(id)) {
+      // провели назад — убираем последнюю букву
+      if (current.length >= 2 && current[current.length - 2] === id) {
+        const next = current.slice(0, -1)
+        selectedRef.current = next
+        setSelected(next)
+      }
+      return
+    }
+    if (current.length >= slotsCount) return
+    const next = [...current, id]
+    selectedRef.current = next
+    setSelected(next)
   }
 
-  function assembledWord() {
-    return placed
-      .map((id) => (id === null ? '' : (wheel.find((item) => item.id === id)?.letter ?? '')))
+  function endDrag() {
+    if (!draggingRef.current) return
+    draggingRef.current = false
+    setDragPoint(null)
+    const current = selectedRef.current
+    if (current.length === slotsCount && current.length > 0) {
+      validate(current)
+    } else if (current.length > 0) {
+      selectedRef.current = []
+      setSelected([])
+    }
+  }
+
+  endDragRef.current = endDrag
+
+  function validate(ids: number[]) {
+    if (!question || feedback) return
+    const assembled = ids
+      .map((id) => wheel.find((item) => item.id === id)?.letter ?? '')
       .join('')
-  }
-
-  function check() {
-    if (!question || feedback || placed.some((value) => value === null)) return
     const seconds = (Date.now() - startedAt.current) / 1000
-    const correct = isCorrect(assembledWord(), question.answer)
+    const correct = isCorrect(assembled, question.answer)
 
     if (correct) {
       const points = scoreForAnswer({ seconds, streak, usedHint })
@@ -161,6 +232,12 @@ export default function WordGame() {
     setStreak(0)
     setFeedback({ correct: false, answer: question.answer })
     reachGoal('game_skip')
+  }
+
+  function reshuffle() {
+    if (feedback || draggingRef.current) return
+    setWheel((prev) => shuffle(prev))
+    reachGoal('game_shuffle')
   }
 
   async function submitScore() {
@@ -213,13 +290,26 @@ export default function WordGame() {
 
   const groups = question
     ? question.answer.split(' ').reduce<{ start: number; size: number }[]>((acc, word) => {
-        const start = acc.length
-          ? acc[acc.length - 1].start + acc[acc.length - 1].size
-          : 0
+        const start = acc.length ? acc[acc.length - 1].start + acc[acc.length - 1].size : 0
         acc.push({ start, size: word.replace(/\s/g, '').length })
         return acc
       }, [])
     : []
+
+  const wheelBox = wheelRef.current?.getBoundingClientRect()
+  const linePoints: Point[] = []
+  if (wheelBox) {
+    for (const id of selected) {
+      const element = wheelRef.current?.querySelector(`[data-id="${id}"]`)
+      if (!element) continue
+      const rect = element.getBoundingClientRect()
+      linePoints.push({
+        x: rect.left - wheelBox.left + rect.width / 2,
+        y: rect.top - wheelBox.top + rect.height / 2,
+      })
+    }
+    if (dragPoint && draggingRef.current) linePoints.push(dragPoint)
+  }
 
   if (status === 'start') {
     return (
@@ -234,10 +324,11 @@ export default function WordGame() {
           <section className="game-start-panel">
             <h1>Собери слово</h1>
             <p>
-              Из букв на колесе соберите название московского места. 10 слов,
-              1–2 минуты, без регистрации.
+              Проведите пальцем от буквы к букве и соберите название московского
+              места. 12 слов — от коротких к длинным.
             </p>
             <ul className="game-rules">
+              <li>Ведите палец по буквам: слово собирается по порядку.</li>
               <li>Быстрый ответ и серия дают больше очков.</li>
               <li>Подсказка стоит 30 очков.</li>
               <li>Уровни: Новичок → Горожанин → Краевед → Знаток → Исследователь.</li>
@@ -350,34 +441,42 @@ export default function WordGame() {
         <div className="game-level">Уровень: {index + 1}</div>
 
         <section className="game-board">
-          <p className="game-board-hint">Соберите название места</p>
+          <p className="game-board-hint">Проведите пальцем по буквам — соберите название места</p>
           <div className="game-word-slots">
             {groups.map((group, groupIndex) => (
               <span className="game-word-group" key={groupIndex}>
                 {Array.from({ length: group.size }).map((_, letterIndex) => {
                   const slot = group.start + letterIndex
-                  const id = placed[slot]
-                  const letter = id === null ? '' : (wheel.find((item) => item.id === id)?.letter ?? '')
+                  const id = selected[slot]
+                  const letter =
+                    id === undefined ? '' : (wheel.find((item) => item.id === id)?.letter ?? '')
                   return (
-                    <button
-                      key={slot}
-                      type="button"
-                      className={`game-slot${letter ? ' is-filled' : ''}`}
-                      onClick={() => tapSlot(slot)}
-                      disabled={Boolean(feedback)}
-                    >
+                    <span key={slot} className={`game-slot${letter ? ' is-filled' : ''}`}>
                       {letter}
-                    </button>
+                    </span>
                   )
                 })}
               </span>
             ))}
           </div>
-          {usedHint && <p className="game-board-hint game-board-hint--small">Подсказка: {question.hint}</p>}
+          {usedHint && (
+            <p className="game-board-hint game-board-hint--small">Подсказка: {question.hint}</p>
+          )}
         </section>
 
         <div className="game-wheel-wrap">
-          <div className="game-wheel">
+          <div
+            ref={wheelRef}
+            className={`game-wheel${draggingRef.current ? ' is-dragging' : ''}`}
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            onPointerLeave={(event) => {
+              // курсор ушёл с колеса — продолжаем тянуть, пока не отпустят
+              if (draggingRef.current) setDragPoint(pointFromEvent(event))
+            }}
+          >
             {wheel.map((item, wheelIndex) => {
               const angle = (wheelIndex / Math.max(wheel.length, 1)) * Math.PI * 2 - Math.PI / 2
               const radius = 104
@@ -387,15 +486,31 @@ export default function WordGame() {
                 <button
                   key={item.id}
                   type="button"
-                  className={`game-wheel-letter${usedIds.has(item.id) ? ' is-used' : ''}`}
+                  data-id={item.id}
+                  className={`game-wheel-letter${selected.includes(item.id) ? ' is-selected' : ''}`}
                   style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
-                  onClick={() => tapLetter(item.id)}
-                  disabled={Boolean(feedback) || usedIds.has(item.id)}
+                  tabIndex={-1}
                 >
                   {item.letter}
                 </button>
               )
             })}
+            {linePoints.length > 1 && wheelBox && (
+              <svg
+                className="game-wheel-line"
+                viewBox={`0 0 ${wheelBox.width} ${wheelBox.height}`}
+                aria-hidden="true"
+              >
+                <polyline
+                  points={linePoints.map((point) => `${point.x},${point.y}`).join(' ')}
+                  fill="none"
+                  stroke="#d32f2f"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
             <button
               type="button"
               className="game-wheel-shuffle"
@@ -420,11 +535,14 @@ export default function WordGame() {
           </button>
           <button
             type="button"
-            className="game-check"
-            onClick={check}
-            disabled={placed.some((value) => value === null) || Boolean(feedback)}
+            className="game-reset"
+            onClick={() => {
+              setSelected([])
+              selectedRef.current = []
+            }}
+            disabled={selected.length === 0 || Boolean(feedback)}
           >
-            Проверить
+            Сбросить
           </button>
           <button type="button" className="game-skip" onClick={skip} disabled={Boolean(feedback)}>
             Пропустить
