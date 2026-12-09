@@ -24,3 +24,8 @@ MOSDATA - выгрузки/
 
 # Выгрузка UGC-заявок (содержит контакты)
 data/suggestions-export.json
+
+# SQLite (H2): файлы БД не коммитим
+data/*.db
+data/*.db-wal
+data/*.db-shm

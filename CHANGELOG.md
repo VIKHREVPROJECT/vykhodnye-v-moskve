@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.21.0] — 2026-12-09
+
+- **SQLite: фундамент в `feature/db`**:
+  - `server/schema.sql` — `places`, `game_scores`, `game_rounds`, `suggestions`,
+    `feedback`, `schema_meta`; индексы и ограничения;
+  - `server/db.mjs` — `node:sqlite`, WAL, busy_timeout, `VACUUM INTO`-бэкап;
+  - `scripts/db/migrate.mjs` — идемпотентная миграция JSON → SQLite, `--dry-run`;
+  - `scripts/dev/test-db.mjs` + `pnpm test:db`, шаг в CI; Node 24 в CI и API.
+- Ограничения и допущения (один инстанс, Postgres по порогу, visited в
+  `localStorage`) — [limitations.md](limitations.md), ADR-10.
+
 ## [0.20.2] — 2026-12-09
 
 - **Недельный план**: тест гипотез персонализации `/plan` (10–11.12) и

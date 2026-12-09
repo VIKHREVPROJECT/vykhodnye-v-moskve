@@ -16,7 +16,9 @@
     "prerender": "node scripts/seo/prerender.mjs",
     "check:docs": "node scripts/dev/check-docs.mjs",
     "test:plan": "node scripts/dev/test-plan.mjs",
-    "validate:game": "node scripts/data/validate-game.mjs"
+    "validate:game": "node scripts/data/validate-game.mjs",
+    "db:migrate": "node scripts/db/migrate.mjs",
+    "test:db": "node scripts/dev/test-db.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
