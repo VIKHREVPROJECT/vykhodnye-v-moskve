@@ -270,11 +270,11 @@ const simple = [
       'Лучшие результаты в игре «Собери слово»: рейтинг за неделю и за всё время. Сыграйте раунд и попробуйте побить.',
   },
   {
-    urlPath: '/suggest',
-    file: 'suggest.html',
-    title: 'Предложить место — добавьте место в базу | Выходные в Москве',
+    urlPath: '/add',
+    file: 'add.html',
+    title: 'Добавить место в каталог | Выходные в Москве',
     description:
-      'Знаете музей, парк или театр, которого нет в каталоге? Предложите место — мы проверим и добавим в базу «Выходных в Москве».',
+      'Добавьте музей, парк или театр в каталог «Выходных в Москве»: адрес, часы, описание и фото с подтверждением прав.',
   },
   {
     urlPath: '/admin/submissions',
@@ -376,7 +376,7 @@ const sitemapUrls = [
   { loc: `${SITE}/game/rating`, priority: '0.5', changefreq: 'weekly' },
   { loc: `${SITE}/epochs`, priority: '0.6', changefreq: 'monthly' },
   { loc: `${SITE}/game/epochs`, priority: '0.6', changefreq: 'monthly' },
-  { loc: `${SITE}/suggest`, priority: '0.4', changefreq: 'monthly' },
+  { loc: `${SITE}/add`, priority: '0.4', changefreq: 'monthly' },
   { loc: `${SITE}/feedback`, priority: '0.3', changefreq: 'monthly' },
   { loc: `${SITE}/privacy`, priority: '0.2', changefreq: 'yearly' },
   ...places.map((place) => ({

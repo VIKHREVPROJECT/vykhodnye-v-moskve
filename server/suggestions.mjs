@@ -27,12 +27,16 @@ function sanitizeSuggestion(input) {
   const category = String(input.category ?? '')
   const address = text(input.address, 200)
   const website = text(input.website, 200)
-  const comment = text(input.comment, 600)
+  const description = text(input.description ?? input.comment, 600)
+  const openingHours = text(input.openingHours, 120)
+  const photo = text(input.photo, 300)
   const contact = text(input.contact, 120)
+  const consent = Boolean(input.consent)
   if (name.length < 2 || address.length < 3) return null
   if (!CATEGORIES.includes(category)) return null
   if (website && !/^(https?:\/\/)?[a-zа-я0-9.-]+\.[a-zа-я]{2,}(\/|$)/i.test(website)) return null
-  return { name, category, address, website, comment, contact }
+  if (photo && !/^https?:\/\//i.test(photo)) return null
+  return { name, category, address, website, description, openingHours, photo, consent, contact }
 }
 
 export async function handleSuggestionCreate(req, res) {
@@ -52,9 +56,13 @@ export async function handleSuggestionCreate(req, res) {
     json(res, 400, { error: 'Некорректный JSON' })
     return
   }
+  if (text(parsed.photo, 300) && !parsed.consent) {
+    json(res, 400, { error: 'Подтвердите права на фото' })
+    return
+  }
   const data = sanitizeSuggestion(parsed)
   if (!data) {
-    json(res, 400, { error: 'Проверьте название, категорию и адрес' })
+    json(res, 400, { error: 'Проверьте название, категорию, адрес и ссылки' })
     return
   }
   const list = await readSuggestions()

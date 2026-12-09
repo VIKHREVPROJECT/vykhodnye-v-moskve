@@ -109,12 +109,25 @@ for (const suggestion of approved) {
     continue
   }
 
-  let coords
-  try {
-    coords = await geocode(address)
-  } catch (error) {
-    skipped.push({ name, reason: `геокодер: ${error.message}` })
-    continue
+  let coords = null
+  const providedLat = Number(suggestion.lat)
+  const providedLon = Number(suggestion.lon)
+  if (
+    Number.isFinite(providedLat) &&
+    Number.isFinite(providedLon) &&
+    providedLat >= BBOX.latMin &&
+    providedLat <= BBOX.latMax &&
+    providedLon >= BBOX.lonMin &&
+    providedLon <= BBOX.lonMax
+  ) {
+    coords = { lat: providedLat, lon: providedLon }
+  } else {
+    try {
+      coords = await geocode(address)
+    } catch (error) {
+      skipped.push({ name, reason: `геокодер: ${error.message}` })
+      continue
+    }
   }
   if (!coords) {
     skipped.push({ name, reason: 'адрес не найден' })
@@ -140,7 +153,14 @@ for (const suggestion of approved) {
   while (places.some((place) => place.id === unique)) unique = `${id}-${n++}`
 
   const defaults = DEFAULTS[category]
-  const comment = String(suggestion.comment ?? '').replace(/\s+/g, ' ').trim().slice(0, 300)
+  const description = String(suggestion.description ?? suggestion.comment ?? '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 300)
+  const photo =
+    suggestion.photo && suggestion.consent && /^https?:\/\//i.test(suggestion.photo)
+      ? suggestion.photo
+      : `/cat-${category}.jpg`
   const place = {
     id: unique,
     category,
@@ -148,13 +168,14 @@ for (const suggestion of approved) {
     address,
     lat: Number(coords.lat.toFixed(6)),
     lon: Number(coords.lon.toFixed(6)),
-    photo: `/cat-${category}.jpg`,
-    description: comment.length >= 10 ? comment : `${name} — ${defaults.label} в Москве.`,
+    photo,
+    description: description.length >= 10 ? description : `${name} — ${defaults.label} в Москве.`,
     price: defaults.price,
     durationMin: defaults.durationMin,
     minAge: 0,
     kidsFriendly: true,
     indoor: defaults.indoor,
+    ...(suggestion.openingHours ? { openingHours: String(suggestion.openingHours).slice(0, 120) } : {}),
     ...(suggestion.website ? { website: suggestion.website } : {}),
     source: 'ugc',
     suggestionId: suggestion.id,

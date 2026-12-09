@@ -194,7 +194,7 @@ export default function Landing() {
         </p>
         <p>
           <Link to="/catalog">Каталог</Link> ·{' '}
-          <Link to="/suggest">Предложить место</Link> ·{' '}
+          <Link to="/add">Добавить место</Link> ·{' '}
           <Link to="/privacy">Политика конфиденциальности</Link>
         </p>
         <p>

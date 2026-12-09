@@ -14,7 +14,7 @@ import WordGame from '../pages/game/WordGame'
 import GameRating from '../pages/game/GameRating'
 import EpochsGame from '../pages/game/EpochsGame'
 import Epochs from '../pages/epochs/Epochs'
-import Suggest from '../pages/suggest/Suggest'
+import AddPlace from '../pages/suggest/AddPlace'
 import AdminSubmissions from '../pages/admin/AdminSubmissions'
 import NotFound from '../pages/not-found/NotFound'
 import PlaceDetail from '../pages/place/PlaceDetail'
@@ -46,7 +46,8 @@ export const routes: RouteObject[] = [
       { path: '/game/rating', element: <GameRating /> },
       { path: '/game/epochs', element: <EpochsGame /> },
       { path: '/epochs', element: <Epochs /> },
-      { path: '/suggest', element: <Suggest /> },
+      { path: '/add', element: <AddPlace /> },
+      { path: '/suggest', element: <Navigate to="/add" replace /> },
       { path: '/admin/submissions', element: <AdminSubmissions /> },
       { path: '/place/:id', element: <PlaceDetail /> },
       { path: '/app', element: <Navigate to="/places" replace /> },

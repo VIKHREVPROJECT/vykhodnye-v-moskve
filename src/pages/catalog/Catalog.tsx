@@ -69,6 +69,9 @@ export default function Catalog() {
       <p className="plan-link">
         <Link className="cta" to="/plan">
           Собрать план дня →
+        </Link>{' '}
+        <Link className="cta cta-secondary" to="/add">
+          Добавить место
         </Link>
       </p>
     </div>

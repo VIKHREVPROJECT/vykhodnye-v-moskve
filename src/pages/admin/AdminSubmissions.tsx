@@ -8,6 +8,10 @@ interface Suggestion {
   category: string
   address: string
   website?: string
+  description?: string
+  openingHours?: string
+  photo?: string
+  consent?: boolean
   comment?: string
   contact?: string
   status: string
@@ -145,7 +149,21 @@ export default function AdminSubmissions() {
                   </a>
                 </p>
               )}
-              {item.comment && <p className="suggestion-comment">{item.comment}</p>}
+              {item.openingHours && (
+                <p className="suggestion-meta">Часы: {item.openingHours}</p>
+              )}
+              {(item.description || item.comment) && (
+                <p className="suggestion-comment">{item.description ?? item.comment}</p>
+              )}
+              {item.photo && (
+                <p className="suggestion-meta">
+                  Фото:{' '}
+                  <a href={item.photo} target="_blank" rel="noreferrer">
+                    {item.photo}
+                  </a>{' '}
+                  {item.consent ? '(права подтверждены)' : '(права НЕ подтверждены)'}
+                </p>
+              )}
               {item.contact && <p className="suggestion-meta">Контакт: {item.contact}</p>}
               <p className="suggestion-meta">
                 {new Date(item.createdAt).toLocaleString('ru-RU')}
