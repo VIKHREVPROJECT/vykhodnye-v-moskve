@@ -87,6 +87,14 @@ const publicPlan = buildPlan({ ...base, placesCount: 3, transport: 'public' }, p
 const carPlan = buildPlan({ ...base, placesCount: 3, transport: 'car' }, places)
 check('личный транспорт быстрее общественного', carPlan.totalTravelMin <= publicPlan.totalTravelMin)
 
+const variant0 = buildPlan({ ...base, placesCount: 3, variant: 0 }, places)
+const variant1 = buildPlan({ ...base, placesCount: 3, variant: 1 }, places)
+check(
+  'вариант 1 — другие места',
+  variant0.slots.map((slot) => slot.place.id).join() !==
+    variant1.slots.map((slot) => slot.place.id).join(),
+)
+
 const visitedId = publicPlan.slots[0]?.place.id
 const afterVisit = buildPlan({ ...base, placesCount: 3, visited: [visitedId] }, places)
 check('посещённое место исключено из плана', !afterVisit.slots.some((slot) => slot.place.id === visitedId))

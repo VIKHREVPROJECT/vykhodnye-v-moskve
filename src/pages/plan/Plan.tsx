@@ -72,6 +72,7 @@ export default function Plan() {
   const [placesCount, setPlacesCount] = useState(3)
   const [visited, setVisited] = useState<string[]>([])
   const [refreshed, setRefreshed] = useState(false)
+  const [variant, setVariant] = useState(0)
 
   useEffect(() => {
     try {
@@ -112,7 +113,7 @@ export default function Plan() {
     )
   }
 
-  function buildCurrentPlan() {
+  function buildCurrentPlan(currentVariant = variant) {
     const kidsAges = kids
       .split(',')
       .map((s) => Number(s.trim()))
@@ -139,6 +140,7 @@ export default function Plan() {
         transport,
         placesCount,
         visited,
+        variant: currentVariant,
       },
       dataPlaces ?? [],
     ) as PlanResult
@@ -152,13 +154,16 @@ export default function Plan() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    buildCurrentPlan()
+    setVariant(0)
+    buildCurrentPlan(0)
     setRefreshed(false)
     setOpen(false)
   }
 
   function refreshRoutes() {
-    buildCurrentPlan()
+    const next = variant + 1
+    setVariant(next)
+    buildCurrentPlan(next)
     setRefreshed(true)
   }
 
@@ -234,7 +239,8 @@ export default function Plan() {
           </div>
           {refreshed && (
             <p className="plan-refresh-note">
-              Маршрут обновлён с учётом транспорта и посещённых мест.
+              Маршрут обновлён: вариант {variant + 1}, другие места
+              вместо прежних. Посещённые и транспорт учтены.
             </p>
           )}
 

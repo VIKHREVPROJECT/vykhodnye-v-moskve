@@ -188,6 +188,9 @@ export function buildPlan(profile, places) {
   const slotLen = Math.floor(totalMin / slotCount)
   const transport = profile.transport === 'car' ? 'car' : 'public'
   const visited = new Set(profile.visited ?? [])
+  // Вариант плана: 0 — лучший, 1–4 — следующие по скору. «Обновить маршруты»
+  // увеличивает variant и автоматически показывает другие места.
+  const variant = Math.max(0, Number(profile.variant) || 0)
 
   const interests = profile.interests ?? []
   const kidsAges = profile.kidsAges ?? []
@@ -247,7 +250,9 @@ export function buildPlan(profile, places) {
       .sort((a, b) => b.score - a.score)
 
     const feasible = candidates.filter((c) => c.feasible)
-    const best = (feasible.length > 0 ? feasible : candidates)[0]
+    const pool = feasible.length > 0 ? feasible : candidates
+    const top = pool.slice(0, Math.min(5, pool.length))
+    const best = top[variant % Math.max(top.length, 1)]
     if (!best) continue
 
     const place = best.place
