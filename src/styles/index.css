@@ -2070,18 +2070,32 @@ body {
 /* ===== Игра: небо, колесо букв (редизайн по референсу) ===== */
 .game-sky {
   min-height: calc(100vh - 72px);
+  background: #fff;
+  padding: 16px 0 40px;
+}
+
+/* Фото — только в области игры, по бокам остаётся белый фон страницы. */
+.game-sky .app.game-word {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px 20px;
+  border-radius: 22px;
+  color: #fff;
   background:
     linear-gradient(180deg, rgba(8, 16, 38, 0.55) 0%, rgba(8, 16, 38, 0.78) 55%, rgba(8, 16, 38, 0.92) 100%),
     url('/game-bg.jpg') center / cover no-repeat;
-  color: #fff;
-  padding: 16px 0 48px;
+  box-shadow: 0 12px 34px rgba(15, 30, 60, 0.18);
 }
 
-.game-sky .app {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 16px;
-  color: #fff;
+@media (max-width: 520px) {
+  .game-sky {
+    padding: 10px 0 24px;
+  }
+
+  .game-sky .app.game-word {
+    padding: 14px 12px 16px;
+    border-radius: 18px;
+  }
 }
 
 .game-topbar {
