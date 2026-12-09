@@ -36,13 +36,22 @@ export default function Game() {
       </Link>
 
       <header className="game-hero">
-        <span className="game-badge">Раздел в разработке</span>
+        <span className="game-badge">Первый режим уже доступен</span>
         <h1>Исследователь города</h1>
         <p className="game-lead">
-          Короткие квизы о Москве: 1–3 минуты, с телефона, без регистрации.
-          Очки и уровни, карточка результата для друзей и рейтинг — впереди.
+          «Собери слово» уже играется: 10 слов за 1–2 минуты, очки, серии и
+          уровни. Остальные режимы и рейтинг — в разработке.
         </p>
       </header>
+
+      <div className="game-actions game-actions--hero">
+        <Link className="cta" to="/game/word">
+          Играть в «Собери слово» →
+        </Link>
+        <Link className="cta-secondary" to="/plan">
+          Пока собрать план дня
+        </Link>
+      </div>
 
       <section className="landing-section">
         <h2>Что будет в игре</h2>
@@ -68,11 +77,11 @@ export default function Game() {
           <li>
             <span>3</span> Вопросы и движок квиза — в работе
           </li>
-          <li>
-            <span>4</span> Карточка результата и шеринг
+          <li className="done">
+            <span>4</span> Карточка результата и шеринг — готово
           </li>
           <li>
-            <span>5</span> Рейтинг и бейджи (после пилота)
+            <span>5</span> Рейтинг и бейджи — после пилота
           </li>
         </ol>
       </section>

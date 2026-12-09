@@ -24,4 +24,7 @@ jobs:
       - name: Check docs
         run: pnpm run check:docs
 
+      - name: Validate game questions
+        run: pnpm run validate:game
+
       - run: pnpm run build

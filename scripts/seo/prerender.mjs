@@ -242,6 +242,13 @@ const simple = [
       'Квизы о Москве на 1–3 минуты: «Собери слово», «В какой Москве ты родился», литературный квиз и необычные места. Раздел в разработке.',
   },
   {
+    urlPath: '/game/word',
+    file: 'game/word.html',
+    title: 'Собери слово — игра «Исследователь города» | Выходные в Москве',
+    description:
+      'Соберите название московского места из перемешанных букв: 10 слов, 1–2 минуты, очки и уровни. Игра «Исследователь города».',
+  },
+  {
     urlPath: '/suggest',
     file: 'suggest.html',
     title: 'Предложить место — добавьте место в базу | Выходные в Москве',
@@ -344,6 +351,7 @@ const sitemapUrls = [
   { loc: `${SITE}/places`, priority: '0.8', changefreq: 'weekly' },
   { loc: `${SITE}/plan`, priority: '0.8', changefreq: 'weekly' },
   { loc: `${SITE}/game`, priority: '0.5', changefreq: 'monthly' },
+  { loc: `${SITE}/game/word`, priority: '0.7', changefreq: 'monthly' },
   { loc: `${SITE}/suggest`, priority: '0.4', changefreq: 'monthly' },
   { loc: `${SITE}/feedback`, priority: '0.3', changefreq: 'monthly' },
   { loc: `${SITE}/privacy`, priority: '0.2', changefreq: 'yearly' },

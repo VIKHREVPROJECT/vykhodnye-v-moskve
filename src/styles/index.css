@@ -1821,3 +1821,159 @@ body {
   gap: 10px;
   margin-top: 10px;
 }
+
+/* ===== Игра «Собери слово» (/game/word) ===== */
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.game-actions--hero {
+  margin: 16px 0 8px;
+}
+
+.game-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.game-score {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.game-streak {
+  background: #fff3e0;
+  border-radius: 999px;
+  padding: 2px 10px;
+  color: #b26a00;
+}
+
+.game-progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.game-progress-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.game-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.game-rules {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.letter-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.letter-tile {
+  width: 40px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #eef2f7;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.game-form .field {
+  margin-bottom: 12px;
+}
+
+.game-hint {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid #f0b429;
+  background: #fff8e6;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.game-feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.game-feedback.is-correct {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+}
+
+.game-feedback.is-wrong {
+  background: #fdecea;
+  border: 1px solid #f5b5ae;
+}
+
+.game-feedback-title {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.game-skip {
+  background: none;
+  border: none;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.game-result {
+  text-align: center;
+}
+
+.game-result-label {
+  color: var(--muted);
+  margin: 0;
+}
+
+.game-result h1 {
+  margin: 4px 0;
+}
+
+.game-result-score {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 8px 0;
+}
+
+.game-result .game-actions {
+  justify-content: center;
+  margin: 14px 0;
+}
+
+.game-canvas {
+  display: none;
+}

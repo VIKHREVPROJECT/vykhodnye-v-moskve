@@ -7,8 +7,9 @@
 - Сайт: **https://weekendmos.ru** (HTTPS, домен до 07.12.2027)
 - VPS: `194.226.124.172`, Ubuntu 26.04, Docker (web / api / caddy)
 - Проект на сервере: `/opt/vykhodnye-v-moskve`
-- **Прод обновлён 08.12.2026** (`ca40f42`): 640 страниц с prerender,
-  sitemap 639 URL, часы 384/632, работают `/catalog`, `/game` и `/place/*`.
+- **Прод обновлён 09.12.2026** (`6f878ac` + игра): 644 страницы с prerender,
+  sitemap 641 URL, часы 384/632, работают `/catalog`, `/game`, `/game/word`
+  и `/place/*`.
 
 ## Данные
 
@@ -25,12 +26,14 @@
 - План: кино/театры вечером, музеи/парки днём; подписи по времени.
 - Фото: исправлены чужие заглушки, дозаполнено 7 реальных.
 - Описания: убраны 163 «пустышки».
-- **Prerender (SSR)**: 639 статических страниц — `/`, `/catalog`, `/places`,
-  `/plan`, `/feedback`, `/privacy` и **632 карточки `/place/<id>/`**; у каждой
-  свой title/description/canonical/JSON-LD; sitemap — 638 URL.
+- **Prerender (SSR)**: 644 статических страницы — `/`, `/catalog`, `/places`,
+  `/plan`, `/game`, `/game/word`, `/suggest`, `/feedback`, `/privacy` и
+  **632 карточки `/place/<id>/`**; у каждой свой title/description/canonical/
+  JSON-LD; sitemap — 641 URL.
 - Каталог `/catalog` со всеми местами и перелинковкой на карточки.
-- Игра «Исследователь города»: страница `/game` «в разработке» + план
-  [game-plan.md](game-plan.md).
+- Игра «Исследователь города»: **режим «Собери слово» (`/game/word`)** —
+  12 вопросов, очки/серии/уровни, результат и карточка-шеринг; остальные
+  режимы — по плану [game-plan.md](game-plan.md).
 - UGC: форма `/suggest`, API заявок и модерация `/admin/submissions` под
   `ADMIN_TOKEN` (хранение — volume `feedback_data`).
 - **Архитектура**: `src/{app,pages,features,shared,styles}`, сервер разбит на
