@@ -186,109 +186,20 @@ addPage({
   url: `${SITE}/`,
   urlPath: '/',
   file: 'index.html',
-  title: 'Выходные в Москве — маршрут и места',
+  title: 'AI-гид по Москве — куда сходить и что посмотреть | Выходные в Москве',
   description:
-    'Сервис планирования выходных в Москве: подбор музеев, галерей, театров, кино, парков и активного отдыха, персональный план дня и карта маршрута.',
+    'AI-гид по Москве: опишите компанию, бюджет и интересы — подберём места из базы 632 мест, объясним выбор и соберём маршрут на день.',
   type: 'website',
 })
 
-// Каталог
-addPage({
-  url: `${SITE}/catalog`,
-  urlPath: '/catalog',
-  file: 'catalog.html',
-  title: 'Все места Москвы — каталог | Выходные в Москве',
-  description:
-    'Каталог мест Москвы: музеи, галереи, театры, кинотеатры, парки и активный отдых — с адресами, часами работы и ценами.',
-  type: 'website',
-  seed: { list: places, full: true },
-  jsonLd: [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Места Москвы',
-      numberOfItems: places.length,
-      itemListElement: places.map((place, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: place.name,
-        url: `${SITE}/place/${place.id}/`,
-      })),
-    },
-  ],
-})
-
-// SPA-страницы
+// AI-гид: умная форма и приватность.
 const simple = [
-  {
-    urlPath: '/places',
-    file: 'places.html',
-    title: 'Список мест Москвы | Выходные в Москве',
-    description:
-      'Все места ЦАО по категориям: музеи, галереи, театры, кино, парки и активный отдых — с адресами и картой.',
-  },
   {
     urlPath: '/plan',
     file: 'plan.html',
-    title: 'План дня в Москве | Выходные в Москве',
+    title: 'AI-гид по Москве — подбор мест и маршрута | Выходные в Москве',
     description:
-      'Соберите план дня: формат отдыха, возраст, бюджет и время — сервис расставит места по утру, дню и вечеру.',
-  },
-  {
-    urlPath: '/game',
-    file: 'game.html',
-    title: 'Игра «Исследователь города» — скоро | Выходные в Москве',
-    description:
-      'Квизы о Москве на 1–3 минуты: «Собери слово», «В какой Москве ты родился», литературный квиз и необычные места. Раздел в разработке.',
-  },
-  {
-    urlPath: '/game/word',
-    file: 'game/word.html',
-    title: 'Собери слово — игра «Исследователь города» | Выходные в Москве',
-    description:
-      'Проведите пальцем по буквам и соберите название московского места: 12 слов от коротких к длинным, 2–3 минуты, очки и уровни. Игра «Исследователь города».',
-  },
-  {
-    urlPath: '/epochs',
-    file: 'epochs.html',
-    title: 'Эпохи Москвы — история города по периодам | Выходные в Москве',
-    description:
-      'Семь эпох Москвы: от первого упоминания в 1147 году до современного мегаполиса. Кратко о событиях, зданиях и людях каждого периода.',
-  },
-  {
-    urlPath: '/game/epochs',
-    file: 'game/epochs.html',
-    title: 'Квиз «Эпохи Москвы» — угадайте период | Выходные в Москве',
-    description:
-      'Восемь событий из истории Москвы — определите, к какой эпохе они относятся. Квиз с фактами и объяснениями.',
-  },
-  {
-    urlPath: '/game/rating',
-    file: 'game/rating.html',
-    title: 'Рейтинг игры «Исследователь города» | Выходные в Москве',
-    description:
-      'Лучшие результаты в игре «Собери слово»: рейтинг за неделю и за всё время. Сыграйте раунд и попробуйте побить.',
-  },
-  {
-    urlPath: '/add',
-    file: 'add.html',
-    title: 'Добавить место в каталог | Выходные в Москве',
-    description:
-      'Добавьте музей, парк или театр в каталог «Выходных в Москве»: адрес, часы, описание и фото с подтверждением прав.',
-  },
-  {
-    urlPath: '/admin/submissions',
-    file: 'admin/submissions.html',
-    title: 'Модерация заявок | Выходные в Москве',
-    description: 'Служебная страница модерации заявок на места.',
-    robots: 'noindex, nofollow',
-  },
-  {
-    urlPath: '/feedback',
-    file: 'feedback.html',
-    title: 'Оставить отзыв | Выходные в Москве',
-    description:
-      'Расскажите, каким получился план выходных: что понравилось, что улучшить. Отзыв помогает сделать сервис лучше.',
+      'Опишите компанию, бюджет, район и интересы — гид подберёт места из базы 632 мест, объяснит выбор и соберёт маршрут на день.',
   },
   {
     urlPath: '/privacy',
@@ -296,13 +207,6 @@ const simple = [
     title: 'Политика конфиденциальности | Выходные в Москве',
     description:
       'Как сервис «Выходные в Москве» обрабатывает персональные данные: цели, состав данных, сроки и права пользователя.',
-  },
-  {
-    urlPath: '/report',
-    file: 'report.html',
-    title: 'Отчёт по отзывам | Выходные в Москве',
-    description: 'Сводный отчёт по отзывам сервиса «Выходные в Москве».',
-    robots: 'noindex, nofollow',
   },
 ]
 
@@ -316,12 +220,8 @@ for (const page of simple) {
     type: 'website',
     robots: page.robots,
     canonical: page.canonical,
-    // Формам нужны места сразу: иначе план пишет «Загружаем базу…» —
-    // это дёргало бы пользователя и ухудшало первый рендер.
-    seed:
-      page.urlPath === '/places' || page.urlPath === '/plan'
-        ? { list: places, full: true }
-        : null,
+    // Форме нужны места сразу: иначе план пишет «Загружаем базу…».
+    seed: page.urlPath === '/plan' ? { list: places, full: true } : null,
   })
 }
 
@@ -368,16 +268,7 @@ for (const page of pages) {
 // ---------------------------------------------------------------- sitemap
 const sitemapUrls = [
   { loc: `${SITE}/`, priority: '1.0', changefreq: 'weekly' },
-  { loc: `${SITE}/catalog`, priority: '0.9', changefreq: 'weekly' },
-  { loc: `${SITE}/places`, priority: '0.8', changefreq: 'weekly' },
-  { loc: `${SITE}/plan`, priority: '0.8', changefreq: 'weekly' },
-  { loc: `${SITE}/game`, priority: '0.5', changefreq: 'monthly' },
-  { loc: `${SITE}/game/word`, priority: '0.7', changefreq: 'weekly' },
-  { loc: `${SITE}/game/rating`, priority: '0.5', changefreq: 'weekly' },
-  { loc: `${SITE}/epochs`, priority: '0.6', changefreq: 'monthly' },
-  { loc: `${SITE}/game/epochs`, priority: '0.6', changefreq: 'monthly' },
-  { loc: `${SITE}/add`, priority: '0.4', changefreq: 'monthly' },
-  { loc: `${SITE}/feedback`, priority: '0.3', changefreq: 'monthly' },
+  { loc: `${SITE}/plan`, priority: '0.9', changefreq: 'weekly' },
   { loc: `${SITE}/privacy`, priority: '0.2', changefreq: 'yearly' },
   ...places.map((place) => ({
     loc: `${SITE}/place/${place.id}/`,

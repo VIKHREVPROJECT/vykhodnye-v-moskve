@@ -2746,3 +2746,32 @@ body {
 .game-start-name {
   margin: 14px 0 6px;
 }
+
+/* AI-гид: факторы подбора */
+.ai-factors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.ai-factors li {
+  background: #eef2f7;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.ai-cta {
+  background: #fff6f6;
+  border: 1px solid #f0d4d4;
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+
+.ai-cta h2 {
+  margin-top: 0;
+}

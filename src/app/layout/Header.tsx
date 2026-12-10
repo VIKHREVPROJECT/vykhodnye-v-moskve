@@ -2,11 +2,8 @@ import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 
 const links = [
-  { to: '/', label: 'Главная', end: true },
-  { to: '/places', label: 'Список мест' },
-  { to: '/game', label: 'Игра' },
+  { to: '/', label: 'AI-гид', end: true },
   { to: '/plan', label: 'Подбор' },
-  { to: '/feedback', label: 'Отзыв' },
 ]
 
 export default function Header() {

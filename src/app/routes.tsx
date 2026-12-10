@@ -3,19 +3,8 @@ import { Navigate, Outlet } from 'react-router-dom'
 import Header from './layout/Header'
 import Analytics from '../features/analytics/Analytics'
 import Landing from '../pages/home/Landing'
-import PlacesList from '../pages/places/PlacesList'
 import Plan from '../pages/plan/Plan'
-import Feedback from '../pages/feedback/Feedback'
-import Report from '../pages/report/Report'
 import Privacy from '../pages/privacy/Privacy'
-import Catalog from '../pages/catalog/Catalog'
-import Game from '../pages/game/Game'
-import WordGame from '../pages/game/WordGame'
-import GameRating from '../pages/game/GameRating'
-import EpochsGame from '../pages/game/EpochsGame'
-import Epochs from '../pages/epochs/Epochs'
-import AddPlace from '../pages/suggest/AddPlace'
-import AdminSubmissions from '../pages/admin/AdminSubmissions'
 import NotFound from '../pages/not-found/NotFound'
 import PlaceDetail from '../pages/place/PlaceDetail'
 
@@ -29,28 +18,26 @@ function Layout() {
   )
 }
 
-// Один список маршрутов для клиента (BrowserRouter) и для prerender (SSR).
+// AI-гид: только подбор, карточки мест и приватность. Старые разделы
+// перенаправляем на главную, чтобы внешние ссылки не ломались.
 export const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
       { path: '/', element: <Landing /> },
-      { path: '/places', element: <PlacesList /> },
       { path: '/plan', element: <Plan /> },
-      { path: '/feedback', element: <Feedback /> },
-      { path: '/report', element: <Report /> },
       { path: '/privacy', element: <Privacy /> },
-      { path: '/catalog', element: <Catalog /> },
-      { path: '/game', element: <Game /> },
-      { path: '/game/word', element: <WordGame /> },
-      { path: '/game/rating', element: <GameRating /> },
-      { path: '/game/epochs', element: <EpochsGame /> },
-      { path: '/epochs', element: <Epochs /> },
-      { path: '/add', element: <AddPlace /> },
-      { path: '/suggest', element: <Navigate to="/add" replace /> },
-      { path: '/admin/submissions', element: <AdminSubmissions /> },
       { path: '/place/:id', element: <PlaceDetail /> },
-      { path: '/app', element: <Navigate to="/places" replace /> },
+      { path: '/places', element: <Navigate to="/" replace /> },
+      { path: '/catalog', element: <Navigate to="/" replace /> },
+      { path: '/game/*', element: <Navigate to="/" replace /> },
+      { path: '/epochs', element: <Navigate to="/" replace /> },
+      { path: '/add', element: <Navigate to="/" replace /> },
+      { path: '/suggest', element: <Navigate to="/" replace /> },
+      { path: '/feedback', element: <Navigate to="/" replace /> },
+      { path: '/report', element: <Navigate to="/" replace /> },
+      { path: '/admin/submissions', element: <Navigate to="/" replace /> },
+      { path: '/app', element: <Navigate to="/" replace /> },
       { path: '*', element: <NotFound /> },
     ],
   },

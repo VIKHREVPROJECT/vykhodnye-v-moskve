@@ -1,27 +1,22 @@
 # Выходные в Москве
 
-Сервис, который помогает спланировать выходные в Москве: места по категориям,
-готовый план дня с маршрутом и картой. Живёт на **https://weekendmos.ru**.
+AI-гид по Москве: описываете компанию, бюджет и интересы — подбираем места,
+объясняем выбор и собираем маршрут дня. Живёт на **https://weekendmos.ru**.
 
 ## Статус
 
-🟢 **Работает на проде.** 632 места, 647 статических страниц (prerender),
-sitemap — 644 URL. Учебный проект VIKHREVPROJECT.
+🟢 **Работает на проде.** 632 места, 636 статических страниц (prerender),
+sitemap — 635 URL. Учебный проект VIKHREVPROJECT.
 
 ## Что внутри
 
 - **632 места** — музеи, галереи, театры, кино, парки, активный отдых;
   у 384 есть часы работы, у 538 — сайты.
-- **План дня** — опросник (формат, возраст, бюджет, время) → маршрут
-  «утро → день → вечер» с картой Яндекс.Карт и альтернативами.
-- **Каталог** [`/catalog`](https://weekendmos.ru/catalog) — все места по
-  категориям со ссылками на карточки.
+- **AI-гид** — умная форма (компания, возраст, бюджет, район, интересы,
+  транспорт) → места с объяснением и маршрут «утро → день → вечер» с картой.
 - **Карточки мест** `/place/<id>/` — адрес, часы, цена, сайт, карта; у каждой
   свой title, description, canonical и JSON-LD.
-- **Игра «Исследователь города»** — режим «Собери слово» уже играется
-  (`/game/word`) с рейтингом, квиз «Эпохи Москвы» (`/game/epochs`), остальные режимы в разработке; план —
-  [docs/game-plan.md](docs/game-plan.md).
-- **Prerender** — 647 HTML-страниц собираются в `pnpm run build`
+- **Prerender** — 636 HTML-страниц собираются в `pnpm run build`
   (`react-dom/server`, гидратация на клиенте).
 - **Недельное обновление** — GitHub Actions.
 
@@ -36,7 +31,7 @@ sitemap — 644 URL. Учебный проект VIKHREVPROJECT.
 - `data/places.json` — база мест (632).
 - `src/app/` — вход, роутер, layout; `src/pages/` — страницы; `src/features/` —
   данные, план, карта, шаринг; `src/shared/` — типы и справочники.
-- `server/` — API: `http`, `feedback`, `suggestions`.
+- `server/` — API-заглушка (`/api/health`), место под LLM-эндпоинт.
 - `scripts/{data,seo,ops,dev}` + `scripts/lib` — парсер, prerender, бэкапы,
   проверки.
 - `docker/` — nginx + Caddy (HTTPS), `docker-compose.yml`.
@@ -48,7 +43,7 @@ sitemap — 644 URL. Учебный проект VIKHREVPROJECT.
 pnpm install
 pnpm run dev      # http://localhost:5173
 pnpm run build    # tsc + vite build + prerender
-pnpm run api      # API отзывов, http://localhost:3001
+pnpm run api      # API-заглушка, http://localhost:3001
 ```
 
 Данные:
@@ -64,7 +59,7 @@ node scripts/seo/prerender.mjs                # только prerender (посл
 - [Состояние проекта](docs/status.md) — что готово и что дальше
 - [Доска проекта](docs/project-board.md)
 - [Ограничения](docs/limitations.md)
-- [План игры](docs/game-plan.md)
+- [AI-гид](docs/ai-guide-plan.md)
 - [Аудит безопасности](docs/security-audit.md)
 - [Changelog](CHANGELOG.md)
 
