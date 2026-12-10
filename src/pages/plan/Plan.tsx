@@ -16,6 +16,7 @@ interface PlanSlot {
   etaFromPreviousMin: number
   price: number
   notes: string[]
+  reasons?: string[]
   alternatives: Place[]
 }
 
@@ -280,6 +281,9 @@ export default function Plan() {
                         {slot.notes.map((note) => (
                           <span key={note} className="plan-note">{note}</span>
                         ))}
+                        {slot.reasons && slot.reasons.length > 0 && (
+                          <span className="plan-why">{slot.reasons.join(' · ')}</span>
+                        )}
                       </div>
                     </div>
                   </button>

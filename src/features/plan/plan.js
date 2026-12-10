@@ -263,6 +263,14 @@ export function buildPlan(profile, places) {
     if (place.minAge > ageLimit) notes.push(`Рекомендовано ${place.minAge}+`)
     if (best.open === null) notes.push('Часы уточните')
 
+    const reasons = []
+    if (interests.includes(place.category)) reasons.push('в ваших интересах')
+    if (profile.company === 'family' && place.kidsFriendly) reasons.push('подходит с детьми')
+    if (best.eta <= profile.maxTravelMin) reasons.push('недалеко от старта')
+    if (place.price === 0) reasons.push('бесплатно')
+    else if ((place.price ?? 0) <= budgetLeft) reasons.push('вписывается в бюджет')
+    if (reasons.length === 0) reasons.push('хорошо вписывается в маршрут')
+
     slots.push({
       period: period.key,
       label: labelForStart(startAt),
@@ -272,6 +280,7 @@ export function buildPlan(profile, places) {
       etaFromPreviousMin: best.eta,
       price: place.price ?? 0,
       notes,
+      reasons,
       alternatives: candidates
         .filter((candidate) => candidate.place.id !== place.id)
         .slice(0, 5)
