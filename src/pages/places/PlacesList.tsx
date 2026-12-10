@@ -129,6 +129,12 @@ function PlacesList() {
                     <span className="badge">{categoryLabel(p.category)}</span>
                   </div>
                   {p.description && <p className="place-description">{p.description}</p>}
+                  {p.sourceUrl && (
+                    <p className="photo-credit">
+                      Материалы: «Узнай Москву» · CC BY 3.0
+                      {p.photoCredit ? ` · фото: ${p.photoCredit}` : ''}
+                    </p>
+                  )}
                   {p.address && <div className="place-address">{p.address}</div>}
                   {(p.price !== undefined ||
                     p.durationMin !== undefined ||

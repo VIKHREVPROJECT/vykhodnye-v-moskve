@@ -41,6 +41,10 @@
       "openingHours": { "type": "string" },
       "website": { "type": "string" },
       "source": { "type": "string" },
+      "sourceUrl": { "type": "string" },
+      "license": { "type": "string" },
+      "photoCredit": { "type": "string" },
+      "umSlug": { "type": "string" },
       "estimatedFields": { "type": "array", "items": { "type": "string" } }
     }
   }

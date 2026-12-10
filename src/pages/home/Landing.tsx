@@ -71,7 +71,11 @@ export default function Landing() {
       <footer className="landing-footer">
         <p>
           Данные — OpenStreetMap (Overpass API), открытые данные Москвы
-          (data.mos.ru) и Wikimedia Commons.
+          (data.mos.ru), Wikimedia Commons и{' '}
+          <a href="https://um.mos.ru/" target="_blank" rel="noreferrer">
+            «Узнай Москву»
+          </a>{' '}
+          (CC BY 3.0).
         </p>
         <p>
           <Link to="/privacy">Политика конфиденциальности</Link> ·{' '}

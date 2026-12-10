@@ -28,6 +28,10 @@ export interface Place {
   kidsFriendly?: boolean
   indoor?: boolean
   openingHours?: string
+  sourceUrl?: string
+  license?: string
+  photoCredit?: string
+  umSlug?: string
 }
 
 export interface Category {

@@ -86,6 +86,16 @@ export default function PlaceDetail() {
         )}
 
         {place.description && <p className="place-description">{place.description}</p>}
+        {place.sourceUrl && (
+          <p className="photo-credit">
+            Материалы:{' '}
+            <a href={place.sourceUrl} target="_blank" rel="noreferrer">
+              «Узнай Москву»
+            </a>{' '}
+            · CC BY 3.0
+            {place.photoCredit ? ` · фото: ${place.photoCredit}` : ''}
+          </p>
+        )}
 
         <dl className="place-facts">
           {facts.map(([term, value]) => (

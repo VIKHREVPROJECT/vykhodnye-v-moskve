@@ -19,6 +19,7 @@ const arg = (name, fallback) => {
 }
 const LIMIT = Math.max(1, Number(arg('limit', '20')) || 20)
 const OUT = arg('out', '/tmp/um-museums.json')
+const BBOX = { latMin: 55.1, latMax: 56.1, lonMin: 36.8, lonMax: 38.0 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -71,6 +72,13 @@ function parsePrice(text) {
   return Math.min(...numbers)
 }
 
+function cleanHours(raw) {
+  let text = stripHtml(raw)
+  const cut = text.search(/Как добраться|Расположение|Адрес/i)
+  if (cut > 0) text = text.slice(0, cut)
+  return text.replace(/\n+/g, '; ').replace(/\s+/g, ' ').trim().slice(0, 220)
+}
+
 function parseDuration(text) {
   const match = text.match(/(\d{2,3})\s*минут/i)
   if (match) return Math.max(30, Number(match[1]))
@@ -118,11 +126,22 @@ for (const slug of slubs) {
       noCoords += 1
       continue
     }
+    if (
+      lat < BBOX.latMin ||
+      lat > BBOX.latMax ||
+      lon < BBOX.lonMin ||
+      lon > BBOX.lonMax ||
+      !item.name ||
+      !item.address
+    ) {
+      noCoords += 1
+      continue
+    }
     const images = (item.mediaFiles?.images ?? [])
       .filter((image) => image.active !== false && image.file)
       .map((image) => `https://um.mos.ru${image.file}`)
     const photo = images[0] ?? ''
-    const hours = stripHtml(item.workingHours).slice(0, 500)
+    const hours = cleanHours(item.workingHours)
     const priceText = stripHtml(item.price)
     const price = parsePrice(priceText)
     const duration = parseDuration(priceText || hours)
@@ -131,17 +150,20 @@ for (const slug of slubs) {
     ).slice(0, 400)
 
     const existing = places.find((place) => {
+      const distance = distanceKm(lat, lon, place.lat, place.lon)
       const a = tokens(place.name)
       const b = tokens(item.name)
       const nameSimilar =
-        a.size && b.size
+        a.size >= 2 && b.size >= 2
           ? [...a].filter((word) => b.has(word)).length / Math.min(a.size, b.size) >= 0.7
           : false
-      // Музей в том же здании, что галерея/клуб, — это другое место:
-      // по координатам склеиваем только музеи.
+      const exactName = norm(place.name) === norm(item.name)
+      // Музей в том же здании, что галерея/клуб, — другое место: по координатам
+      // склеиваем только музеи. Одинаковые названия в разных концах города — нет.
       return (
-        nameSimilar ||
-        (place.category === 'museum' && distanceKm(lat, lon, place.lat, place.lon) < 0.05)
+        (nameSimilar && distance < 2) ||
+        (exactName && distance < 5) ||
+        (place.category === 'museum' && distance < 0.05)
       )
     })
 

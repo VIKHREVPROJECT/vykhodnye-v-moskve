@@ -2780,3 +2780,13 @@ body {
   color: #2e7d32;
   font-size: 13px;
 }
+
+.photo-credit {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.photo-credit a {
+  color: inherit;
+}
