@@ -46,6 +46,19 @@ curl -i -X POST .../api/feedback -d '{oops'                  # 400
 - Остаточный риск: раунды хранятся в памяти (сбрасываются при рестарте API),
   накрутка в пределах лимитов возможна — закрываем SQLite/подписью позже.
 
+## Повторная проверка AI-гида — 14.12.2026
+
+- Побочные API (`/api/feedback`, `/api/suggestions`, `/api/game/*`) удалены — 404;
+  остался только `/api/health` (200, без данных).
+- Служебные пути `/data/`, `/server/`, `/package.json`, `/.env`, `/.git/config`,
+  sourcemap — 404.
+- Бандл проверен: секретов/токенов нет (совпадение `password` — внутренности React).
+- TLS: Let's Encrypt, до 07.03.2027; HSTS, X-Frame-Options, nosniff,
+  Referrer-Policy включены.
+- Добавлены `Permissions-Policy` и `Cross-Origin-Opener-Policy`.
+- Остаточные риски: CSP не задан (нужны nonce/хэши из-за prerender и Яндекс.Карт);
+  Вебмастер/GSC и защита ветки — вне репозитория.
+
 ## Рекомендации (в настройках GitHub, вне репозитория)
 
 - Включить **Secret scanning** и **Dependabot alerts** (Settings → Code security).

@@ -1701,11 +1701,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://weekendmos.ru/place/park-природный-заказник-воробьевы-горы/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://weekendmos.ru/place/museum-московский-зоопарк/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -4292,11 +4287,6 @@
   </url>
   <url>
     <loc>https://weekendmos.ru/place/um-muzey-usadba-kuskovo-/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://weekendmos.ru/place/um-muzeyno-vystavochnyy-tsentr-dacha/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
