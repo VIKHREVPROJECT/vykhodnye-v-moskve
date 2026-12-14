@@ -7,7 +7,7 @@
 - Сайт: **https://weekendmos.ru** (HTTPS, домен до 07.12.2027)
 - VPS: `194.226.124.172`, Ubuntu 26.04, Docker (web / api / caddy)
 - Проект на сервере: `/opt/vykhodnye-v-moskve`
-- **Прод обновлён 10.12.2026** (`1a156ce`): AI-гид; 865 страниц с prerender,
+- **Прод обновлён 14.12.2026** (`ffcb43c`): AI-гид; 865 страниц с prerender,
   sitemap 864 URL, работают `/`, `/plan`, `/place/*`, `/privacy`; старые разделы
   (`/game*`, `/catalog`, `/add`, `/feedback`, `/places`) — 301 на `/`.
 
