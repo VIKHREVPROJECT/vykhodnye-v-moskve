@@ -1,4 +1,4 @@
-name: Weekly data refresh
+name: Weekly data check
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   refresh:
@@ -18,29 +18,17 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Parse places (week includes opening hours)
-        run: node scripts/data/parse.mjs --all --limit 100
-
-      - name: Enrich photo galleries
-        run: node scripts/data/enrich-photos.mjs
-
+      # Автообновление базы отключено 14.12: старый parse.mjs перезаписывал
+      # data/places.json (329 вместо 861) и терял обогащение. Теперь — только
+      # проверка; безопасное слияние OSM/um.mos.ru добавим отдельным PR.
       - name: Validate data
         run: node scripts/data/validate-data.mjs
 
-      - name: Commit updated data
-        run: |
-          git config user.name "data-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/places.json public/places docs/reports
-          if git diff --staged --quiet; then
-            echo "Нет изменений — база уже актуальна"
-          else
-            git commit -m "chore: weekly data refresh"
-            git push
-          fi
+      - name: Plan engine tests
+        run: pnpm run test:plan

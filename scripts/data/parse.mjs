@@ -100,6 +100,20 @@ for (const category of categoryList) {
 }
 
 if (!dryRun) {
+  const force = args.includes('--force')
+  let existing = []
+  try {
+    existing = JSON.parse(await readFile(output, 'utf8'))
+  } catch {
+    existing = []
+  }
+  if (Array.isArray(existing) && existing.length > places.length && !force) {
+    console.error(
+      `Отказ: ${output} содержит ${existing.length} мест, а парсер собрал ${places.length}. ` +
+        'Запустите с --force, если действительно хотите заменить базу.',
+    )
+    process.exit(1)
+  }
   await writeJsonAtomic(output, places)
 }
 
