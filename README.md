@@ -1,43 +1,32 @@
-# Выходные в Москве
+# Выходные в Москве — AI-гид
 
-AI-гид по Москве: описываете компанию, бюджет и интересы — подбираем места,
-объясняем выбор и собираем маршрут дня. Живёт на **https://weekendmos.ru**.
+Сервис отвечает на вопрос «куда сходить в Москве?»: вы описываете компанию,
+бюджет и интересы — гид подбирает места, объясняет выбор и собирает маршрут
+дня с картой.
 
-## Статус
+**Прод:** https://weekendmos.ru · **Портфолио:** [docs/portfolio.md](docs/portfolio.md)
 
-🟢 **Работает на проде.** 861 место, 865 статических страниц (prerender),
-sitemap — 864 URL. Учебный проект VIKHREVPROJECT.
+![Главная](docs/portfolio/home-desktop.png)
 
-## Что внутри
+## Кейс
 
-- **861 место** — музеи, галереи, театры, кино, парки, активный отдых;
-  у 384 есть часы работы, у 538 — сайты.
-- **AI-гид** — умная форма (компания, возраст, бюджет, район, интересы,
-  транспорт) → места с объяснением и маршрут «утро → день → вечер» с картой.
-- **Карточки мест** `/place/<id>/` — адрес, часы, цена, сайт, карта; у каждой
-  свой title, description, canonical и JSON-LD.
-- **Prerender** — 636 HTML-страниц собираются в `pnpm run build`
-  (`react-dom/server`, гидратация на клиенте).
-- **Недельное обновление** — GitHub Actions.
+- **861 место** (музеи, галереи, театры, кино, парки, активный отдых),
+  621 с часами, 471 с реальным фото.
+- **AI-гид** `/plan`: компания, возраст, бюджет, интересы, транспорт, число мест,
+  «уже посетил» → маршрут «утро → день → вечер» с объяснениями и картой.
+- **Карточки мест** `/place/<id>/`: адрес, часы, цена, сайт, карта, JSON-LD,
+  атрибуция источников.
+- **865 статических страниц** (prerender), sitemap 864 URL.
+- Данные: OpenStreetMap (ODbL), data.mos.ru, Wikimedia Commons (CC),
+  «Узнай Москву» (CC BY 3.0).
 
-## Адрес
+## Стек
 
-- Прод: **https://weekendmos.ru**
-- Репозиторий: https://github.com/VIKHREVPROJECT/vykhodnye-v-moskve
+React 19 + Vite + TypeScript; Node.js (API-заглушка `/api/health`); nginx + Caddy;
+Docker Compose; GitHub Actions (check:docs, validate:game, test:plan, test:db,
+test:storage, build); SQLite-заготовка под профиль/LLM.
 
-## Структура
-
-- `docs/` — документы проекта (статус, доска, решения, игра, волонтёры).
-- `data/places.json` — база мест (632).
-- `src/app/` — вход, роутер, layout; `src/pages/` — страницы; `src/features/` —
-  данные, план, карта, шаринг; `src/shared/` — типы и справочники.
-- `server/` — API-заглушка (`/api/health`), место под LLM-эндпоинт.
-- `scripts/{data,seo,ops,dev}` + `scripts/lib` — парсер, prerender, бэкапы,
-  проверки.
-- `docker/` — nginx + Caddy (HTTPS), `docker-compose.yml`.
-- Подробно: [docs/architecture.md](docs/architecture.md).
-
-## Как запустить
+## Запуск
 
 ```bash
 pnpm install
@@ -49,20 +38,24 @@ pnpm run api      # API-заглушка, http://localhost:3001
 Данные:
 
 ```bash
-node scripts/data/parse.mjs --all --limit 10   # собрать места из OSM
-node scripts/data/validate-data.mjs            # проверить базу
-node scripts/seo/prerender.mjs                # только prerender (после vite build)
+node scripts/data/validate-data.mjs
+node scripts/data/audit-places.mjs
+node scripts/data/parse-um.mjs --limit=20
+node scripts/seo/prerender.mjs
 ```
 
 ## Документация
 
-- [Состояние проекта](docs/status.md) — что готово и что дальше
-- [Доска проекта](docs/project-board.md)
+- [Портфолио / кейс](docs/portfolio.md)
+- [Состояние проекта](docs/status.md)
+- [Архитектура](docs/architecture.md)
 - [Ограничения](docs/limitations.md)
-- [AI-гид](docs/ai-guide-plan.md)
+- [AI-гид: рамки](docs/ai-guide-plan.md)
+- [Обогащение базы](docs/data-enrichment-report.md)
 - [Аудит безопасности](docs/security-audit.md)
 - [Changelog](CHANGELOG.md)
 
 ## Лицензия
 
-MIT — см. [LICENSE](LICENSE).
+Код — MIT (см. [LICENSE](LICENSE)). Данные и фото — лицензии источников
+(ODbL, CC BY 3.0 и др.), указаны в карточках и `docs/limitations.md`.

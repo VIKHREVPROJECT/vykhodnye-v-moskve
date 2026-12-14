@@ -10,7 +10,7 @@ export default function Landing() {
     <div className="landing ai-landing">
       <header className="landing-hero">
         <div className="hero-content">
-          <span className="hero-badge">AI-гид · Москва · 632 места</span>
+          <span className="hero-badge">AI-гид · Москва · 861 место</span>
           <h1>Куда сходить в Москве?</h1>
           <p className="landing-tagline">
             Опишите, с кем идёте, сколько готовы потратить и что любите — гид

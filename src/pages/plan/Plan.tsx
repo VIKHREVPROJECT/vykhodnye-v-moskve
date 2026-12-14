@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { reachGoal } from '../../features/analytics/goals'
 import { Link } from 'react-router-dom'
 import { CATEGORIES, DISTRICTS } from '../../shared/data'
 import { buildPlan } from '../../features/plan/plan.js'
@@ -161,6 +162,7 @@ export default function Plan() {
     event.preventDefault()
     setVariant(0)
     buildCurrentPlan(0)
+    reachGoal('plan_build')
     setRefreshed(false)
     setOpen(false)
   }
@@ -169,6 +171,7 @@ export default function Plan() {
     const next = variant + 1
     setVariant(next)
     buildCurrentPlan(next)
+    reachGoal('plan_refresh')
     setRefreshed(true)
   }
 
