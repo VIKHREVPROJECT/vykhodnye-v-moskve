@@ -12,15 +12,27 @@ if (!keyFile) {
 }
 const key = await readFile(`public/${keyFile}`, 'utf8')
 const sitemap = await readFile('public/sitemap.xml', 'utf8')
-const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-const response = await fetch('https://api.indexnow.org/indexnow', {
-  method: 'POST',
-  headers: { 'content-type': 'application/json; charset=utf-8' },
-  body: JSON.stringify({
-    host,
-    key,
-    keyLocation: `https://${host}/${keyFile}`,
-    urlList,
-  }),
-})
-console.log(`IndexNow: ${response.status} ${response.statusText}; URL: ${urlList.length}; key: ${keyFile}`)
+const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) =>
+  encodeURI(match[1].replace(/&amp;/g, '&')),
+)
+const headers = {
+  'content-type': 'application/json; charset=utf-8',
+  'user-agent': 'vykhodnye-v-moskve/1.0 (SEO; github.com/VIKHREVPROJECT)',
+}
+let ok = 0
+for (let i = 0; i < urlList.length; i += 200) {
+  const chunk = urlList.slice(i, i + 200)
+  const response = await fetch('https://api.indexnow.org/indexnow', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      host,
+      key,
+      keyLocation: `https://${host}/${keyFile}`,
+      urlList: chunk,
+    }),
+  })
+  if (response.ok) ok += chunk.length
+  console.log(`IndexNow ${response.status}: ${chunk.length} URL`)
+}
+console.log(`Отправлено URL: ${ok} из ${urlList.length}; ключ: ${keyFile}`)
