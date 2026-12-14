@@ -77,7 +77,7 @@
 | OG-картинка 1200×630 | ✅ |
 | GitHub description/homepage/topics | ⏳ нужен доступ |
 | Мониторинг uptime (GitHub Actions каждые 30 мин) и бэкапы (git) | ✅ |
-| Поисковая индексация (Webmaster/GSC/IndexNow) | ⏳ 16.12 |
+| Поисковая индексация (Webmaster/GSC/IndexNow) | ⏳ 16.12; чек-лист [webmaster-checklist.md](webmaster-checklist.md) |
 | Анонс и первые отзывы | ⏳ |
 
 ## Блокеры

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.24.0] — 2026-12-14
+
+- **Sitemap/canonical**: 315 URL с кириллицей теперь percent-encoded — важно
+  для Яндекса/IndexNow.
+- Чек-лист Вебмастера: [docs/webmaster-checklist.md](docs/webmaster-checklist.md).
+- Отчёт Метрики 08–14.12 и инструкция по целям — docs/reports/,
+  docs/metrika-setup.md.
+- Портфолио: docs/portfolio.md, README, 5 скриншотов, OG 1200×630.
+- Приватность под AI-гид, uptime-workflow, meta/OG.
+
 ## [0.23.3] — 2026-12-14
 
 - **Персонализация**: тест H1–H4 пройден на сценариях (транспорт 25→20 мин,

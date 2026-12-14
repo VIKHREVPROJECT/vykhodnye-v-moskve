@@ -94,8 +94,11 @@ function applyHead(html, head) {
       `$1${head.type}$2`,
     )
 
-  const extras = [`<meta property="og:url" content="${head.url}" />`]
-  if (head.canonical) extras.unshift(`<link rel="canonical" href="${head.url}" />`)
+  // URL-кодируем: у части старых мест id с кириллицей, а sitemap/canonical
+  // должны содержать percent-encoded URL (RFC 3986).
+  const safeUrl = encodeURI(head.url)
+  const extras = [`<meta property="og:url" content="${safeUrl}" />`]
+  if (head.canonical) extras.unshift(`<link rel="canonical" href="${safeUrl}" />`)
   if (head.robots) extras.unshift(`<meta name="robots" content="${head.robots}" />`)
   if (head.blocks) extras.push(head.blocks)
 
@@ -282,7 +285,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemapUrls
   .map(
     (item) =>
-      `  <url>\n    <loc>${item.loc}</loc>\n    <changefreq>${item.changefreq}</changefreq>\n    <priority>${item.priority}</priority>\n  </url>`,
+      `  <url>\n    <loc>${encodeURI(item.loc)}</loc>\n    <changefreq>${item.changefreq}</changefreq>\n    <priority>${item.priority}</priority>\n  </url>`,
   )
   .join('\n')}
 </urlset>
