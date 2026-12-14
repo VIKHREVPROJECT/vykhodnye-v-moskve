@@ -1,0 +1,28 @@
+name: Uptime check
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check key pages
+        run: |
+          set -e
+          for url in \
+            https://weekendmos.ru/ \
+            https://weekendmos.ru/plan \
+            https://weekendmos.ru/privacy \
+            https://weekendmos.ru/api/health \
+            https://weekendmos.ru/place/um-bunker-muzey-podzemnaya-moskva/
+          do
+            code=$(curl -sS -o /dev/null -m 20 -w "%{http_code}" "$url")
+            echo "$url -> $code"
+            [ "$code" = "200" ]
+          done

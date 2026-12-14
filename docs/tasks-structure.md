@@ -74,9 +74,9 @@
 | Meta/OG под AI-гид, README и `docs/portfolio.md` | ✅ |
 | 5 скриншотов в `docs/portfolio/` | ✅ |
 | Цели Метрики `plan_build` / `plan_refresh` | ✅ в коде; настроить в кабинете |
-| OG-картинка 1200×630 | ⏳ |
+| OG-картинка 1200×630 | ✅ |
 | GitHub description/homepage/topics | ⏳ нужен доступ |
-| Мониторинг uptime и бэкапы | ⏳ до 18.12 |
+| Мониторинг uptime (GitHub Actions каждые 30 мин) и бэкапы (git) | ✅ |
 | Поисковая индексация (Webmaster/GSC/IndexNow) | ⏳ 16.12 |
 | Анонс и первые отзывы | ⏳ |
 
