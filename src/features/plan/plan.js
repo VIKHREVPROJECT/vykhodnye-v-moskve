@@ -188,6 +188,12 @@ export function buildPlan(profile, places) {
   const slotLen = Math.floor(totalMin / slotCount)
   const transport = profile.transport === 'car' ? 'car' : 'public'
   const visited = new Set(profile.visited ?? [])
+  const nowMs = Date.now()
+  const eventActive = (place) => {
+    if (place.eventEnd && Date.parse(place.eventEnd) < nowMs) return false
+    if (place.eventStart && Date.parse(place.eventStart) > nowMs) return false
+    return true
+  }
   // Вариант плана: 0 — лучший, 1–4 — следующие по скору. «Обновить маршруты»
   // увеличивает variant и автоматически показывает другие места.
   const variant = Math.max(0, Number(profile.variant) || 0)
@@ -219,6 +225,7 @@ export function buildPlan(profile, places) {
     const candidates = places
       .filter((place) => !chosen.has(place.id))
       .filter((place) => !visited.has(place.id))
+      .filter(eventActive)
       .filter(
         (place) => interests.length === 0 || interests.includes(place.category),
       )
@@ -297,6 +304,7 @@ export function buildPlan(profile, places) {
   const alternatives = places
     .filter((place) => !chosen.has(place.id))
     .filter((place) => !visited.has(place.id))
+    .filter(eventActive)
     .filter(
       (place) => interests.length === 0 || !interests.includes(place.category),
     )

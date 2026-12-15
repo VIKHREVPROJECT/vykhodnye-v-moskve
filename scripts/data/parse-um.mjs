@@ -126,6 +126,16 @@ for (const slug of slubs) {
       noCoords += 1
       continue
     }
+    const publishAt = item.publishAt ? Date.parse(item.publishAt) : null
+    const unpublishAt = item.unpublishAt ? Date.parse(item.unpublishAt) : null
+    if (unpublishAt && unpublishAt < Date.now()) {
+      noCoords += 1
+      continue
+    }
+    if (publishAt && unpublishAt && unpublishAt - publishAt < 7 * 24 * 60 * 60 * 1000) {
+      noCoords += 1
+      continue
+    }
     if (
       lat < BBOX.latMin ||
       lat > BBOX.latMax ||

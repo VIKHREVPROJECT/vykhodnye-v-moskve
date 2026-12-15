@@ -131,7 +131,8 @@ function PlacesList() {
                   {p.description && <p className="place-description">{p.description}</p>}
                   {p.sourceUrl && (
                     <p className="photo-credit">
-                      Материалы: «Узнай Москву» · CC BY 3.0
+                      Материалы: {p.source === 'kudamoscow.ru' ? 'kudamoscow.ru' : '«Узнай Москву»'}
+                      {p.license ? ` · ${p.license}` : ''}
                       {p.photoCredit ? ` · фото: ${p.photoCredit}` : ''}
                     </p>
                   )}
@@ -149,6 +150,7 @@ function PlacesList() {
                         <span>{p.minAge === 0 ? '0+' : `${p.minAge}+`}</span>
                       )}
                       {p.openingHours && <span>{p.openingHours}</span>}
+                      {p.eventEnd && <span>до {p.eventEnd}</span>}
                     </div>
                   )}
                   <div className="place-links">

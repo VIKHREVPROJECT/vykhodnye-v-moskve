@@ -45,6 +45,8 @@
       "license": { "type": "string" },
       "photoCredit": { "type": "string" },
       "umSlug": { "type": "string" },
+      "eventStart": { "type": "string" },
+      "eventEnd": { "type": "string" },
       "estimatedFields": { "type": "array", "items": { "type": "string" } }
     }
   }

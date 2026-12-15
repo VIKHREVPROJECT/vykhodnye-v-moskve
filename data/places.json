@@ -22224,5 +22224,30 @@
       "kidsFriendly",
       "indoor"
     ]
+  },
+  {
+    "id": "kuda-novogodnee-prikljuchenie-v-muzee-magii",
+    "category": "active",
+    "name": "Новогоднее приключение в Музее Магии",
+    "address": "Новый Арбат, 7с1",
+    "lat": 55.752651,
+    "lon": 37.574765,
+    "photo": "/cat-active.jpg",
+    "description": "Новогоднее приключение в Музее Магии — событие в Москве (26.12.2026 — 10.01.2027).",
+    "price": 1300,
+    "durationMin": 90,
+    "minAge": 0,
+    "kidsFriendly": true,
+    "indoor": true,
+    "eventStart": "2026-12-26",
+    "eventEnd": "2027-01-10",
+    "source": "kudamoscow.ru",
+    "sourceUrl": "https://kudamoscow.ru/event/novogodnee-prikljuchenie-v-muzee-magii/",
+    "estimatedFields": [
+      "minAge",
+      "kidsFriendly",
+      "indoor",
+      "durationMin"
+    ]
   }
 ]
