@@ -240,3 +240,19 @@ node scripts/data/merge-kudamoscow.mjs --preview=/tmp/kuda.json --apply
 либо сторонний провайдер с подходящими условиями.
 
 Проверки без сети: `node --test scripts/dev/test-parsers.mjs`.
+
+## 11. Дополнительно: полный OSM-обход (добавлено 15.12)
+
+- `scripts/data/parse-osm.mjs` → `node scripts/data/parse-osm.mjs --limit=5000`;
+  Overpass bbox Москвы: museum, gallery, theatre, cinema, park, active
+  (sports_centre/fitness_centre/stadium/swimming_pool/ice_rink).
+- Требования: имя, адрес (`addr:street`+`addr:housenumber`/`addr:full`),
+  координаты в bbox; `source: OpenStreetMap`, `license: ODbL`,
+  `sourceUrl` на OSM, `coordinatesSource: OpenStreetMap`.
+- Дедуп по id/sourceUrl, названию+адресу и `findPlace` (в том числе
+  кросс-категорийно — филиалы с одинаковым названием и разными адресами
+  допустимы, одинаковый адрес — дубль).
+- Без адреса/имени/координат — в отчёт, не в базу. Фото — заглушка категории.
+- `scripts/data/merge-osm.mjs --preview=/tmp/osm-places.json [--apply]`.
+- Результат 15.12: 6071 объект → 636 новых (3116 без адреса, 2056 без имени,
+  258 дублей); всего OSM 636.
