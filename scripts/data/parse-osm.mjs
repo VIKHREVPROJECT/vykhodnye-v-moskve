@@ -5,7 +5,7 @@
 //   node scripts/data/parse-osm.mjs --out=/tmp/osm-places.json --limit=5000
 import { readFile, writeFile } from 'node:fs/promises'
 import { createHttp } from '../lib/http.mjs'
-import { findPlace, normalize, validCoords, tidy } from '../lib/catalog-parser.mjs'
+import { findPlace, localizeHours, normalize, validCoords, tidy } from '../lib/catalog-parser.mjs'
 
 const arg = (name, fallback) => {
   const found = process.argv.slice(2).find((a) => a.startsWith(`--${name}=`))
@@ -85,8 +85,9 @@ for (const element of elements) {
     continue
   }
   const id = `osm-${element.type}-${element.id}`
-  const website = tidy(tags.website ?? tags['contact:website'] ?? '')
-  const openingHours = tidy(tags.opening_hours ?? '')
+  const rawWebsite = tidy(tags.website ?? tags['contact:website'] ?? '')
+  const website = rawWebsite && !/^https?:\/\//i.test(rawWebsite) ? `https://${rawWebsite}` : rawWebsite
+  const openingHours = localizeHours(tags.opening_hours ?? '')
   const description = tidy(tags.description ?? '') || `${name} — ${CATEGORY_LABEL[category]} в Москве.`
   const place = {
     id,

@@ -146,6 +146,8 @@ for (const [sourceUrl, { kind, category: hint }] of candidates) {
       lat: Number(coords.lat.toFixed(6)), lon: Number(coords.lon.toFixed(6)),
       photo: kudaPhoto(category), description: event ? eventDescription(facts) : placeDescription(facts),
       price: price ?? 0, durationMin: 90, minAge: 0, kidsFriendly: true, indoor: category !== 'park',
+      ...(facts.openingHours ? { openingHours: facts.openingHours } : {}),
+      ...(facts.website ? { website: facts.website } : {}),
       ...(event ? { startDate, endDate, eventStart, eventEnd } : {}),
       source: 'kudamoscow.ru', sourceUrl,
       ...(!knownCoords || (!facts.coords && venue?.coordinatesSource === 'OpenStreetMap')

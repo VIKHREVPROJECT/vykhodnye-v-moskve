@@ -1,4 +1,4 @@
-import { eventDates, isEditorial, normalize, tidy, validCoords } from './catalog-parser.mjs'
+import { eventDates, isEditorial, localizeHours, normalize, tidy, validCoords } from './catalog-parser.mjs'
 
 export const kudaOrigin = 'https://kudamoscow.ru'
 export const kudaPlaceCategories = ['museum', 'gallery', 'theatre', 'cinema', 'park', 'active']
@@ -158,7 +158,15 @@ export function placeFacts(html, hint) {
   const { address: suppliedAddress, coords } = locationFacts(structured)
   const address = suppliedAddress || addressFromHeading(html)
   if (!name || !address) return { reason: 'missing-name-or-address' }
-  return { name, address, category, price: priceOf(structured?.offers), coords }
+  const rawHours = Array.isArray(structured?.openingHours)
+    ? structured.openingHours.join('; ')
+    : structured?.openingHours ?? ''
+  const website = [structured?.sameAs].flat().find((value) => typeof value === 'string' && /^https?:\/\//i.test(value)) ?? ''
+  return {
+    name, address, category, price: priceOf(structured?.offers), coords,
+    ...(rawHours ? { openingHours: localizeHours(rawHours) } : {}),
+    ...(website ? { website } : {}),
+  }
 }
 
 function addressFromHeading(html) {

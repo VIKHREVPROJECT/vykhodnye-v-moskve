@@ -84,6 +84,17 @@ export const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'))
 export const tidy = (text) => typeof text === 'string' ? text.replace(/\s+/gu, ' ').trim() : ''
 export const normalize = (text) => tidy(text).toLowerCase().replace(/ё/g, 'е')
   .replace(/[\p{P}\p{S}]+/gu, ' ').replace(/\s+/g, ' ').trim()
+export function localizeHours(value) {
+  let text = tidy(value)
+  if (!text) return ''
+  if (/^24\/7$/i.test(text)) return 'Круглосуточно'
+  text = text
+    .replace(/\bMo\b/g, 'Пн').replace(/\bTu\b/g, 'Вт').replace(/\bWe\b/g, 'Ср')
+    .replace(/\bTh\b/g, 'Чт').replace(/\bFr\b/g, 'Пт').replace(/\bSa\b/g, 'Сб')
+    .replace(/\bSu\b/g, 'Вс').replace(/\b24\/7\b/g, 'круглосуточно')
+  return text.replace(/\s*;\s*/g, '; ')
+}
+
 export const slugId = (prefix, slug) => `${prefix}-${slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
 
 export function validCoords(lat, lon) {
