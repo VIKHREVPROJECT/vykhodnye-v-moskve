@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { CATEGORIES } from '../../shared/data'
+import { PLACE_CATEGORIES } from '../../shared/data'
 
 interface SuggestForm {
   name: string
@@ -105,7 +105,7 @@ export default function Suggest() {
         <label className="field">
           <span>Категория *</span>
           <select value={form.category} onChange={(e) => set('category', e.target.value)}>
-            {CATEGORIES.map((category) => (
+            {PLACE_CATEGORIES.map((category) => (
               <option key={category.slug} value={category.slug}>
                 {category.label}
               </option>

@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { CATEGORIES } from '../../shared/data'
+import { PLACE_CATEGORIES } from '../../shared/data'
 
 interface AddForm {
   name: string
@@ -116,7 +116,7 @@ export default function AddPlace() {
         <label className="field">
           <span>Категория *</span>
           <select value={form.category} onChange={(event) => set('category', event.target.value)}>
-            {CATEGORIES.map((category) => (
+            {PLACE_CATEGORIES.map((category) => (
               <option key={category.slug} value={category.slug}>
                 {category.label}
               </option>

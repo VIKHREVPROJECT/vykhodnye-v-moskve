@@ -1,11 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, open, readFile, unlink, writeFile } from 'node:fs/promises'
 import {
-  catalogPath, cliValue, errorDetail, eventDates, findMuseum, findVenue, isEditorial, museumDateReason,
+  catalogPath, cliValue, errorDetail, eventDates, findMuseum, isEditorial, museumDateReason,
   normalizeSourceUrl, printReport, readJson, reportResult, respectRobots, sameCatalogName,
   slugId, sourceClient, tidy, todayInMoscow, validCoords,
 } from './catalog-parser.mjs'
-import { eventDescription } from './kudamoscow-event.mjs'
+import {
+  eventDescription, kudaEventCategories, kudaPhoto, kudaPlaceCategories, placeDescription,
+} from './kudamoscow-event.mjs'
 import { writeJsonAtomic } from './store.mjs'
 import { validatePlace } from './validate.mjs'
 
@@ -52,20 +54,23 @@ export function planMerge(original, incoming, kind, today = todayInMoscow()) {
     const key = sourceUrl || raw?.id || '(без id)'
     const match = museum
       ? /^https:\/\/um\.mos\.ru\/museums\/([a-z\d][a-z\d_-]*)$/i.exec(sourceUrl)
-      : /^https:\/\/kudamoscow\.ru\/event\/([a-z\d-]+)$/i.exec(sourceUrl)
+      : /^https:\/\/kudamoscow\.ru\/(event|place|cinema)\/([a-z\d-]+)$/i.exec(sourceUrl)
+    const event = !museum && match?.[1] === 'event'
+    const categories = museum ? ['museum'] : event ? kudaEventCategories : kudaPlaceCategories
     const source = museum ? 'um.mos.ru' : 'kudamoscow.ru'
-    if (!match || raw?.source !== source || raw.category !== (museum ? 'museum' : 'active')) {
+    if (!match || raw?.source !== source || !categories.includes(raw.category)
+      || (match[1] === 'cinema' && raw.category !== 'cinema')) {
       reportResult(report, 'invalid-source', key)
       continue
     }
 
-    const slug = match[1]
-    const candidate = { ...raw, sourceUrl: `${sourceUrl}/`, id: slugId(kind, slug) }
-    const venueName = candidate.venueName
-    const dates = museum ? null : eventDates(raw.startDate ?? raw.eventStart, raw.endDate ?? raw.eventEnd, today)
+    const slug = museum ? match[1] : match[2]
+    const prefix = museum || event ? kind : `kuda-${match[1]}`
+    const candidate = { ...raw, sourceUrl: `${sourceUrl}/`, id: slugId(prefix, slug) }
+    const dates = event ? eventDates(raw.startDate ?? raw.eventStart, raw.endDate ?? raw.eventEnd, today) : null
     const reason = museum
       ? museumDateReason({ ...item, name: candidate.name }, today)
-      : isEditorial(candidate.name) ? 'editorial' : dates.reason
+      : isEditorial(candidate.name) ? 'editorial' : dates?.reason
     if (reason) {
       reportResult(report, reason, key)
       continue
@@ -78,8 +83,15 @@ export function planMerge(original, incoming, kind, today = todayInMoscow()) {
       candidate.photo = museumPhoto
       candidate.license = 'CC BY 3.0'
     } else {
-      Object.assign(candidate, dates, { photo: '/cat-active.jpg' })
-      candidate.description = eventDescription(candidate)
+      candidate.photo = kudaPhoto(candidate.category)
+      if (event) {
+        Object.assign(candidate, dates)
+        candidate.description = eventDescription(candidate)
+      } else {
+        candidate.description = placeDescription(candidate)
+        delete candidate.eventStart
+        delete candidate.eventEnd
+      }
       delete candidate.license
       delete candidate.startDate
       delete candidate.endDate
@@ -112,7 +124,8 @@ export function planMerge(original, incoming, kind, today = todayInMoscow()) {
       reportResult(report, fields.length ? 'enriched' : 'duplicate', key, `${existing.id}${fields.length ? `: ${fields.join(', ')}` : ''}`)
       continue
     }
-    const duplicate = sameSource ?? (museum ? undefined : findVenue(places, { venueName, address: candidate.address }))
+    const permanentMuseum = !event && candidate.category === 'museum'
+    const duplicate = sameSource ?? (permanentMuseum ? findMuseum(places, candidate) : undefined)
       ?? sameCatalogName(places, candidate)
     if (duplicate) {
       reportResult(report, 'duplicate', key, duplicate.id)

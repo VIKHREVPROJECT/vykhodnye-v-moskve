@@ -22,6 +22,7 @@ const CATEGORY_LABEL = {
   cinema: 'Кинотеатры',
   park: 'Парки',
   active: 'Активный отдых',
+  offer: 'Интересные предложения',
 }
 
 // schema.org: тип объекта по категории.
@@ -148,6 +149,16 @@ function placeJsonLd(place) {
   if (place.openingHours) data.openingHours = place.openingHours
   if (place.price) data.priceRange = `от ${place.price} ₽`
   if (place.website) data.sameAs = place.website
+  if (place.eventStart && place.eventEnd) {
+    const { address, geo, openingHours, priceRange, ...event } = data
+    return {
+      ...event,
+      '@type': 'Event',
+      startDate: place.eventStart,
+      endDate: place.eventEnd,
+      location: { '@type': 'Place', address, ...(geo ? { geo } : {}) },
+    }
+  }
   return data
 }
 

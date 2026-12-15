@@ -1,6 +1,6 @@
 import type { Category, District } from './types'
 
-export const CATEGORIES: Category[] = [
+export const PLACE_CATEGORIES: Category[] = [
   {
     slug: 'museum',
     label: 'Музеи',
@@ -42,6 +42,17 @@ export const CATEGORIES: Category[] = [
     filter: '["leisure"="sports_centre"]',
     photo: '/cat-active.jpg',
     fact: 'Георгий Чивчян — двукратный чемпион мира по дрифту (FIA Intercontinental Drifting Cup, 2018–2019).',
+  },
+]
+
+export const CATEGORIES: Category[] = [
+  ...PLACE_CATEGORIES,
+  {
+    slug: 'offer',
+    label: 'Интересные предложения',
+    filter: '',
+    photo: '/cat-active.jpg',
+    fact: 'Фестивали, лекции и другие события с датами проведения.',
   },
 ]
 

@@ -62,14 +62,15 @@ export function robotsAllows(text, url) {
 }
 
 export function respectRobots(http, origin) {
-  let rules
+  let rulesResponse
   return async (url) => {
     if (new URL(url).origin !== origin) throw new Error(`Неожиданный источник: ${url}`)
-    rules ??= await http.fetchText(`${origin}/robots.txt`, { headers: { Accept: 'text/plain' } })
+    rulesResponse ??= http.fetchText(`${origin}/robots.txt`, { headers: { Accept: 'text/plain' } })
       .catch((error) => {
         if (error.status === 404) return ''
         throw error
       })
+    const rules = await rulesResponse
     if (/^\s*<(?:!doctype|html)\b/i.test(rules)) throw new Error(`Вместо robots.txt получен HTML: ${origin}`)
     if (!robotsAllows(rules, url)) {
       const error = new Error(`Запрещено robots.txt: ${url}`)
@@ -141,7 +142,7 @@ function similarNames(a, b) {
 
 export function findMuseum(places, candidate) {
   const name = normalize(candidate.name)
-  const museums = places.filter((place) => place.category === 'museum')
+  const museums = places.filter((place) => place.category === 'museum' && !place.eventStart && !place.eventEnd)
   const near = (place, km) => distanceKm(place, candidate) < km
   return museums.find((place) => name && normalize(place.name) === name && near(place, 5))
     ?? museums.find((place) => near(place, 2) && similarNames(normalize(place.name), name))
@@ -150,7 +151,8 @@ export function findMuseum(places, candidate) {
 
 function addressKey(address) {
   return normalize(address).replace(/^(?:г|город) москва /u, '').replace(/^москва /u, '')
-    .replace(/ москва$/u, '').replace(/^(?:улица|ул) /u, '')
+    .replace(/ москва$/u, '').replace(/^(?:(?:улица|ул) )+/u, '')
+    .replace(/\s+(?:кв|квартира|офис|помещение|этаж|подъезд)\s+\d.*$/u, '')
     .replace(/ (?:дом|д) (?=\d)/gu, ' ').replace(/(?:\s+(?:корпус|корп|к)\s*|\s*к\s*)(?=\d)/gu, 'к')
     .replace(/(?:\s+(?:строение|стр|с)\s*|\s*с\s*)(?=\d)/gu, 'с')
 }

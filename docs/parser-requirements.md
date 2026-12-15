@@ -9,7 +9,8 @@
 «Выходные в Москве» (каталог, карточки, подбор плана):
 
 - **um.mos.ru** — только **музеи** (414 шт.); здания и памятники не нужны;
-- **kudamoscow.ru** — события раздела `/event/fun/`;
+- **kudamoscow.ru** — площадки шести категорий и события из общей афиши,
+  выставок, активного отдыха, шоу и праздников;
 - правило владельца: **не добавлять объекты, которые существуют меньше 7 дней**;
   истёкшие и короткие события/выставки отбрасываются.
 
@@ -26,12 +27,19 @@
 
 ### kudamoscow.ru
 
-- Список: `https://kudamoscow.ru/event/fun/` и `/event/fun/all/<N>/`.
-- В карточке — JSON-LD `Event`: `name`, `startDate`, `endDate`,
+- Места: `/place/museum/`, `/place/theatre/`, `/place/park/` и
+  алфавитный указатель `/place/` для галерей, кинотеатров и активного отдыха.
+- События: `/event/`, `/event/show/`, `/event/sport/`,
+  `/event/performance/`, `/event/fun/` и страницы пагинации.
+- Адрес и координаты площадок извлекаются из JSON-LD или адресного блока
+  карточки. Если площадка уже есть в каталоге по тому же адресу, событие
+  может использовать её координаты.
+- В карточке события — JSON-LD `Event`: `name`, `startDate`, `endDate`,
   `location.address`, `offers.price`.
 - robots разрешает `/event/`, закрыт `/api`; соблюдать.
 - Тексты и фото kudamoscow **не копировать** (нет CC): описания свои,
-  фото — только заглушка категории (`/cat-active.jpg`).
+  фото — заглушка категории. Для интересных предложений используется
+  `/cat-active.jpg`.
 
 ### Общее
 
@@ -84,10 +92,14 @@
 
 Правила значений:
 
-- `category`: um → `museum`; kuda `/event/fun/` → `active`;
+- `category`: um → `museum`; kuda → `museum`, `gallery`,
+  `theatre`, `active`, `park`, `cinema` или `offer`.
+  Выставки относятся к `gallery`. Датированные события без подходящей
+  категории попадают в `offer` («Интересные предложения»).
 - `price`: kuda — `offers.price` (0 если нет); um — из текста, иначе 0;
 - `durationMin`: kuda — 90 по умолчанию; um — из текста (90 по умолчанию);
-- `minAge: 0`, `kidsFriendly: true`, `indoor: true` для новых;
+- `minAge: 0`, `kidsFriendly: true`; `indoor: false` для парков,
+  `true` по умолчанию для остальных категорий;
 - `estimatedFields` — что оценено, а не подтверждено источником;
 - `source`: `um.mos.ru` / `kudamoscow.ru`;
 - координаты — в границах Москвы `lat 55.1–56.1`, `lon 36.8–38.0`.
@@ -99,10 +111,13 @@
   - точное название + расстояние <5 км;
   - или токены: оба набора ≥2 слов, пересечение / min ≥0.7, расстояние <2 км;
   - музей в 50 м от существующего музея;
-  - kuda: название/адрес площадки совпали с существующим местом — событие
-    **не добавлять** (площадка уже есть), писать в отчёт.
+  - событие на уже известной площадке сохраняется отдельной карточкой,
+    если в каталоге ещё нет этого события. Совпадение адреса само по себе
+    подходит для определения координат, а дубли проверяются по ссылке
+    и названию.
 - Не склеивать музей с галереей/клубом в том же здании.
-- `id`: ASCII-слаг `um-<slug>` / `kuda-<slug>`, уникальный; при коллизии — суффикс.
+- `id`: уникальный ASCII-слаг с префиксом `um-`, `kuda-` для событий
+  или `kuda-place-` / `kuda-cinema-` для площадок. При коллизии добавляется суффикс.
 - Не перезаписывать курируемые поля существующих мест (часы, цену, описание,
   фото) — только заполнять пустые.
 
@@ -111,7 +126,7 @@
 - **um.mos.ru**: можно скачивать фото (CC BY 3.0) уменьшенными (`webp`,
   ~800px) в `public/places/um-<slug>.webp`; обязательно сохранить
   `sourceUrl`, `license: CC BY 3.0`, `photoCredit`.
-- **kudamoscow.ru**: фото не копировать; ставить `/cat-active.jpg`.
+- **kudamoscow.ru**: использовать заглушку, соответствующую категории.
 - Описания: um — можно с атрибуцией, но лучше своё краткое; kuda — только
   собственное (факты: название, даты, место, цена).
 - Атрибуция должна попадать в карточку (уже выводится `Материалы: …` и
@@ -123,8 +138,8 @@
 
 - `scripts/data/parse-um.mjs` — превью музеев;
 - `scripts/data/merge-um.mjs` — слияние/фото;
-- `scripts/data/parse-kudamoscow.mjs` — превью длительных событий;
-- `scripts/data/merge-kudamoscow.mjs` — слияние событий;
+- `scripts/data/parse-kudamoscow.mjs` — превью мест и длительных событий;
+- `scripts/data/merge-kudamoscow.mjs` — слияние мест и событий;
 - общие хелперы (normalize, geocode, dedupe) — не дублировать логику.
 
 Команды:
@@ -134,7 +149,9 @@ node scripts/data/parse-um.mjs --limit=414 --out=/tmp/um.json
 node scripts/data/merge-um.mjs --preview=/tmp/um.json          # dry-run
 node scripts/data/merge-um.mjs --preview=/tmp/um.json --apply
 
-node scripts/data/parse-kudamoscow.mjs --limit=1000 --out=/tmp/kuda.json
+node scripts/data/parse-kudamoscow.mjs --sections=all --limit=60 --out=/tmp/kuda.json
+node scripts/data/parse-kudamoscow.mjs --sections=show,places --limit=60 --out=/tmp/kuda-show-and-places.json
+node scripts/data/merge-kudamoscow.mjs --preview=/tmp/kuda.json
 node scripts/data/merge-kudamoscow.mjs --preview=/tmp/kuda.json --apply
 ```
 
@@ -197,8 +214,11 @@ node scripts/data/merge-kudamoscow.mjs --preview=/tmp/kuda.json --apply
 
 ## 11. Запуск и проверка
 
-Запускать из корня репозитория. `--limit` ограничивает число карточек,
-выбранных из выдачи. JSON-отчёт с причинами и ссылками идёт в stdout,
+Запускать из корня репозитория. В KudaMoscow `--sections=all` по умолчанию.
+Можно выбирать `museum,theatre,park,places,show,sport,performance,events,fun`
+в любой комбинации. `--limit` ограничивает число карточек в каждом выбранном
+разделе. В указателе `places` лимит действует отдельно для галерей,
+кинотеатров и активного отдыха. JSON-отчёт с причинами и ссылками идёт в stdout,
 прогресс и пути к файлам — в stderr. При сетевой ошибке превью может быть
 частичным, процесс возвращает код 1. Перед слиянием стоит проверить
 счётчики и причины в отчёте; повторный запуск использует кэш ответов

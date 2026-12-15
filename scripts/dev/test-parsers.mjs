@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { planMerge } from '../lib/catalog-merge.mjs'
 import { eventDates, findMuseum, museumDateReason, robotsAllows } from '../lib/catalog-parser.mjs'
-import { eventFacts, listingLinks, parseEvent } from '../lib/kudamoscow-event.mjs'
+import { eventFacts, listingCards, listingLinks, parseEvent, placeFacts } from '../lib/kudamoscow-event.mjs'
 
 const today = '2026-12-15'
 
@@ -58,6 +58,7 @@ test('KudaMoscow: ссылки, JSON-LD, цена, отсев редакцион
   const html = `<script type="application/ld+json">broken</script>
     <SCRIPT TYPE='application/ld+json'>${JSON.stringify({ '@graph': [event] })}</SCRIPT>`
   assert.equal(eventFacts(parseEvent(html), today).price, 500)
+  assert.equal(eventFacts(parseEvent(html), today).category, 'offer')
   assert.equal(eventFacts({ ...event, name: 'Топ‑10 выставок' }, today).reason, 'editorial')
   assert.equal(eventFacts({ ...event, endDate: undefined }, today).reason, 'missing-or-invalid-dates')
   assert.equal(eventFacts({ ...event, location: { name: 'Тестовый зал' } }, today).reason, 'missing-name-or-address')
@@ -86,9 +87,9 @@ const museum = {
   sourceUrl: 'https://um.mos.ru/museums/new_museum/', photo: '/cat-museum.jpg', openingHours: 'Вт–Вс 10:00–18:00',
 }
 
-test('слияние: идемпотентность, дубли площадок, коллизии id и собственный контент', () => {
+test('слияние: событие на известной площадке, коллизии id и идемпотентность', () => {
   const venue = { ...base, category: 'active', name: 'Другой зал', address: 'Москва, ул. Лесная, 5' }
-  assert.equal(planMerge([venue], [event], 'kuda', today).report[0].reason, 'duplicate')
+  assert.equal(planMerge([venue], [event], 'kuda', today).report[0].reason, 'added')
   const existing = { ...venue, id: event.id, address: 'Тверская, 1' }
   const first = planMerge([existing], [event, event], 'kuda', today)
   assert.deepEqual(first.report.map(({ reason }) => reason), ['added', 'duplicate'])
@@ -96,6 +97,33 @@ test('слияние: идемпотентность, дубли площадо�
   assert.equal(first.places[1].photo, '/cat-active.jpg')
   assert.equal(first.places[1].venueName, undefined)
   assert.deepEqual(planMerge(first.places, [event], 'kuda', today).places, first.places)
+})
+
+test('места и специализированные события сохраняют категории', () => {
+  const cards = listingCards(`<a href="/place/example/">Галерея «Пример»</a>
+    <a href="/place/park/">Парки</a><a href="/cinema/example/">Москино</a>`, 'place')
+  assert.deepEqual([...cards.values()], ['gallery', 'cinema'])
+  const fromHtml = placeFacts('<h2>Информация</h2><h3><span>Адрес</span></h3><p>Москва, Лесная, 5</p><h1>Галерея «Пример»</h1>', null)
+  assert.equal(fromHtml.address, 'Москва, Лесная, 5')
+  assert.equal(fromHtml.category, 'gallery')
+  const existing = { ...museum, name: 'Галерея «Пример»', category: 'gallery' }
+  const facts = eventFacts({
+    '@type': 'ExhibitionEvent', name: 'Особая программа',
+    startDate: '2026-12-20', endDate: '2026-12-27',
+    location: { name: fromHtml.name, address: fromHtml.address },
+  }, today)
+  assert.equal(facts.category, 'gallery')
+  assert.equal(eventFacts({
+    name: 'Кинопоказ «Пример»', startDate: '2026-12-20', endDate: '2026-12-27', location: { address: 'Лесная, 5' },
+  }, today).category, 'cinema')
+  const planned = planMerge([existing], [
+    { ...event, ...facts, price: facts.price ?? 0 }, { ...event, category: 'park', name: 'Тестовый парк',
+      sourceUrl: 'https://kudamoscow.ru/place/test-park/', eventStart: undefined, eventEnd: undefined },
+  ], 'kuda', today)
+  assert.deepEqual(planned.report.map(({ reason }) => reason), ['added', 'added'])
+  assert.equal(planned.places[1].photo, '/cat-gallery.jpg')
+  assert.equal(planned.places[2].photo, '/cat-park.jpg')
+  assert.equal(planned.places[2].eventEnd, undefined)
 })
 
 test('слияние музеев заполняет пустые поля и сохраняет курируемые значения', () => {
@@ -156,23 +184,28 @@ test('оба парсера читают фикстуры источников �
     }
     const [um, kuda] = await Promise.all([
       run('parse-um', '--limit=3', '--out=um.json'),
-      run('parse-kudamoscow', '--limit=3', '--out=kuda.json'),
+      run('parse-kudamoscow', '--sections=museum,theatre,park,places,fun', '--limit=3', '--out=kuda.json'),
     ])
     assert.deepEqual(um, { candidate: 1, 'not-museum': 1, short: 1 })
-    assert.deepEqual(kuda, { candidate: 1, short: 1, 'missing-or-invalid-dates': 1 })
+    assert.deepEqual(kuda, { candidate: 7, short: 1, 'missing-or-invalid-dates': 1 })
     assert.equal(await readFile(path, 'utf8'), '[]\n')
     assert.deepEqual(await run('merge-um', '--preview=um.json'), { added: 1 })
     assert.equal(await readFile(path, 'utf8'), '[]\n')
     assert.deepEqual(await run('merge-um', '--preview=um.json', '--apply'), { added: 1 })
     assert.deepEqual(await run('merge-um', '--preview=um.json', '--apply'), { duplicate: 1 })
-    assert.deepEqual(await run('merge-kudamoscow', '--preview=kuda.json', '--apply'), { added: 1 })
-    const [museum, event] = JSON.parse(await readFile(path, 'utf8'))
+    assert.deepEqual(await run('merge-kudamoscow', '--preview=kuda.json', '--apply'), { added: 7 })
+    const [museum, ...kudaPlaces] = JSON.parse(await readFile(path, 'utf8'))
+    const event = kudaPlaces.at(-1)
+    assert.deepEqual(kudaPlaces.map(({ category }) => category),
+      ['museum', 'theatre', 'park', 'gallery', 'cinema', 'active', 'offer'])
     assert.equal(museum.photo, '/places/um-fixture-museum.webp')
     assert.equal(museum.license, 'CC BY 3.0')
     assert.equal(museum.photoCredit, 'Автор фикстуры')
     assert.equal(museum.sourceUrl, 'https://um.mos.ru/museums/fixture_museum/')
     assert.equal((await readFile(join(cwd, 'public', museum.photo))).toString('ascii', 8, 12), 'WEBP')
     assert.equal(event.photo, '/cat-active.jpg')
+    assert.equal(event.category, 'offer')
+    assert.equal(event.lat, kudaPlaces.find(({ category }) => category === 'gallery').lat)
     assert.doesNotMatch(event.description, /запрещённый к копированию/)
   } finally {
     await rm(cwd, { recursive: true, force: true })

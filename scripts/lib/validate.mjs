@@ -16,7 +16,7 @@ const REQUIRED = [
   'estimatedFields',
 ]
 
-const CATEGORIES = ['museum', 'gallery', 'theatre', 'cinema', 'park', 'active']
+const CATEGORIES = ['museum', 'gallery', 'theatre', 'cinema', 'park', 'active', 'offer']
 
 export function validatePlace(place) {
   const errors = []
