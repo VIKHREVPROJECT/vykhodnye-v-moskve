@@ -189,20 +189,62 @@ addPage({
   url: `${SITE}/`,
   urlPath: '/',
   file: 'index.html',
-  title: 'AI-гид по Москве — куда сходить и что посмотреть | Выходные в Москве',
+  title: 'Выходные в Москве — маршрут и места',
   description:
-    'AI-гид по Москве: опишите компанию, бюджет и интересы — подберём места из базы 861 места, объясним выбор и соберём маршрут на день.',
+    'Сервис планирования выходных в Москве: подбор музеев, галерей, театров, кино, парков и активного отдыха, персональный план дня и карта маршрута.',
   type: 'website',
 })
 
-// AI-гид: умная форма и приватность.
+// Разделы сайта (без игры/эпох).
 const simple = [
+  {
+    urlPath: '/places',
+    file: 'places.html',
+    title: 'Список мест Москвы | Выходные в Москве',
+    description:
+      'Все места ЦАО по категориям: музеи, галереи, театры, кино, парки и активный отдых — с адресами и картой.',
+  },
+  {
+    urlPath: '/catalog',
+    file: 'catalog.html',
+    title: 'Все места Москвы — каталог | Выходные в Москве',
+    description:
+      'Каталог мест Москвы: музеи, галереи, театры, кинотеатры, парки и активный отдых — с адресами, часами работы и ценами.',
+  },
   {
     urlPath: '/plan',
     file: 'plan.html',
-    title: 'AI-гид по Москве — подбор мест и маршрута | Выходные в Москве',
+    title: 'План дня в Москве | Выходные в Москве',
     description:
-      'Опишите компанию, бюджет, район и интересы — гид подберёт места из базы 861 места, объяснит выбор и соберёт маршрут на день.',
+      'Соберите план дня: формат отдыха, возраст, бюджет и время — сервис расставит места по утру, дню и вечеру.',
+  },
+  {
+    urlPath: '/feedback',
+    file: 'feedback.html',
+    title: 'Оставить отзыв | Выходные в Москве',
+    description:
+      'Расскажите, каким получился план выходных: что понравилось, что улучшить. Отзыв помогает сделать сервис лучше.',
+  },
+  {
+    urlPath: '/add',
+    file: 'add.html',
+    title: 'Добавить место в каталог | Выходные в Москве',
+    description:
+      'Добавьте музей, парк или театр в каталог «Выходных в Москве»: адрес, часы, описание и фото с подтверждением прав.',
+  },
+  {
+    urlPath: '/admin/submissions',
+    file: 'admin/submissions.html',
+    title: 'Модерация заявок | Выходные в Москве',
+    description: 'Служебная страница модерации заявок на места.',
+    robots: 'noindex, nofollow',
+  },
+  {
+    urlPath: '/report',
+    file: 'report.html',
+    title: 'Отчёт по отзывам | Выходные в Москве',
+    description: 'Сводный отчёт по отзывам сервиса «Выходные в Москве».',
+    robots: 'noindex, nofollow',
   },
   {
     urlPath: '/privacy',
@@ -223,8 +265,11 @@ for (const page of simple) {
     type: 'website',
     robots: page.robots,
     canonical: page.canonical,
-    // Форме нужны места сразу: иначе план пишет «Загружаем базу…».
-    seed: page.urlPath === '/plan' ? { list: places, full: true } : null,
+    // Формам нужны места сразу: иначе план пишет «Загружаем базу…».
+    seed:
+      page.urlPath === '/places' || page.urlPath === '/plan' || page.urlPath === '/catalog'
+        ? { list: places, full: true }
+        : null,
   })
 }
 
@@ -271,7 +316,11 @@ for (const page of pages) {
 // ---------------------------------------------------------------- sitemap
 const sitemapUrls = [
   { loc: `${SITE}/`, priority: '1.0', changefreq: 'weekly' },
-  { loc: `${SITE}/plan`, priority: '0.9', changefreq: 'weekly' },
+  { loc: `${SITE}/catalog`, priority: '0.9', changefreq: 'weekly' },
+  { loc: `${SITE}/places`, priority: '0.8', changefreq: 'weekly' },
+  { loc: `${SITE}/plan`, priority: '0.8', changefreq: 'weekly' },
+  { loc: `${SITE}/feedback`, priority: '0.3', changefreq: 'monthly' },
+  { loc: `${SITE}/add`, priority: '0.4', changefreq: 'monthly' },
   { loc: `${SITE}/privacy`, priority: '0.2', changefreq: 'yearly' },
   ...places.map((place) => ({
     loc: `${SITE}/place/${place.id}/`,

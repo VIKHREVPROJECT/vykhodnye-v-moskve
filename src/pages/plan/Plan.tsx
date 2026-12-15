@@ -53,7 +53,7 @@ function formatDuration(min?: number): string {
 
 export default function Plan() {
   useEffect(() => {
-    document.title = 'AI-гид по Москве — подбор мест и маршрута | Выходные в Москве'
+    document.title = 'План дня в Москве | Выходные в Москве'
   }, [])
 
   const [open, setOpen] = useState(false)
@@ -211,8 +211,8 @@ export default function Plan() {
       </Link>
 
       <header className="header">
-        <h1>AI-гид по Москве</h1>
-        <p>Опишите компанию, бюджет и интересы — гид подберёт места и соберёт маршрут на день.</p>
+        <h1>Подбор плана дня</h1>
+        <p>Ответьте на вопросы — сервис соберёт маршрут: утро → день → вечер.</p>
       </header>
 
       <section className="algo">
@@ -229,7 +229,7 @@ export default function Plan() {
           disabled={!dataPlaces}
           onClick={() => setOpen(true)}
         >
-          {dataPlaces ? 'Подобрать места →' : 'Загружаем базу…'}
+          {dataPlaces ? 'Начать подбор →' : 'Загружаем базу…'}
         </button>
       </section>
 
@@ -599,7 +599,7 @@ export default function Plan() {
               )}
 
               <div className="field field-wide">
-                <button type="submit">Подобрать места</button>
+                <button type="submit">Собрать план</button>
               </div>
             </form>
           </div>
