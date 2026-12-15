@@ -49,6 +49,7 @@ pnpm run api      # API, http://localhost:3001
 - [Архитектура](docs/architecture.md)
 - [Ограничения](docs/limitations.md)
 - [Обогащение базы](docs/data-enrichment-report.md)
+- [Требования к парсерам](docs/parser-requirements.md)
 - [Аудит безопасности](docs/security-audit.md)
 - [Changelog](CHANGELOG.md)
 

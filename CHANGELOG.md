@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.25.1] — 2026-12-15
+
+- **Требования к парсерам** для Codex: [docs/parser-requirements.md](docs/parser-requirements.md) —
+  um.mos (только музеи, CC BY 3.0), kudamoscow (только события ≥7 дней),
+  фильтры, дедуп, лицензии, dry-run/apply, тесты и критерии приёмки.
+
 ## [0.25.0] — 2026-12-15
 
 - **Парсер kudamoscow.ru** `/event/fun/`: только события длительностью ≥7 дней
