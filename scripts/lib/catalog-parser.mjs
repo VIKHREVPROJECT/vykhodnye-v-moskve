@@ -140,6 +140,16 @@ function similarNames(a, b) {
   return min >= 2 && [...left].filter((word) => right.has(word)).length / min >= 0.7
 }
 
+export function findPlace(places, candidate) {
+  const name = normalize(candidate.name)
+  const sameCategory = places.filter(
+    (place) => !place.eventStart && !place.eventEnd && place.category === candidate.category,
+  )
+  return sameCategory.find((place) => name && normalize(place.name) === name && distanceKm(place, candidate) < 5)
+    ?? sameCategory.find((place) => distanceKm(place, candidate) < 2 && similarNames(normalize(place.name), name))
+    ?? sameCategory.find((place) => distanceKm(place, candidate) < 0.05)
+}
+
 export function findMuseum(places, candidate) {
   const name = normalize(candidate.name)
   const museums = places.filter((place) => place.category === 'museum' && !place.eventStart && !place.eventEnd)

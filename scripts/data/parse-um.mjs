@@ -86,10 +86,12 @@ for (const slug of slugs) {
       .split('\n').map(tidy).filter(Boolean).join('; ')
     const website = tidy(item.contactWww)
     const sourceUrl = `${origin}/museums/${slug}/`
+    const description = stripHtml(item.textBlocks?.[0]?.textText || item.announce || '').slice(0, 400)
     const place = {
       id: slugId('um', slug), category: 'museum', name, address,
       lat: Number(lat.toFixed(6)), lon: Number(lon.toFixed(6)),
-      ...photoFor(item), description: `${name} — музей по адресу: ${address}.`,
+      ...photoFor(item),
+      description: description || `${name} — музей по адресу: ${address}.`,
       price: /бесплатн/i.test(priceText) || !prices.length ? 0 : Math.min(...prices),
       durationMin: Number(duration?.[1]) || 90,
       minAge: 0, kidsFriendly: true, indoor: true,

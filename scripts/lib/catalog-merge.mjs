@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, open, readFile, unlink, writeFile } from 'node:fs/promises'
 import {
-  catalogPath, cliValue, errorDetail, eventDates, findMuseum, isEditorial, museumDateReason,
+  catalogPath, cliValue, errorDetail, eventDates, findMuseum, findPlace, isEditorial, museumDateReason,
   normalizeSourceUrl, printReport, readJson, reportResult, respectRobots, sameCatalogName,
   slugId, sourceClient, tidy, todayInMoscow, validCoords,
 } from './catalog-parser.mjs'
@@ -78,7 +78,9 @@ export function planMerge(original, incoming, kind, today = todayInMoscow()) {
 
     const remotePhoto = museum ? museumPhotoUrl(raw) : null
     if (museum) {
-      candidate.description = `${candidate.name} — музей по адресу: ${candidate.address}.`
+      if (!candidate.description) {
+        candidate.description = `${candidate.name} — музей по адресу: ${candidate.address}.`
+      }
       candidate.umSlug = slug
       candidate.photo = museumPhoto
       candidate.license = 'CC BY 3.0'
@@ -125,8 +127,9 @@ export function planMerge(original, incoming, kind, today = todayInMoscow()) {
       continue
     }
     const permanentMuseum = !event && candidate.category === 'museum'
-    const duplicate = sameSource ?? (permanentMuseum ? findMuseum(places, candidate) : undefined)
-      ?? sameCatalogName(places, candidate)
+    const duplicate = sameSource
+      ?? (event ? sameCatalogName(places, candidate) : findPlace(places, candidate))
+      ?? (permanentMuseum ? findMuseum(places, candidate) : undefined)
     if (duplicate) {
       reportResult(report, 'duplicate', key, duplicate.id)
       continue
