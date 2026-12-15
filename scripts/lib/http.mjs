@@ -43,12 +43,14 @@ export function createHttp(config) {
     }
   }
 
-  async function request(url, options = {}) {
+  async function request(url, options, decode) {
     let lastError = null
     for (let attempt = 1; attempt <= config.retries; attempt += 1) {
       await waitForRateLimit()
       try {
         const response = await fetch(url, {
+          ...(config.timeoutMs ? { signal: AbortSignal.timeout(config.timeoutMs) } : {}),
+          ...(config.redirect ? { redirect: config.redirect } : {}),
           ...options,
           headers: {
             'User-Agent': config.userAgent,
@@ -59,13 +61,20 @@ export function createHttp(config) {
         if (!response.ok) {
           const error = new Error(`HTTP ${response.status} для ${url}`)
           error.status = response.status
+          error.retryAfter = response.headers.get('retry-after')
           throw error
         }
-        return response
+        return await decode(response)
       } catch (error) {
         lastError = error
-        if (error.status === 404) break
-        await sleep(1000 * attempt)
+        if (attempt === config.retries || error.status === 404) break
+        if (config.transientRetries && error.status && error.status !== 429 && error.status < 500) break
+        const retryAfter = error.retryAfter == null ? 0 : /^\d+$/.test(error.retryAfter)
+          ? Number(error.retryAfter) * 1000
+          : Date.parse(error.retryAfter) - Date.now()
+        if (config.transientRetries && retryAfter > 60_000) break
+        const delay = config.transientRetries ? 1000 * 2 ** (attempt - 1) : 1000 * attempt
+        await sleep(Math.max(delay, retryAfter || 0))
       }
     }
     throw lastError ?? new Error(`Не удалось загрузить ${url}`)
@@ -75,16 +84,23 @@ export function createHttp(config) {
     const key = `${url}\n${options.body ?? ''}`
     const cached = await readCache(key)
     if (cached !== null) return cached
-    const response = await request(url, options)
-    const data = await response.json()
+    const data = await request(url, options, (response) => response.json())
     await writeCache(key, data)
     return data
   }
 
   async function fetchBinary(url) {
-    const response = await request(url, { headers: { Accept: '*/*' } })
-    return Buffer.from(await response.arrayBuffer())
+    return request(url, { headers: { Accept: '*/*' } }, async (response) => Buffer.from(await response.arrayBuffer()))
   }
 
-  return { fetchJson, fetchBinary }
+  async function fetchText(url, options = {}) {
+    const key = `text\n${url}`
+    const cached = await readCache(key)
+    if (cached !== null) return cached
+    const text = await request(url, options, (response) => response.text())
+    await writeCache(key, text)
+    return text
+  }
+
+  return { fetchJson, fetchBinary, fetchText }
 }

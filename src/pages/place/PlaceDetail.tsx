@@ -101,6 +101,11 @@ export default function PlaceDetail() {
             {place.photoCredit ? ` · фото: ${place.photoCredit}` : ''}
           </p>
         )}
+        {place.coordinatesSource === 'OpenStreetMap' && (
+          <p className="photo-credit">
+            Координаты © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
+          </p>
+        )}
 
         <dl className="place-facts">
           {facts.map(([term, value]) => (

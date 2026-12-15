@@ -1,4 +1,5 @@
-import { mkdir, rename, stat, writeFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
+import { mkdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
 export async function writeJsonAtomic(path, data) {
@@ -7,9 +8,13 @@ export async function writeJsonAtomic(path, data) {
 
 export async function writeTextAtomic(path, text) {
   await mkdir(dirname(path), { recursive: true })
-  const temp = `${path}.tmp`
-  await writeFile(temp, text, 'utf8')
-  await rename(temp, path)
+  const temp = `${path}.${randomUUID()}.tmp`
+  try {
+    await writeFile(temp, text, { encoding: 'utf8', flag: 'wx' })
+    await rename(temp, path)
+  } finally {
+    await rm(temp, { force: true })
+  }
 }
 
 export async function savePhoto(http, url, dest) {

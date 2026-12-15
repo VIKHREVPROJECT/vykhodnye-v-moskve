@@ -32,6 +32,7 @@ export interface Place {
   sourceUrl?: string
   license?: string
   photoCredit?: string
+  coordinatesSource?: 'OpenStreetMap'
   umSlug?: string
   eventStart?: string
   eventEnd?: string
