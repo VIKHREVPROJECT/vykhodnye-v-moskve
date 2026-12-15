@@ -15,7 +15,12 @@ for (const place of places) {
   if (ids.has(place.id)) issues.push({ id: place.id, type: 'duplicate-id' })
   ids.set(place.id, true)
 
-  const key = String(place.name).toLowerCase().replace(/ё/g, 'е').replace(/[«»"]/g, '').trim()
+  // Одинаковые названия у разных адресов — это филиалы (World Class, Каро и т.п.),
+  // а не дубли. Дублем считаем только совпадение названия и адреса.
+  const key = [
+    String(place.name).toLowerCase().replace(/ё/g, 'е').replace(/[«»"]/g, '').replace(/\s+/g, ' ').trim(),
+    String(place.address ?? '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(),
+  ].join('|')
   if (names.has(key)) issues.push({ id: place.id, type: 'duplicate-name', detail: place.name })
   names.set(key, place.id)
 

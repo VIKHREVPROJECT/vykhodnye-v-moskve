@@ -131,7 +131,7 @@ function PlacesList() {
                   {p.description && <p className="place-description">{p.description}</p>}
                   {p.sourceUrl && (
                     <p className="photo-credit">
-                      Материалы: {p.source === 'kudamoscow.ru' ? 'kudamoscow.ru' : '«Узнай Москву»'}
+                      Материалы: {p.source === 'kudamoscow.ru' ? 'kudamoscow.ru' : p.source === 'OpenStreetMap' ? 'OpenStreetMap' : '«Узнай Москву»'}
                       {p.license ? ` · ${p.license}` : ''}
                       {p.photoCredit ? ` · фото: ${p.photoCredit}` : ''}
                     </p>

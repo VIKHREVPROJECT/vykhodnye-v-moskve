@@ -21,10 +21,14 @@ const sections = {
   fun: { kind: 'event', path: '/event/fun/' },
 }
 const indexCategories = new Set(['gallery', 'cinema', 'active'])
+const placeSections = new Set(['museum', 'park', 'walk', 'tourist', 'theatre', 'area', 'club', 'other', 'restaurant', 'more', 'alfavit'])
 
 const limit = parseLimit(60)
+const useSitemap = process.argv.includes('--sitemap')
 const requested = cliValue('sections', 'all').split(',').map((value) => value.trim())
-const selected = requested.length === 1 && requested[0] === 'all' ? Object.keys(sections) : [...new Set(requested)]
+const selected = useSitemap
+  ? []
+  : requested.length === 1 && requested[0] === 'all' ? Object.keys(sections) : [...new Set(requested)]
 if (selected.some((name) => !Object.hasOwn(sections, name))) {
   throw new Error(`--sections: укажите all или разделы из списка ${Object.keys(sections).join(', ')}`)
 }
@@ -75,6 +79,17 @@ async function collect(section) {
     if (!links.size && page === 1) throw new Error('В начале раздела не найдены ссылки на карточки')
     if (kind === 'place' || added === 0) break
   }
+}
+
+if (useSitemap) {
+  const xml = await http.fetchText(`${kudaOrigin}/sitemap.xml`, { headers: { Accept: 'application/xml' } })
+  for (const [, url] of xml.matchAll(/<loc>(https:\/\/kudamoscow\.ru\/place\/[^<]+)<\/loc>/g)) {
+    const slug = new URL(url).pathname.split('/')[2] ?? ''
+    if (!slug || placeSections.has(slug)) continue
+    if (candidates.size >= limit) break
+    candidates.set(url, { kind: 'place', category: null })
+  }
+  console.error(`KudaMoscow · sitemap · площадок ${candidates.size}`)
 }
 
 for (const section of selected) {

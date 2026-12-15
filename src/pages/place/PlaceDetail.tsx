@@ -95,7 +95,7 @@ export default function PlaceDetail() {
           <p className="photo-credit">
             Материалы:{' '}
             <a href={place.sourceUrl} target="_blank" rel="noreferrer">
-              {place.source === 'kudamoscow.ru' ? 'kudamoscow.ru' : '«Узнай Москву»'}
+              {place.source === 'kudamoscow.ru' ? 'kudamoscow.ru' : place.source === 'OpenStreetMap' ? 'OpenStreetMap' : '«Узнай Москву»'}
             </a>
             {place.license ? ` · ${place.license}` : ''}
             {place.photoCredit ? ` · фото: ${place.photoCredit}` : ''}
