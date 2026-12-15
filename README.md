@@ -1,30 +1,37 @@
-# Выходные в Москве — AI-гид
+# Выходные в Москве
 
-Сервис отвечает на вопрос «куда сходить в Москве?»: вы описываете компанию,
-бюджет и интересы — гид подбирает места, объясняет выбор и собирает маршрут
-дня с картой.
+Сервис, который помогает спланировать выходные в Москве: **861 место** по
+категориям, умный подбор плана дня с маршрутом и картой, каталог, карточки
+мест, отзывы и заявки на новые места.
 
 **Прод:** https://weekendmos.ru · **Портфолио:** [docs/portfolio.md](docs/portfolio.md)
 
 ![Главная](docs/portfolio/home-desktop.png)
 
-## Кейс
+## Что внутри
 
-- **861 место** (музеи, галереи, театры, кино, парки, активный отдых),
+- **861 место** — музеи (372), галереи, театры, кино, парки, активный отдых;
   621 с часами, 471 с реальным фото.
-- **AI-гид** `/plan`: компания, возраст, бюджет, интересы, транспорт, число мест,
-  «уже посетил» → маршрут «утро → день → вечер» с объяснениями и картой.
+- **Подбор плана дня** `/plan`: компания, возраст, бюджет, интересы, район,
+  транспорт, 2–4 места, «уже посетил», альтернативы, «Обновить маршруты».
+- **Каталог** `/catalog` и **список мест** `/places` с фильтрами и ссылками на
+  карточки.
 - **Карточки мест** `/place/<id>/`: адрес, часы, цена, сайт, карта, JSON-LD,
   атрибуция источников.
-- **865 статических страниц** (prerender), sitemap 864 URL.
-- Данные: OpenStreetMap (ODbL), data.mos.ru, Wikimedia Commons (CC),
-  «Узнай Москву» (CC BY 3.0).
+- **Обратная связь** `/feedback` и **добавление места** `/add` (модерация).
+- **871 статическая страница** (prerender), sitemap 868 URL.
+- Раздел игры/эпох удалён; старые URL редиректят на `/`.
 
 ## Стек
 
-React 19 + Vite + TypeScript; Node.js (API-заглушка `/api/health`); nginx + Caddy;
-Docker Compose; GitHub Actions (check:docs, validate:game, test:plan, test:db,
-test:storage, build); SQLite-заготовка под профиль/LLM.
+React 19 + Vite + TypeScript; Node.js API (`/api/feedback`, `/api/suggestions`,
+`/api/health`) на SQLite; nginx + Caddy; Docker Compose; GitHub Actions
+(check:docs, validate:game, test:plan, test:db, test:storage, build).
+
+## Данные
+
+OpenStreetMap (ODbL), data.mos.ru, Wikimedia Commons (CC), «Узнай Москву»
+(CC BY 3.0). Парсеры и отчёты — `scripts/data/`, `docs/data-enrichment-report.md`.
 
 ## Запуск
 
@@ -32,16 +39,7 @@ test:storage, build); SQLite-заготовка под профиль/LLM.
 pnpm install
 pnpm run dev      # http://localhost:5173
 pnpm run build    # tsc + vite build + prerender
-pnpm run api      # API-заглушка, http://localhost:3001
-```
-
-Данные:
-
-```bash
-node scripts/data/validate-data.mjs
-node scripts/data/audit-places.mjs
-node scripts/data/parse-um.mjs --limit=20
-node scripts/seo/prerender.mjs
+pnpm run api      # API, http://localhost:3001
 ```
 
 ## Документация
@@ -50,7 +48,6 @@ node scripts/seo/prerender.mjs
 - [Состояние проекта](docs/status.md)
 - [Архитектура](docs/architecture.md)
 - [Ограничения](docs/limitations.md)
-- [AI-гид: рамки](docs/ai-guide-plan.md)
 - [Обогащение базы](docs/data-enrichment-report.md)
 - [Аудит безопасности](docs/security-audit.md)
 - [Changelog](CHANGELOG.md)
