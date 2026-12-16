@@ -1,5 +1,8 @@
-https://weekendmos.ru/
+https://weekendmos.ru/catalog
+https://weekendmos.ru/places
 https://weekendmos.ru/plan
+https://weekendmos.ru/feedback
+https://weekendmos.ru/add
 https://weekendmos.ru/privacy
 https://weekendmos.ru/place/museum-tretyakovka/
 https://weekendmos.ru/place/museum-pushkin/
@@ -145,6 +148,3 @@ https://weekendmos.ru/place/gallery-galereya-peresvetov-pereulok/
 https://weekendmos.ru/place/gallery-galereya-khodynka/
 https://weekendmos.ru/place/gallery-galereya-a3/
 https://weekendmos.ru/place/gallery-galereya-ili-glazunova/
-https://weekendmos.ru/place/gallery-tsereteli/
-https://weekendmos.ru/place/gallery-pushkin-19-20/
-https://weekendmos.ru/place/gallery-galereya-artstory/

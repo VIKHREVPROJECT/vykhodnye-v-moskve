@@ -35,16 +35,21 @@ const candidates = [...places].sort(
   (a, b) => score(b) - score(a) || a.name.localeCompare(b.name, 'ru'),
 )
 
-const total = []
-for (let i = offset; i < offset + limit && i < candidates.length; i += 1) {
-  const p = candidates[i]
-  total.push({ url: encodeURI(`https://weekendmos.ru/place/${p.id}/`), id: p.id, name: p.name })
-}
-const lines = total.map((item) => item.url)
-if (offset === 0) {
-  lines.unshift('https://weekendmos.ru/', 'https://weekendmos.ru/plan', 'https://weekendmos.ru/privacy')
-}
-const list = lines.slice(0, limit)
+const mainPages = [
+  'https://weekendmos.ru/',
+  'https://weekendmos.ru/catalog',
+  'https://weekendmos.ru/places',
+  'https://weekendmos.ru/plan',
+  'https://weekendmos.ru/feedback',
+  'https://weekendmos.ru/add',
+  'https://weekendmos.ru/privacy',
+]
+if (args.includes('--skip-home')) mainPages.splice(mainPages.indexOf('https://weekendmos.ru/'), 1)
+const urls = [
+  ...mainPages,
+  ...candidates.map((p) => encodeURI(`https://weekendmos.ru/place/${p.id}/`)),
+]
+const list = urls.slice(offset, offset + limit)
 await writeFile(out, `${list.join('\n')}\n`)
 console.log(`URL: ${list.length}; offset: ${offset}; файл: ${out}`)
-console.log(`Партия ${Math.floor(offset / limit) + 1}; всего кандидатов: ${candidates.length}`)
+console.log(`Партия ${Math.floor(offset / limit) + 1}; всего URL: ${urls.length}`)
