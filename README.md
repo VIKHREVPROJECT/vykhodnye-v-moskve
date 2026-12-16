@@ -45,6 +45,7 @@ pnpm run api      # API, http://localhost:3001
 ## Документация
 
 - [Портфолио / кейс](docs/portfolio.md)
+- [Раздатка и QR](docs/presentation/launch-handout.md)
 - [Состояние проекта](docs/status.md)
 - [Архитектура](docs/architecture.md)
 - [Ограничения](docs/limitations.md)
