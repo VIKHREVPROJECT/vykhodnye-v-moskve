@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { CATEGORIES } from '../../shared/data'
+import { PLACE_CATEGORIES } from '../../shared/data'
 import Snow from '../../features/snow/Snow'
 import ShareBlock from '../../features/sharing/ShareBlock'
 
@@ -101,7 +101,7 @@ export default function Landing() {
       <section className="landing-section">
         <h2>Категории</h2>
         <div className="category-grid">
-          {CATEGORIES.map((c) => (
+          {PLACE_CATEGORIES.map((c) => (
             <div
               key={c.slug}
               className="category-card"
