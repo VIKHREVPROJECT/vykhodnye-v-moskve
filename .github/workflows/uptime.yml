@@ -15,14 +15,28 @@ jobs:
       - name: Check key pages
         run: |
           set -e
-          for url in \
-            https://weekendmos.ru/ \
-            https://weekendmos.ru/plan \
-            https://weekendmos.ru/privacy \
-            https://weekendmos.ru/api/health \
+          urls="
+            https://weekendmos.ru/
+            https://weekendmos.ru/plan
+            https://weekendmos.ru/privacy
+            https://weekendmos.ru/api/health
             https://weekendmos.ru/place/um-bunker-muzey-podzemnaya-moskva/
-          do
-            code=$(curl -sS -o /dev/null -m 20 -w "%{http_code}" "$url")
-            echo "$url -> $code"
-            [ "$code" = "200" ]
+          "
+          for url in $urls; do
+            ok=0
+            for attempt in 1 2 3; do
+              # --compressed: /plan and card pages are large; without gzip GitHub
+              # runners sometimes hit the old 20s curl timeout.
+              code=$(curl -sS --compressed -o /dev/null -m 40 -w "%{http_code}" "$url") || code=000
+              echo "$url -> $code (attempt $attempt)"
+              if [ "$code" = "200" ]; then
+                ok=1
+                break
+              fi
+              sleep 5
+            done
+            if [ "$ok" != "1" ]; then
+              echo "FAILED: $url"
+              exit 1
+            fi
           done
